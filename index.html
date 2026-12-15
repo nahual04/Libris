@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.app{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 215px)}
+.app{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 190px)}
 .view{display:none}.view.on{display:block}
 .view.on>*,.list>*,.kpis>*,.ach>*,.sheet.on .in>*:not(.dhero){animation:rise .75s var(--soft) both;animation-delay:calc(var(--i,0)*55ms)}
 .view.on>:nth-child(2){--i:1}.view.on>:nth-child(3){--i:2}.view.on>:nth-child(4){--i:3}.view.on>:nth-child(5){--i:4}.view.on>:nth-child(6){--i:5}.view.on>:nth-child(7){--i:6}
@@ -221,18 +221,18 @@ box-shadow:inset 0 0 0 1px rgba(120,65,20,.28),inset 8px 0 8px -5px rgba(110,55,
 .empty p{color:var(--mut);margin:6px 0 16px}
 
 /* nav */
-nav.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(106px + env(safe-area-inset-bottom));color:#fff;overflow:hidden}
+nav.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(82px + env(safe-area-inset-bottom));color:#fff;overflow:hidden}
 .navbg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #glw{transition:transform .7s var(--spring)}
-nav.nav .tabs{position:relative;display:flex;justify-content:space-around;max-width:600px;margin:0 auto;padding:20px 6px env(safe-area-inset-bottom)}
+nav.nav .tabs{position:relative;display:flex;justify-content:space-around;max-width:600px;margin:0 auto;padding:26px 6px env(safe-area-inset-bottom)}
 nav.nav a{display:flex;flex-direction:column;align-items:center;gap:5px;width:64px;color:#8b8b8b;text-decoration:none;transition:color .3s}
 nav.nav a svg{width:27px;height:27px;stroke-width:2.2;transition:transform .5s var(--spring)}
-nav.nav a .lbl{font-size:13px;font-weight:700;letter-spacing:.2px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .5s var(--spring)}
+nav.nav a .lbl{display:none;font-size:13px;font-weight:700;letter-spacing:.2px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .5s var(--spring)}
 nav.nav a[aria-current=page]{color:#fff}
 nav.nav a[aria-current=page] svg{transform:translateY(-2px) scale(1.1)}
 nav.nav a[aria-current=page] .lbl{opacity:1;transform:none}
 nav.nav a:active svg{transform:scale(.82)}
-.mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:19;width:min(560px,calc(100% - 28px));display:none;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:20px}
+.mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 88px);z-index:19;width:min(560px,calc(100% - 28px));display:none;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:20px}
 .mini.on{display:flex;animation:miniup .6s var(--spring)}
 @keyframes miniup{from{transform:translate(-50%,40px);opacity:0}}
 .mini .th{width:40px;height:56px;border-radius:6px;overflow:hidden;flex:none}
@@ -334,6 +334,13 @@ textarea{min-height:92px;resize:vertical}
 .stars button{transition:transform .4s var(--spring)}.stars button.on{color:var(--acc)}.stars button:active{transform:scale(1.35) rotate(-8deg)}
 .stars svg{width:28px;height:28px;fill:currentColor;stroke:none}
 .quote{font:italic 400 19px/1.4 var(--serif)}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:34px 18px calc(env(safe-area-inset-bottom) + 18px);pointer-events:none;animation:none!important}
+.savebar::before{content:"";position:absolute;inset:0;z-index:-1;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 55%);mask-image:linear-gradient(to bottom,transparent,#000 55%);background:linear-gradient(to bottom,transparent,light-dark(rgba(255,245,243,.55),rgba(30,14,16,.55)) 70%)}
+.savebar .btn{pointer-events:auto;width:min(320px,70%);height:60px;border-radius:999px;background:#111;color:#fff;font-size:18px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .4s var(--soft)}
+.savebar .btn.idle{opacity:.55}
+.savebar .btn:active{transform:scale(.96)}
+:root[data-theme=dark] .savebar .btn{background:#fff;color:#111}
+.sheet .in{padding-bottom:calc(env(safe-area-inset-bottom) + 120px)!important}
 .bar-top{display:flex;justify-content:space-between;align-items:center}
 .icobtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:var(--shadow)}
 .dhero .cv .rm{position:absolute;left:-10px;bottom:-10px;width:44px;height:44px;border-radius:50%;background:var(--glass2);color:var(--acc-l);display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .4s var(--spring)}
@@ -356,7 +363,7 @@ textarea{min-height:92px;resize:vertical}
 .saved.on{opacity:1}
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(20,8,10,.42);padding:0;animation:fadeIn .3s ease}
 .modal.on{display:flex}
-.modal .box{position:relative;width:min(560px,100%);max-height:92dvh;overflow:auto;padding:30px 22px calc(env(safe-area-inset-bottom) + 24px);border-radius:34px 34px 0 0;background:light-dark(#fff,#221214);box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:sheetUp .6s var(--spring)}
+.modal .box{position:relative;width:min(560px,100%);max-height:92dvh;overflow:auto;padding:30px 22px calc(env(safe-area-inset-bottom) + 24px);border-radius:34px 34px 0 0;background:light-dark(#fff,#221214);box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:sheetUp .42s cubic-bezier(.22,1,.36,1)}
 .modal .box::before{content:"";position:absolute;top:10px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:9px;background:light-dark(#d9d9d9,#4a3a3c)}
 .modal.closing{animation:fadeOut .3s ease forwards}.modal.closing .box{animation:sheetDown .3s cubic-bezier(.5,0,.75,0) forwards}
 @keyframes sheetUp{from{transform:translateY(100%)}}
@@ -476,7 +483,7 @@ textarea{min-height:92px;resize:vertical}
 </div>
 
 <nav class="nav" aria-label="Secciones">
-  <svg class="navbg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="navClip"><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z"/></clipPath><radialGradient id="glowG"><stop offset="0" stop-color="#ff3a2a" stop-opacity=".9"/><stop offset=".45" stop-color="#C20000" stop-opacity=".5"/><stop offset="1" stop-color="#C20000" stop-opacity="0"/></radialGradient></defs><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z" fill="#222222"/><g clip-path="url(#navClip)"><g id="glw" style="transform:translateX(40px)"><ellipse id="glwE" cx="0" cy="42" rx="60" ry="34" fill="url(#glowG)"/></g></g><path d="M0 94C80 84 170 80 250 82S360 88 400 94V100H0Z" fill="#2b2b2b"/><path d="M0 24C70 8 150 2 220 4S350 12 400 22" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/></svg>
+  <svg class="navbg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="navClip"><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z"/></clipPath><radialGradient id="glowG"><stop offset="0" stop-color="#e01010" stop-opacity=".95"/><stop offset=".5" stop-color="#C20000" stop-opacity=".4"/><stop offset="1" stop-color="#C20000" stop-opacity="0"/></radialGradient><radialGradient id="glowC"><stop offset="0" stop-color="#ff6a55" stop-opacity=".95"/><stop offset=".4" stop-color="#ff2a1a" stop-opacity=".55"/><stop offset="1" stop-color="#C20000" stop-opacity="0"/></radialGradient><filter id="glowB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter></defs><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z" fill="#222222"/><g clip-path="url(#navClip)"><g id="glw" style="transform:translateX(40px)"><g filter="url(#glowB)"><ellipse id="glwE" cx="-6" cy="88" rx="60" ry="30" fill="url(#glowG)"/><ellipse id="glwC" cx="-10" cy="92" rx="30" ry="10" fill="url(#glowC)"/></g></g></g><path d="M0 94C80 84 170 80 250 82S360 88 400 94V100H0Z" fill="#2b2b2b"/><path d="M0 24C70 8 150 2 220 4S350 12 400 22" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/></svg>
   <div class="tabs">
   <a href="#repisa"><svg class="i"><use href="#i-shelf"/></svg><span class="lbl">Repisa</span></a>
   <a href="#deseados"><svg class="i"><use href="#i-heart"/></svg><span class="lbl">Deseados</span></a>
@@ -742,7 +749,7 @@ function route(){
   placeGlow();window.scrollTo(0,0);renderView(v);renderMini();
 }
 function placeGlow(){const a=document.querySelector('nav.nav a[aria-current]'),n=document.querySelector('nav.nav');if(!a)return;const r=a.getBoundingClientRect(),q=n.getBoundingClientRect(),W=q.width||1,H=q.height||1,ic=a.querySelector('svg').getBoundingClientRect();
-  $('#glw').style.transform=`translateX(${((r.left-q.left+r.width/2)/W*400).toFixed(1)}px)`;const e=$('#glwE');e.setAttribute('rx',(58*400/W).toFixed(1));e.setAttribute('cy',((ic.top-q.top+ic.height/2)/H*100).toFixed(1));e.setAttribute('ry',(30/H*100).toFixed(1))}
+  $('#glw').style.transform=`translateX(${((r.left-q.left+r.width/2)/W*400).toFixed(1)}px)`;const k=400/W,e=$('#glwE'),c=$('#glwC'),by=(Math.min(H,ic.bottom-q.top+18))/H*100;e.setAttribute('cx',(-18*k).toFixed(1));e.setAttribute('rx',(70*k).toFixed(1));e.setAttribute('cy',by.toFixed(1));e.setAttribute('ry',(34/H*100).toFixed(1));c.setAttribute('cx',(-24*k).toFixed(1));c.setAttribute('rx',(36*k).toFixed(1));c.setAttribute('cy',(by+2).toFixed(1));c.setAttribute('ry',(11/H*100).toFixed(1))}
 addEventListener('resize',placeGlow);const navRO=new ResizeObserver(placeGlow);navRO.observe(document.querySelector('nav.nav'));
 addEventListener('hashchange',route);
 document.querySelector('nav.nav').addEventListener('click',()=>sfx('tap',8));
@@ -862,7 +869,7 @@ function renderSheet(){
   const b=curB();if(!b)return hideSheet();const wish=b.status==='deseado';
   const p=pct(b),secs=bookSec(b.id),genres=[...new Set(books().map(x=>x.genre).filter(Boolean))];
   $('#sheetIn').innerHTML=`
-  <div class="bar-top"><button class="icobtn" data-close aria-label="Volver">${ic('back')}</button><span class="newt">${isNew?(wish?'Nuevo deseado':'Nuevo libro'):''}</span><div class="row" style="gap:8px">${isNew?'':`<button class="icobtn" data-del aria-label="Eliminar libro">${ic('trash')}</button>`}<button class="btn sm pri ${dirty||isNew?'':'idle'}" id="saveBtn" data-save>Guardar</button></div></div>
+  <div class="bar-top"><button class="icobtn" data-close aria-label="Volver">${ic('back')}</button><span class="newt">${isNew?(wish?'Nuevo deseado':'Nuevo libro'):''}</span><div class="row" style="gap:8px">${isNew?'':`<button class="icobtn" data-del aria-label="Eliminar libro">${ic('trash')}</button>`}</div></div>
   <div class="dhero"><div class="cv"><button class="book ${b.cover?'':'nocover'}" data-cover aria-label="${b.cover?'Cambiar portada':'Subir portada'}">${b.cover?coverHTML(b):`<span>${ic('cam')}Toca para subir la portada</span>`}</button><span class="edit ${b.cover?'':'hide'}" aria-hidden="true">${ic('cam')}</span>${b.cover?`<button class="rm" data-rmcover aria-label="Quitar portada">${ic('trash')}</button>`:''}</div>
   <input class="tt" data-k="title" value="${esc(b.title)}" placeholder="Título del libro" aria-label="Título">
   <input class="au" data-k="author" value="${esc(b.author)}" placeholder="Autor" aria-label="Autor"></div>
@@ -882,7 +889,8 @@ function renderSheet(){
     <div class="field ${wish?'hide':''}"><span class="lbl">Tu calificación</span><div class="stars">${[1,2,3,4,5].map(n=>`<button data-rate="${n}" class="${(b.rating||0)>=n?'on':''}" aria-label="${n} estrellas">${ic('star','i')}</button>`).join('')}</div></div>
     <div class="field ${wish?'hide':''}"><label for="dQ">Cita favorita</label><textarea id="dQ" class="quote" data-k="quote" placeholder="“La frase que quieres recordar…”">${esc(b.quote)}</textarea></div>
     <div class="field" style="margin:0"><label for="dN">${wish?'Dónde o por qué':'Nota personal'}</label><textarea id="dN" data-k="note" placeholder="${wish?'Recomendado por…, dónde comprarlo, precio…':'Qué te pareció, personajes, ideas…'}">${esc(b.note)}</textarea></div>
-  </div>`;
+  </div>
+  <div class="savebar"><button class="btn ${dirty||isNew?'':'idle'}" id="saveBtn" data-save>Guardar</button></div>`;
 }
 function applyPatch(b0,k,v,quiet){
   const b={...b0};b[k]=v;b.updated=Date.now();
@@ -1106,8 +1114,8 @@ function renderStats(){
   </div>
   <h2>Libros del año</h2>
   <div class="glass card yr"><div class="pct"><b>${yr} <span class="sub" style="font:700 16px var(--sans)">de ${yg}</span></b><span class="sub">${yr>=yg?'¡Meta anual lograda!':`te faltan ${yg-yr}`}</span></div>
-  <div class="track"><div class="bar"><i style="width:0" data-w="${Math.min(100,yr/yg*100)}%"></i></div>${[.25,.5,.75,1].map(q=>`<span class="ms ${yr>=Math.round(yg*q)?'on':''}" style="left:${q*100}%;top:calc(100% - 8px)"></span>`).join('')}<div class="walker" style="left:28px" data-l="clamp(28px, ${Math.min(100,yr/yg*100)}%, calc(100% - 28px))">${WALKER}</div></div>
-  <div class="miles">${[.25,.5,.75,1].map(q=>`<span style="left:${q===1?'calc(100% - 14px)':q*100+'%'}"><b>${Math.round(yg*q)}</b><small>libros</small></span>`).join('')}</div></div>
+  <div class="track"><div class="bar"><i style="width:0" data-w="${Math.min(100,yr/yg*100)}%"></i></div><div class="walker" style="left:28px" data-l="clamp(28px, ${Math.min(100,yr/yg*100)}%, calc(100% - 28px))">${WALKER}</div></div>
+  <div class="miles"><span style="right:0;transform:none;text-align:right"><b>${yg}</b><small>libros</small></span></div></div>
   <h2>Últimos 7 días</h2>
   <div class="glass card"><div class="bars">${bars}<div class="gl" style="bottom:calc(${g/mx} * (100% - 34px) + 24px)"><span>meta ${S.profile.goal} min</span></div></div></div>
   <h2>Constancia</h2>
