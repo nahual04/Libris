@@ -95,20 +95,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .book.nocover svg{width:34px;height:34px;color:var(--acc-l)}
 .dhero .cv .edit.hide{display:none}
 /* walker */
-.yr .track{position:relative;padding-top:100px;margin:6px 4px 0}
+.yr .track{position:relative;padding-top:114px;margin:6px 4px 0}
 .yr .bar{height:16px}
-.walker{position:absolute;bottom:6px;width:78px;transform:translateX(-50%);transition:left 1.6s var(--soft);pointer-events:none}
-.walker svg{width:78px;height:94px;display:block;overflow:visible}
-.wk .bd{animation:bob .32s ease-in-out infinite alternate;transform-origin:40px 70px}
-@keyframes bob{to{transform:translateY(-3px) rotate(2.5deg)}}
-.wk .lg.l{transform-origin:35px 64px;animation:step .32s ease-in-out infinite alternate}
-.wk .lg.r{transform-origin:47px 64px;animation:step .32s ease-in-out infinite alternate-reverse}
-@keyframes step{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
-.wk .al{transform-origin:17px 33px}
-.wk .ar{transform-origin:61px 32px;animation:wave .64s ease-in-out infinite alternate}
-@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
-.wk .sh{animation:shad .32s ease-in-out infinite alternate;transform-origin:40px 92px}
-@keyframes shad{to{transform:scaleX(.85)}}
+.walker{position:absolute;bottom:6px;width:92px;transform:translateX(-50%);transition:left 1.6s var(--soft);pointer-events:none}
+.walker svg{width:92px;height:110px;display:block;overflow:visible}
+.wk path,.wk use{transform-box:view-box}
 .ms{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:light-dark(#e9dcd9,#4a3436);border:3px solid light-dark(#fff,#2a1618)}
 .ms.on{background:var(--acc)}
 .miles{position:relative;height:44px;margin:8px 4px 0}
@@ -1060,13 +1051,13 @@ const ART={
  quote:`<path d="M10 10h44a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H28l-12 10v-10h-6a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z" fill="${P}"/><path d="M5 34v7a5 5 0 0 0 5 5h6v10l12-10h26a5 5 0 0 0 5-5v-2H10a5 5 0 0 1-5-5z" fill="${PD}"/><path d="M19 32c0-6 2-10 7-12M33 32c0-6 2-10 7-12" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="21" cy="31" r="4" fill="${W}"/><circle cx="35" cy="31" r="4" fill="${W}"/>`,
  wish:`<path d="M14 8h32l6 5v43H20l-6-5z" fill="${P}"/><path d="M14 51l6 5V13l-6-5z" fill="${PD}"/><path d="M20 51h32v5H20z" fill="${W}"/><path d="M36 41s-11-6-11-13a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 13-11 13z" fill="${W}"/><path d="M8 20l1.5 3 3 1.5-3 1.5L8 29l-1.5-3-3-1.5 3-1.5z" fill="${Y}"/>`,
 };
-const WALKER=`<svg class="wk" viewBox="0 0 80 96" aria-hidden="true"><defs><linearGradient id="wkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec3b2f"/><stop offset="1" stop-color="#C20000"/></linearGradient></defs>
-<ellipse class="sh" cx="41" cy="92" rx="20" ry="3.2" fill="rgba(0,0,0,.16)"/>
-<g class="lg l"><path d="M35 64L33.5 81" stroke="#3b1512" stroke-width="5" stroke-linecap="round"/><path d="M35 64L33.5 81" stroke="#d81e1e" stroke-width="2.6" stroke-linecap="round"/><path d="M32 76.5h4v5h-4z" fill="#F9C935" stroke="#3b1512" stroke-width="1.4"/><path d="M24 88.5c0-4 2.5-7.5 7-7.5h5.5c2 0 3 1.5 3 3.5l4 1.2c1.6.5 2 1.4 2 2.8v.5H25.5c-1 0-1.5-.3-1.5-.5z" fill="#C20000" stroke="#3b1512" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 87.5h21.5v2.3H25.2c-.7 0-1.2-.5-1.2-1.1z" fill="#FFF3E2" stroke="#3b1512" stroke-width="1.4"/><path d="M33.5 82.5l3 2.5M32 84.5l3 2" stroke="#FFF3E2" stroke-width="1.1" stroke-linecap="round"/></g>
-<g class="lg r"><path d="M47 64L48.5 81" stroke="#3b1512" stroke-width="5" stroke-linecap="round"/><path d="M47 64L48.5 81" stroke="#d81e1e" stroke-width="2.6" stroke-linecap="round"/><path d="M46.5 76.5h4v5h-4z" fill="#F9C935" stroke="#3b1512" stroke-width="1.4"/><path d="M42 88.5c0-4 2.5-7.5 7-7.5h5.5c2 0 3 1.5 3 3.5l4 1.2c1.6.5 2 1.4 2 2.8v.5H43.5c-1 0-1.5-.3-1.5-.5z" fill="#C20000" stroke="#3b1512" stroke-width="1.6" stroke-linejoin="round"/><path d="M42 87.5h21.5v2.3H43.2c-.7 0-1.2-.5-1.2-1.1z" fill="#FFF3E2" stroke="#3b1512" stroke-width="1.4"/><path d="M51.5 82.5l3 2.5M50 84.5l3 2" stroke="#FFF3E2" stroke-width="1.1" stroke-linecap="round"/></g>
+const WALKER=`<svg class="wk" viewBox="0 0 80 96" aria-hidden="true"><defs><linearGradient id="wkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec3b2f"/><stop offset="1" stop-color="#C20000"/></linearGradient>
+<g id="wkShoe"><path d="M-5 5.2c-.4-3.4 1.2-6.4 4.4-6.6h4.6c1.6 0 2.5 1.2 2.6 2.8l3.6 1c1.5.4 1.9 1.3 1.9 2.6v.6H-4.4c-.4 0-.6-.2-.6-.4z" fill="#C20000" stroke="#3b1512" stroke-width="1.5" stroke-linejoin="round"/><path d="M-5.2 4.4h17.6v2.2H-4.4c-.5 0-.8-.4-.8-.9z" fill="#FFF3E2" stroke="#3b1512" stroke-width="1.3"/><path d="M1.2 .2l2.6 2M0 1.8l2.6 1.8" stroke="#FFF3E2" stroke-width="1" stroke-linecap="round"/></g>
+<g id="wkGlove"><path d="M-3.6-.4c0-2.4 1.8-3.8 3.8-3.6 2.2.2 3.6 1.8 3.4 4-.2 2.2-2 3.6-4 3.4-1.9-.2-3.2-1.6-3.2-3.8z" fill="#fff" stroke="#3b1512" stroke-width="1.4"/><path d="M-2.6-1.6h4.8" stroke="#3b1512" stroke-width="1" stroke-linecap="round"/></g></defs>
+<ellipse class="sh" cx="41" cy="91.5" rx="19" ry="3" fill="rgba(0,0,0,.16)"/>
+<g class="lgB"><path class="o" stroke="#3b1512" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="c" stroke="#b30f0f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="sk" stroke="#F9C935" stroke-width="2.6" fill="none"/><use class="sh2" href="#wkShoe"/></g>
 <g class="bd">
-<g class="al"><path d="M17 33C7 36 5 46 13 50" stroke="#3b1512" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="M17 33C7 36 5 46 13 50" stroke="#d81e1e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M11 46.5c2.5-1.5 6-1 7.5 1.2 1.4 2 .8 5-1.6 6-2.6 1.1-5.8.2-6.8-2.2-.6-1.8-.4-3.9.9-5z" fill="#fff" stroke="#3b1512" stroke-width="1.5"/><path d="M11.5 49.5h5" stroke="#3b1512" stroke-width="1.1" stroke-linecap="round"/></g>
-<g class="ar"><path d="M61 32C68 29 71 23 71 16" stroke="#3b1512" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="M61 32C68 29 71 23 71 16" stroke="#d81e1e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M67.5 17.5c-.4-2.4 1-4.4 3.6-4.6l.2-7.4c0-1.4 2.4-1.4 2.5 0l.4 7.6c2 .7 3 2.6 2.4 4.6-.6 2.3-3 3.6-5.4 3.4-2-.2-3.5-1.6-3.7-3.6z" fill="#fff" stroke="#3b1512" stroke-width="1.5" stroke-linejoin="round"/><path d="M70 14.6h5.2" stroke="#3b1512" stroke-width="1.1" stroke-linecap="round"/></g>
+<g class="amB"><path class="o" stroke="#3b1512" stroke-width="5.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="c" stroke="#b30f0f" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><use href="#wkGlove"/></g>
 <path d="M16 6L27 11V67L16 62Z" fill="#a80000" stroke="#3b1512" stroke-width="1.8" stroke-linejoin="round"/>
 <path d="M16 15.5L27 20.5V25L16 20Z M16 51L27 56V60.5L16 55.5Z" fill="#F9C935" stroke="#3b1512" stroke-width="1.3" stroke-linejoin="round"/>
 <path d="M24 12v52" stroke="#3b1512" stroke-width="1" opacity=".45"/>
@@ -1083,7 +1074,49 @@ const WALKER=`<svg class="wk" viewBox="0 0 80 96" aria-hidden="true"><defs><line
 <path d="M40 39.5q5.5 6.5 11-1z" fill="#4a2018" stroke="#3b1512" stroke-width="1.3" stroke-linejoin="round"/><path d="M42.6 42.3q2.6-1.6 5.4-.6-2.6 2.2-5.4.6z" fill="#ff6f6f"/>
 <path d="M38.5 44.5q1 .8 2.2 .2M50.5 43.4q1 .7 2.1-.1" stroke="#3b1512" stroke-width="1" fill="none" stroke-linecap="round"/>
 <ellipse cx="45" cy="55" rx="10" ry="4.2" fill="#F9C935" stroke="#3b1512" stroke-width="1.5" transform="rotate(-4 45 55)"/>
-</g></svg>`;
+
+</g>
+<g class="lgF"><path class="o" stroke="#3b1512" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="c" stroke="#d81e1e" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="sk" stroke="#F9C935" stroke-width="2.6" fill="none"/><use class="sh2" href="#wkShoe"/></g>
+<g class="amF"><path class="o" stroke="#3b1512" stroke-width="5.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="c" stroke="#d81e1e" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><use href="#wkGlove"/></g>
+</svg>`;
+function walkCycle(root){
+  const svg=root.querySelector('svg.wk');if(!svg||svg._walk)return;svg._walk=1;
+  const q=s=>svg.querySelector(s),bd=q('.bd'),sh=q('.sh');
+  const L=[q('.lgB'),q('.lgF')],A=[q('.amB'),q('.amF')];
+  const HIP=[[36,63],[46,63]],SH=[[17,34],[61,32]];
+  const T=900,rad=d=>d*Math.PI/180,f=n=>n.toFixed(2);
+  const leg=(g,p,hip,dy)=>{
+    const th=26*Math.cos(2*Math.PI*p);                       // muslo: + adelante
+    const sw=p>.5?Math.sin(Math.PI*(p-.5)/.5):0;              // fase de vuelo
+    const st=p<.5?Math.sin(Math.PI*p/.5):0;                   // fase de apoyo
+    const kn=55*Math.pow(sw,1.2)+6*st;                        // flexión de rodilla
+    let ft=p<.12?-18*(1-p/.12):p<.38?0:p<.6?32*Math.sin(Math.PI*(p-.38)/.44):p<.85?8*(1-(p-.6)/.25):-18*((p-.85)/.15); // pie: talón y punta
+    const H=[hip[0],hip[1]+dy],K=[H[0]+9*Math.sin(rad(th)),H[1]+9*Math.cos(rad(th))],sa=th-kn,An=[K[0]+9*Math.sin(rad(sa)),K[1]+9*Math.cos(rad(sa))];
+    const d=`M${f(H[0])} ${f(H[1])}L${f(K[0])} ${f(K[1])}L${f(An[0])} ${f(An[1])}`;
+    g.querySelector('.o').setAttribute('d',d);g.querySelector('.c').setAttribute('d',d);
+    const S0=[An[0]-3.4*Math.sin(rad(sa)),An[1]-3.4*Math.cos(rad(sa))];
+    g.querySelector('.sk').setAttribute('d',`M${f(S0[0])} ${f(S0[1])}L${f(An[0])} ${f(An[1])}`);
+    g.querySelector('.sh2').setAttribute('transform',`translate(${f(An[0])} ${f(An[1]+.6)}) rotate(${f(ft-sa*.15)})`);
+  };
+  const arm=(g,p,s)=>{
+    const a=-24*Math.cos(2*Math.PI*p),fa=a+18+8*Math.max(0,-Math.cos(2*Math.PI*p));
+    const E=[s[0]+8*Math.sin(rad(a)),s[1]+8*Math.cos(rad(a))],Hd=[E[0]+7*Math.sin(rad(fa)),E[1]+7*Math.cos(rad(fa))];
+    const d=`M${f(s[0])} ${f(s[1])}L${f(E[0])} ${f(E[1])}L${f(Hd[0])} ${f(Hd[1])}`;
+    g.querySelector('.o').setAttribute('d',d);g.querySelector('.c').setAttribute('d',d);
+    g.querySelector('use').setAttribute('transform',`translate(${f(Hd[0])} ${f(Hd[1])}) rotate(${f(-fa)})`);
+  };
+  const frame=t=>{
+    const p=(t%T)/T,bob=1.6*Math.cos(4*Math.PI*p),tilt=2.5+1.2*Math.sin(4*Math.PI*p);
+    bd.setAttribute('transform',`translate(0 ${f(bob)}) rotate(${f(tilt)} 40 66)`);
+    leg(L[0],(p+.5)%1,HIP[0],bob);leg(L[1],p,HIP[1],bob);
+    arm(A[0],p,[SH[0][0],SH[0][1]+bob]);arm(A[1],(p+.5)%1,[SH[1][0],SH[1][1]+bob]);
+    sh.setAttribute('transform',`translate(41 91.5) scale(${f(1-.06*Math.cos(4*Math.PI*p))} 1) translate(-41 -91.5)`);
+  };
+  svg._frame=frame;
+  if(typeof RM==='function'&&RM()){frame(225);return}
+  const loop=t=>{if(!svg.isConnected)return;frame(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}
+
 const hexPath=(r,c)=>{const P=[];for(let i=0;i<6;i++){const a=(-90+i*60)*Math.PI/180;P.push([50+r*Math.cos(a),50+r*Math.sin(a)])}
   let d='';for(let i=0;i<6;i++){const v=P[i],pv=P[(i+5)%6],nx=P[(i+1)%6],t=c/r;const a=[v[0]+(pv[0]-v[0])*t,v[1]+(pv[1]-v[1])*t],b=[v[0]+(nx[0]-v[0])*t,v[1]+(nx[1]-v[1])*t];
     d+=(i?'L':'M')+a[0].toFixed(2)+' '+a[1].toFixed(2)+'Q'+v[0].toFixed(2)+' '+v[1].toFixed(2)+' '+b[0].toFixed(2)+' '+b[1].toFixed(2)}return d+'Z'};
@@ -1131,7 +1164,7 @@ function renderStats(){
   <h2>Constancia</h2>
   <div class="glass card"><div class="heat">${cells}</div><div class="legend">Menos <i style="background:var(--line)"></i><i class="l1" style="background:light-dark(#ffd2cb,#4d1512)"></i><i style="background:light-dark(#ff8f80,#8f1d17)"></i><i style="background:var(--acc)"></i><i style="background:light-dark(#6e0000,#ff6a5c)"></i> Más</div></div>
   ${gl.length?`<h2>Géneros</h2><div class="glass card">${gl.map(([k,v])=>`<div class="hbar"><span>${esc(k)}</span><div class="bar" style="height:10px"><i style="width:0" data-w="${v/gm*100}%"></i></div><b>${v}</b></div>`).join('')}</div>`:''}`;
-  countUp($('#stats'));grow($('#stats'));
+  countUp($('#stats'));grow($('#stats'));walkCycle($('#stats'));
 }
 
 /* ---------- profile ---------- */
