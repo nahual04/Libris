@@ -801,8 +801,7 @@ function renderShelf(){
   const order={leyendo:0,'por-leer':1,abandonado:2,leido:3};
   const list=shelfBooks().filter(b=>filter==='todos'||b.status===filter).sort((a,b)=>(order[a.status]-order[b.status])||(b.updated||0)-(a.updated||0));
   if(!list.length){
-    $('#shelves').innerHTML=`<div class="glass empty"><h2 style="margin-top:0">Tu repisa está vacía</h2><p>${shelfBooks().length?'No hay libros con este filtro.':'Agrega tu primer libro con el botón rosa o carga los de tu diseño para probar.'}</p>${shelfBooks().length?'':'<button class="btn" id="seed">Cargar libros de ejemplo</button>'}</div>`;
-    const sd=$('#seed');if(sd)sd.onclick=seed;return;
+    $('#shelves').innerHTML=`<div class="glass empty"><h2 style="margin-top:0">Tu repisa está vacía</h2><p>${shelfBooks().length?'No hay libros con este filtro.':'Agrega tu primer libro con el botón +.'}</p></div>`;return;
   }
   const c=cols(),lay=S.profile.shelf||'normal';
   const key=JSON.stringify([filter,lay,c,list.map(b=>[b.id,b.status,pct(b),b.cover,b.title,b.author])]);
