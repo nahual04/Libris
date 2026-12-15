@@ -222,10 +222,11 @@ box-shadow:inset 0 0 0 1px rgba(120,65,20,.28),inset 8px 0 8px -5px rgba(110,55,
 .empty p{color:var(--mut);margin:6px 0 16px}
 
 /* nav */
-nav.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(82px + env(safe-area-inset-bottom));color:#fff;overflow:hidden}
+nav.nav{--band:max(16px,calc(env(safe-area-inset-bottom) + 6px));position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(76px + var(--band));color:#fff;overflow:hidden}
 .navbg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#glw{transition:transform .7s var(--spring)}
-nav.nav .tabs{position:relative;display:flex;justify-content:space-around;max-width:600px;margin:0 auto;padding:26px 6px env(safe-area-inset-bottom)}
+.navband{position:absolute;left:-4%;right:-4%;bottom:0;height:var(--band);background:#2c2c2c;border-radius:50% 50% 0 0/14px 14px 0 0;box-shadow:0 -1px 0 rgba(255,255,255,.05)}
+.navglow{position:absolute;left:0;bottom:calc(var(--band) - 22px);width:130px;height:44px;margin-left:-65px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,120,100,.95),rgba(230,20,10,.75) 35%,rgba(194,0,0,.28) 70%,rgba(194,0,0,0));filter:blur(3px);transition:transform .7s var(--spring)}
+nav.nav .tabs{position:absolute;left:0;right:0;top:10px;bottom:var(--band);display:flex;justify-content:space-around;align-items:center;max-width:600px;margin:0 auto;padding:0 6px}
 nav.nav a{display:flex;flex-direction:column;align-items:center;gap:5px;width:64px;color:#8b8b8b;text-decoration:none;transition:color .3s}
 nav.nav a svg{width:27px;height:27px;stroke-width:2.2;transition:transform .5s var(--spring)}
 nav.nav a .lbl{display:none;font-size:13px;font-weight:700;letter-spacing:.2px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .5s var(--spring)}
@@ -233,7 +234,7 @@ nav.nav a[aria-current=page]{color:#fff}
 nav.nav a[aria-current=page] svg{transform:translateY(-2px) scale(1.1)}
 nav.nav a[aria-current=page] .lbl{opacity:1;transform:none}
 nav.nav a:active svg{transform:scale(.82)}
-.mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 88px);z-index:19;width:min(560px,calc(100% - 28px));display:none;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:20px}
+.mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(16px,calc(env(safe-area-inset-bottom) + 6px)) + 84px);z-index:19;width:min(560px,calc(100% - 28px));display:none;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:20px}
 .mini.on{display:flex;animation:miniup .6s var(--spring)}
 @keyframes miniup{from{transform:translate(-50%,40px);opacity:0}}
 .mini .th{width:40px;height:56px;border-radius:6px;overflow:hidden;flex:none}
@@ -483,7 +484,7 @@ textarea{min-height:92px;resize:vertical}
 </div>
 
 <nav class="nav" aria-label="Secciones">
-  <svg class="navbg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="navClip"><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z"/></clipPath><radialGradient id="glowG"><stop offset="0" stop-color="#e01010" stop-opacity=".95"/><stop offset=".5" stop-color="#C20000" stop-opacity=".4"/><stop offset="1" stop-color="#C20000" stop-opacity="0"/></radialGradient><radialGradient id="glowC"><stop offset="0" stop-color="#ff6a55" stop-opacity=".95"/><stop offset=".4" stop-color="#ff2a1a" stop-opacity=".55"/><stop offset="1" stop-color="#C20000" stop-opacity="0"/></radialGradient><filter id="glowB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter></defs><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z" fill="#222222"/><g clip-path="url(#navClip)"><g id="glw" style="transform:translateX(40px)"><g filter="url(#glowB)"><ellipse id="glwE" cx="0" cy="88" rx="60" ry="30" fill="url(#glowG)"/><ellipse id="glwC" cx="0" cy="92" rx="30" ry="10" fill="url(#glowC)"/></g></g></g><path d="M0 94C80 84 170 80 250 82S360 88 400 94V100H0Z" fill="#2b2b2b"/><path d="M0 24C70 8 150 2 220 4S350 12 400 22" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/></svg>
+  <svg class="navbg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z" fill="#222222"/><path d="M0 24C70 8 150 2 220 4S350 12 400 22" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="navglow" id="glw"></div><div class="navband"></div>
   <div class="tabs">
   <a href="#repisa"><svg class="i"><use href="#i-shelf"/></svg><span class="lbl">Repisa</span></a>
   <a href="#deseados"><svg class="i"><use href="#i-heart"/></svg><span class="lbl">Deseados</span></a>
@@ -753,8 +754,7 @@ function route(){
   document.querySelectorAll('nav.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   placeGlow();window.scrollTo(0,0);renderView(v);renderMini();
 }
-function placeGlow(){const a=document.querySelector('nav.nav a[aria-current]'),n=document.querySelector('nav.nav');if(!a)return;const r=a.getBoundingClientRect(),q=n.getBoundingClientRect(),W=q.width||1,H=q.height||1,ic=a.querySelector('svg').getBoundingClientRect();
-  $('#glw').style.transform=`translateX(${((r.left-q.left+r.width/2)/W*400).toFixed(1)}px)`;const k=400/W,e=$('#glwE'),c=$('#glwC'),by=(Math.min(H,ic.bottom-q.top+12))/H*100;e.setAttribute('cx','0');e.setAttribute('rx',(56*k).toFixed(1));e.setAttribute('cy',by.toFixed(1));e.setAttribute('ry',(26/H*100).toFixed(1));c.setAttribute('cx','0');c.setAttribute('rx',(36*k).toFixed(1));c.setAttribute('cy',(by+1).toFixed(1));c.setAttribute('ry',(11/H*100).toFixed(1))}
+function placeGlow(){const a=document.querySelector('nav.nav a[aria-current]'),n=document.querySelector('nav.nav');if(!a)return;const ic=a.querySelector('svg').getBoundingClientRect(),q=n.getBoundingClientRect();$('#glw').style.transform=`translateX(${(ic.left-q.left+ic.width/2).toFixed(1)}px)`}
 addEventListener('resize',placeGlow);const navRO=new ResizeObserver(placeGlow);navRO.observe(document.querySelector('nav.nav'));
 addEventListener('hashchange',route);
 document.querySelector('nav.nav').addEventListener('click',()=>sfx('tap',8));
