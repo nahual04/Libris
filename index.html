@@ -96,11 +96,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .dp .confirm{width:100%;height:58px;border-radius:20px;background:var(--acc);color:#fff;font-size:18px;font-weight:900;margin-top:18px;box-shadow:0 12px 24px rgba(194,0,0,.28)}
 .dp .clr{display:block;margin:12px auto 0;font-weight:800;color:var(--mut)}
 /* dashed cover */
-.book.nocover{background:var(--ld14);border:2.5px dashed var(--ld15);box-shadow:none;display:block;text-align:center;color:var(--mut);padding:9px;position:relative}
-.book.nocover .pv{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;opacity:.92;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.book.nocover{border:0;padding:0;display:block;position:relative;overflow:hidden}
+.book.nocover .pv{position:absolute;inset:0}
 .book.nocover .pv .gen{width:100%;height:100%}
-.book.nocover .pvc{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex!important;align-items:center;gap:6px!important;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#2a1214;font-size:12px!important;font-weight:800;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.18)}
-.book.nocover .pvc svg{width:16px!important;height:16px!important;color:var(--acc)!important}
+.book.nocover::after{content:"";position:absolute;inset:9px;border:2.5px dashed rgba(255,255,255,.7);border-radius:6px;pointer-events:none}
+.book.nocover .pvc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.book.nocover .pvc svg{width:22px!important;height:22px!important;color:var(--acc)!important}
 .book.nocover span{display:grid;gap:8px;justify-items:center;font-size:13px;font-weight:700}
 .book.nocover svg{width:34px;height:34px;color:var(--acc-l)}
 .dhero .cv .edit.hide{display:none}
@@ -990,7 +991,7 @@ function saveSheet(){
   btn.disabled=true;btn.classList.remove('idle');btn.innerHTML='<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';btn.setAttribute('aria-label','Guardado');btn.classList.add('done');
   setTimeout(()=>{hideSheet();toast(msg)},1050);return true;
 }
-function previewHTML(b){return `<div class="pv">${coverHTML({...b,cover:'',title:(b.title||'').trim()||'Título del libro',author:(b.author||'').trim()})}</div><span class="pvc">${ic('cam')}Agregar portada</span>`}
+function previewHTML(b){return `<div class="pv">${coverHTML({...b,cover:'',title:(b.title||'').trim()||'Título del libro',author:(b.author||'').trim()})}</div><span class="pvc" aria-hidden="true">${ic('cam')}</span>`}
 function setDirty(){dirty=true;const s=$('#saveBtn');if(s)s.classList.remove('idle')}
 function dateBtn(k,v){return `<button class="datebtn ${v?'':'empty'}" data-date="${k}"><span class="dtx">${fmtDate(v||today())}</span>${ic('cal')}</button>`}
 function renderSheet(){
