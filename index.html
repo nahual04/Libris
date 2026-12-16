@@ -359,6 +359,10 @@ input,select,textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:
 input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 textarea{min-height:92px;resize:vertical}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g2>.field{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 
 /* stats */
@@ -1142,9 +1146,15 @@ $('#manualBtn').onclick=()=>{
   <div class="g2"><div class="field"><label for="mMin">Minutos</label><input id="mMin" type="number" inputmode="numeric" min="1" required value="${S.profile.goal}"></div>
   <div class="field"><label for="mDay">Día</label><input id="mDay" type="date" value="${today()}" max="${today()}" required></div></div>
   <div class="field"><label for="mBook">Libro</label><select id="mBook"><option value="">Sin libro</option>${l.map(b=>`<option value="${esc(b.id)}" ${b.id===T.bookId?'selected':''}>${esc(b.title)}</option>`).join('')}</select></div>
+  <div class="field"><label for="mPg">Páginas leídas</label><input id="mPg" type="number" inputmode="numeric" min="0" placeholder="0"><div class="sub" id="mPgH" style="margin-top:6px"></div></div>
   <div class="acts"><button type="button" class="btn ghost" data-x>Cancelar</button><button class="btn pri">Guardar</button></div></form>`);
   $('#modalBox [data-x]').onclick=closeModal;
-  $('#mf').onsubmit=e=>{e.preventDefault();const mins=+$('#mMin').value;if(!mins)return;logSession($('#mBook').value,mins*60,$('#mDay').value,12,true);closeModal();renderAll();sfx('save',15);toast('Lectura registrada')};
+  const pgHint=()=>{const b=S.books[$('#mBook').value],n=Math.max(0,+$('#mPg').value||0);$('#mPg').disabled=!b;$('#mPgH').textContent=b?(b.pages?`Vas en la página ${Math.min(b.pages,(b.page||0)+n)} de ${b.pages}`:`Vas en la página ${(b.page||0)+n}`):'Elige un libro para sumar páginas'};
+  $('#mBook').onchange=pgHint;$('#mPg').oninput=pgHint;pgHint();
+  $('#mf').onsubmit=e=>{e.preventDefault();const mins=+$('#mMin').value;if(!mins)return;const id=$('#mBook').value,n=Math.max(0,Math.round(+$('#mPg').value||0));
+    logSession(id,mins*60,$('#mDay').value,12,true);let msg='Lectura registrada';
+    if(id&&n&&S.books[id]){let b={...S.books[id]};if(b.status==='por-leer'||b.status==='abandonado'){b.status='leyendo';if(!b.start)b.start=$('#mDay').value}b=applyPatch(b,'page',(b.page||0)+n);persistBook(b);msg=b.status==='leido'?'¡Libro terminado!':`Lectura registrada · +${n} págs.`}
+    closeModal();renderAll();sfx('save',15);toast(msg)};
 };
 function renderMini(){
   const show=(T.running||T.acc>0)&&cur()!=='leer';
