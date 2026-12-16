@@ -179,6 +179,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .opt .oi svg{width:22px;height:22px;stroke-width:2.2}
 .opt b{display:block;font-size:16px}.opt small{display:block;font-size:12.5px;color:var(--mut);font-weight:700}
 .opt:active{transform:scale(.97)}
+.opt.trap{border:2.5px dashed var(--acc);background:var(--acc2)}
+.ptrap{flex:1;min-height:42px;outline:none;border-radius:10px;padding:10px;font-weight:700;color:var(--mut);-webkit-user-select:text;user-select:text}
+.ptrap:empty::before{content:'Toca aquí y elige Pegar';color:var(--mut)}
 .crop{position:relative;width:min(240px,62vw);aspect-ratio:2/3;margin:16px auto 0;border-radius:10px;overflow:hidden;background:#111;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .crop img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}
 .cframe{position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);pointer-events:none;background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 33.3% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 66.6% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 0 33.3%/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 0 66.6%/100% 1px no-repeat}
@@ -777,11 +780,30 @@ async function pickImage(maxW,mode,ratio){
     f.click();
   });
 }
-async function pasteImage(maxW){
-  if(navigator.clipboard&&navigator.clipboard.read){try{const items=await navigator.clipboard.read();for(const it of items){const t=it.types.find(x=>x.startsWith('image/'));if(t)return blobToCover(await it.getType(t),maxW)}
-      for(const it of items)if(it.types.includes('text/plain')){const s=(await (await it.getType('text/plain')).text()).trim();if(/^https?:\/\//.test(s))return imgToCover(s,maxW)}
-      toast('No hay una imagen copiada');return null}catch(e){}}
-  toast('No pude leer el portapapeles. Copia una imagen e inténtalo de nuevo.');return null}
+const IMGRX=/<img[^>]+src=["']([^"']+)["']/i;
+async function fromItems(items,maxW){ // ClipboardItem[]
+  for(const it of items){const t=it.types.find(x=>/^image\//i.test(x));if(t)return blobToCover(await it.getType(t),maxW)}
+  for(const it of items){if(it.types.includes('text/html')){const s=await (await it.getType('text/html')).text(),m=s.match(IMGRX);if(m){if(m[1].startsWith('data:'))return blobToCover(await (await fetch(m[1])).blob(),maxW);if(/^https?:/.test(m[1]))return imgToCover(m[1],maxW)}}}
+  for(const it of items){for(const t of ['text/uri-list','text/plain'])if(it.types.includes(t)){const s=(await (await it.getType(t)).text()).trim().split(/\s+/)[0];if(/^https?:\/\//.test(s))return imgToCover(s,maxW)}}
+  return undefined}
+async function fromData(dt,maxW){ // DataTransfer
+  const f=[...(dt.items||[])].find(x=>x.kind==='file'&&/^image\//.test(x.type));if(f)return blobToCover(f.getAsFile(),maxW);
+  const html=dt.getData('text/html'),m=html&&html.match(IMGRX);if(m&&/^(https?:|data:)/.test(m[1]))return m[1].startsWith('data:')?blobToCover(await (await fetch(m[1])).blob(),maxW):imgToCover(m[1],maxW);
+  const s=(dt.getData('text/uri-list')||dt.getData('text')||'').trim().split(/\s+/)[0];if(/^https?:\/\//.test(s))return imgToCover(s,maxW);return undefined}
+function pasteImage(maxW,row){
+  // se llama dentro del toque: Safari exige que read() empiece aquí mismo
+  const p=navigator.clipboard&&navigator.clipboard.read?navigator.clipboard.read():Promise.reject(new Error('no-api'));
+  return p.then(async items=>{const r=await fromItems(items,maxW);if(r===undefined){toast('No encontré una imagen en el portapapeles');return null}return r},
+    ()=>pasteTrap(maxW,row))}
+function pasteTrap(maxW,row){return new Promise(res=>{
+  // respaldo cuando el navegador no deja leer el portapapeles: pegar directo en la opción
+  if(!row){toast('Tu navegador no permite leer el portapapeles');return res(null)}
+  row.innerHTML=`<span class="oi">${ic('paste')}</span><span class="ptrap" contenteditable="true" aria-label="Pega aquí la imagen"></span>`;row.classList.add('trap');
+  const t=row.querySelector('.ptrap');t.focus();toast(matchMedia('(pointer:coarse)').matches?'Toca el recuadro y elige Pegar':'Presiona ⌘V o Ctrl+V');
+  const done=r=>{document.removeEventListener('paste',on,true);res(r)};
+  const on=async e=>{e.preventDefault();const r=await fromData(e.clipboardData||{},maxW);if(r===undefined){toast('Eso no es una imagen');return}closeModal();done(r)};
+  document.addEventListener('paste',on,true);
+  $('#modalBox [data-x]').onclick=()=>{closeModal();done(null)}})}
 function linkImage(maxW){return new Promise(res=>{modal(`<h2>Imagen desde un enlace</h2><p class="sub">Pega el link de la imagen de la portada.</p><form id="lf"><div class="field"><input id="lUrl" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></div><div class="acts"><button type="button" class="btn gray" data-x>Cancelar</button><button class="btn blk">Usar imagen</button></div></form>`);
   $('#modalBox [data-x]').onclick=()=>{closeModal();res(null)};
   $('#lf').onsubmit=async e=>{e.preventDefault();let s=$('#lUrl').value.trim();if(!/^https?:\/\//.test(s)){toast('Escribe un link que empiece con https://');return}closeModal();toast('Cargando imagen…');
@@ -791,7 +813,7 @@ function coverMenu(maxW){return new Promise(res=>{const O=[['paste','paste','Peg
   modal(`<h2>Portada</h2><div class="opts">${O.map(o=>`<button class="opt" data-o="${o[0]}"><span class="oi">${ic(o[1])}</span><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}</div><div class="acts"><button class="btn gray" data-x>Cancelar</button></div>`);
   $('#modalBox [data-x]').onclick=()=>{closeModal();res(null)};
   $('#modalBox').querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{const o=b.dataset.o;
-    if(o==='paste'){closeModal();return res(await pasteImage(maxW))}
+    if(o==='paste'){pasteImage(maxW,b).then(r=>{if(!r&&!b.classList.contains('trap'))closeModal();res(r)});return}
     if(o==='link')return res(await linkImage(maxW));
     closeModal();res(await pickImage(maxW,o==='camera'?'camera':o==='file'?'file':'upload'))})})}
 function dropAsset(id){if(id&&assets)assets.delete(id).catch(()=>{})}
