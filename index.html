@@ -887,20 +887,12 @@ async function fromData(dt,maxW){ // DataTransfer
   if(dt.files&&dt.files.length&&/^image\//.test(dt.files[0].type))return blobToCover(dt.files[0],maxW);
   const src=htmlImg(dt.getData&&dt.getData('text/html'));if(src)return srcToCover(src,maxW);
   const s=gUrl(dt.getData&&(dt.getData('text/uri-list')||dt.getData('text')));if(s)return imgToCover(s,maxW);return undefined}
-function pasteImage(maxW,row){
+function pasteImage(maxW){
   // se llama dentro del toque: Safari exige que read() empiece aquí mismo
-  const p=navigator.clipboard&&navigator.clipboard.read?navigator.clipboard.read():Promise.reject(new Error('no-api'));
-  return p.then(async items=>{let r;try{r=await fromItems(items,maxW)}catch(e){r=undefined}if(r===undefined)return pasteTrap(maxW,row);return r},
-    ()=>pasteTrap(maxW,row))}
-function pasteTrap(maxW,row){return new Promise(res=>{
-  // respaldo cuando el navegador no deja leer el portapapeles: pegar directo en la opción
-  if(!row){toast('Tu navegador no permite leer el portapapeles');return res(null)}
-  row.innerHTML=`<span class="oi">${ic('paste')}</span><span class="ptrap" contenteditable="true" aria-label="Pega aquí la imagen"></span>`;row.classList.add('trap');
-  const t=row.querySelector('.ptrap');t.focus();toast(matchMedia('(pointer:coarse)').matches?'Toca el recuadro y elige Pegar':'Presiona ⌘V o Ctrl+V');
-  const done=r=>{document.removeEventListener('paste',on,true);res(r)};
-  const on=async e=>{e.preventDefault();const r=await fromData(e.clipboardData||{},maxW);if(r===undefined){toast('Eso no es una imagen');return}closeModal();done(r)};
-  document.addEventListener('paste',on,true);
-  $('#modalBox [data-x]').onclick=()=>{closeModal();done(null)}})}
+  if(!(navigator.clipboard&&navigator.clipboard.read)){toast('Este navegador no deja leer el portapapeles. Usa Link o Subir imagen');return Promise.resolve(null)}
+  return navigator.clipboard.read().then(async items=>{let r;try{r=await fromItems(items,maxW)}catch(e){r=undefined}
+      if(r===undefined){toast('No encontré una imagen en el portapapeles');return null}return r},
+    e=>{toast(e&&e.name==='NotAllowedError'?'No se pudo leer el portapapeles. Toca Pegar cuando aparezca':'No encontré una imagen en el portapapeles');return null})}
 function linkImage(maxW){return new Promise(res=>{modal(`<h2>Imagen desde un enlace</h2><p class="sub">Pega el link de la imagen de la portada.</p><form id="lf"><div class="field"><input id="lUrl" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></div><div class="acts"><button type="button" class="btn gray" data-x>Cancelar</button><button class="btn blk">Usar imagen</button></div></form>`);
   $('#modalBox [data-x]').onclick=()=>{closeModal();res(null)};
   $('#lf').onsubmit=async e=>{e.preventDefault();let s=gUrl($('#lUrl').value)||$('#lUrl').value.trim();if(!/^https?:\/\//.test(s)){toast('Escribe un link que empiece con https://');return}closeModal();toast('Cargando imagen…');
@@ -910,7 +902,7 @@ function coverMenu(maxW){return new Promise(res=>{const O=[['paste','paste','Peg
   modal(`<h2>Portada</h2><div class="opts">${O.map(o=>`<button class="opt" data-o="${o[0]}"><span class="oi">${ic(o[1])}</span><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}</div><div class="acts"><button class="btn gray" data-x>Cancelar</button></div>`);
   $('#modalBox [data-x]').onclick=()=>{closeModal();res(null)};
   $('#modalBox').querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{const o=b.dataset.o;
-    if(o==='paste'){pasteImage(maxW,b).then(r=>{if(!r&&!b.classList.contains('trap'))closeModal();res(r)});return}
+    if(o==='paste'){pasteImage(maxW).then(r=>{if(!r)closeModal();res(r)});return}
     if(o==='link')return res(await linkImage(maxW));
     closeModal();res(await pickImage(maxW,o==='camera'?'camera':o==='file'?'file':'upload'))})})}
 function dropAsset(id){if(id&&assets)assets.delete(id).catch(()=>{})}
