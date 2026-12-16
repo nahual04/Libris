@@ -1086,9 +1086,9 @@ const DOWL=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 function streakCard(){
   const st=streaks(),ts=todaySec(),g=goalS(),td=today();
   const t=dayTotals();t[td]=ts;
-  const sun=addD(td,-parseD(td).getDay()+wkOff*7);
+  const sun=addD(td,-((parseD(td).getDay()+6)%7)+wkOff*7);
   let days='';for(let i=0;i<7;i++){const d=addD(sun,i),v=t[d]||0,fut=d>td;
-    days+=`<div class="day ${i===0?'sun':''} ${d===td?'today':''} ${fut?'fut':v>=g?'met':v>0?'part':''}" title="${v?Math.round(v/60)+' min':''}"><small>${DOWL[i]}</small><b>${parseD(d).getDate()}</b><i></i></div>`}
+    days+=`<div class="day ${i===6?'sun':''} ${d===td?'today':''} ${fut?'fut':v>=g?'met':v>0?'part':''}" title="${v?Math.round(v/60)+' min':''}"><small>${DOWL[(i+1)%7]}</small><b>${parseD(d).getDate()}</b><i></i></div>`}
   const left=Math.max(0,Math.ceil((g-ts)/60));
   const mes=parseD(sun).toLocaleDateString('es',{month:'long'});
   return `<div class="sh"><div><h3>Racha de lectura</h3><div class="sub"><strong style="color:var(--acc-l)">${st.cur} ${st.cur===1?'día':'días'}</strong> seguidos${wkOff?' · '+mes:''}</div></div>
