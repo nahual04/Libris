@@ -1669,9 +1669,9 @@ function newGenre(cb){modal(`<h2>Nuevo género</h2><p class="sub">Aparecerá en 
     const l=genreList();if(l.some(x=>x.toLowerCase()===v.toLowerCase())){toast('Ese género ya existe');return}
     S.profile.genres=gsort([...l,v]);persistProfile();closeModal();sfx('pop',8);toast('Género creado');if(cb)cb(v);if(cur()==='generos')renderGenres()}}
 function renderGenres(){const l=genreList();
-  $('#genreList').innerHTML=`<div class="glass glist">${l.map((g,i)=>{const n=genreCount(g);return `<div class="grow2" style="--i:${i}"><span class="gi">${ic('tag')}</span><div class="grow"><b>${esc(g)}</b><small>${n?`${n} ${n===1?'libro':'libros'}`:'Sin libros'}</small></div><button class="icobtn sm" data-gdel="${esc(g)}" aria-label="Eliminar ${esc(g)}">${ic('trash')}</button></div>`}).join('')}</div>`}
+  $('#genreList').innerHTML=`<div class="glass glist">${l.map((g,i)=>{const n=genreCount(g);return `<div class="grow2" style="--i:${i}"><span class="gi">${ic('tag')}</span><div class="grow"><b>${esc(g)}</b><small>${n?`${n} ${n===1?'libro':'libros'}`:'Sin libros'}</small></div><button class="icobtn sm" data-gedit="${esc(g)}" aria-label="Editar ${esc(g)}">${ic('edit')}</button><button class="icobtn sm" data-gdel="${esc(g)}" aria-label="Eliminar ${esc(g)}">${ic('trash')}</button></div>`}).join('')}</div>`}
 $('#addGenre').onclick=()=>newGenre();
-$('#genreList').addEventListener('click',e=>{const b=e.target.closest('[data-gdel]');if(!b)return;const g=b.dataset.gdel,n=genreCount(g);
+$('#genreList').addEventListener('click',e=>{const ed=e.target.closest('[data-gedit]');if(ed){renameItem('genre',ed.dataset.gedit);return}const b=e.target.closest('[data-gdel]');if(!b)return;const g=b.dataset.gdel,n=genreCount(g);
   confirmBox(`¿Eliminar “${g}”?`,n?`Se quitará de la lista. ${n===1?'El libro que lo tiene lo conserva':'Los '+n+' libros que lo tienen lo conservan'}.`:'Se quitará de la lista de géneros.','Eliminar',()=>{S.profile.genres=genreList().filter(x=>x!==g);persistProfile();renderGenres();sfx('close',10)},{icon:'trash'})});
 function genrePicker(curG,onPick){const l=genreList();if(curG&&!l.some(x=>x.toLowerCase()===curG.toLowerCase()))l.unshift(curG);
   modal(`<h2>Género</h2><div class="gpick">${l.map(g=>`<button data-g="${esc(g)}" aria-pressed="${g===curG}">${esc(g)}${g===curG?ic('check'):''}</button>`).join('')}</div><div class="acts"><button class="btn gray" data-x>Cancelar</button><button class="btn blk" data-new>${ic('plus')}Nuevo</button></div>`);
@@ -1681,13 +1681,23 @@ function authorList(){if(!Array.isArray(S.profile.authors)){S.profile.authors=gs
 function addAuthor(a){a=String(a||'').trim().replace(/\s+/g,' ');if(!a)return;const l=authorList();if(l.some(x=>norm(x)===norm(a)))return;S.profile.authors=gsort([...l,a]);persistProfile()}
 function authorCount(a){return books().filter(b=>norm(b.author)===norm(a)).length}
 function renderAuthors(){const l=authorList();
-  $('#authorList').innerHTML=l.length?`<div class="glass glist">${l.map((g,i)=>{const n=authorCount(g);return `<div class="grow2" style="--i:${Math.min(i,14)}"><span class="gi">${ic('user')}</span><div class="grow"><b>${esc(g)}</b><small>${n?`${n} ${n===1?'libro':'libros'}`:'Sin libros'}</small></div><button class="icobtn sm" data-adel="${esc(g)}" aria-label="Eliminar ${esc(g)}">${ic('trash')}</button></div>`}).join('')}</div>`:`<div class="glass empty"><h2 style="margin-top:0">Sin autores todavía</h2><p>Se guardan solos cuando escribes el autor de un libro, o agrégalos con el botón +.</p></div>`}
+  $('#authorList').innerHTML=l.length?`<div class="glass glist">${l.map((g,i)=>{const n=authorCount(g);return `<div class="grow2" style="--i:${Math.min(i,14)}"><span class="gi">${ic('user')}</span><div class="grow"><b>${esc(g)}</b><small>${n?`${n} ${n===1?'libro':'libros'}`:'Sin libros'}</small></div><button class="icobtn sm" data-aedit="${esc(g)}" aria-label="Editar ${esc(g)}">${ic('edit')}</button><button class="icobtn sm" data-adel="${esc(g)}" aria-label="Eliminar ${esc(g)}">${ic('trash')}</button></div>`}).join('')}</div>`:`<div class="glass empty"><h2 style="margin-top:0">Sin autores todavía</h2><p>Se guardan solos cuando escribes el autor de un libro, o agrégalos con el botón +.</p></div>`}
 $('#addAuthor').onclick=()=>{modal(`<h2>Nuevo autor</h2><p class="sub">Aparecerá como sugerencia al escribir el autor de un libro.</p><form id="af"><div class="field"><input id="aName" maxlength="60" placeholder="Ej. Gabriel García Márquez" autocomplete="off" autocapitalize="words"></div><div class="acts"><button type="button" class="btn gray" data-x>Cancelar</button><button class="btn blk">Agregar</button></div></form>`);
   $('#modalBox [data-x]').onclick=closeModal;
   $('#af').onsubmit=e=>{e.preventDefault();const v=$('#aName').value.trim();if(!v){toast('Escribe el nombre del autor');return}
     if(authorList().some(x=>norm(x)===norm(v))){toast('Ese autor ya está en la lista');return}addAuthor(v);closeModal();sfx('pop',8);toast('Autor agregado');renderAuthors()}};
-$('#authorList').addEventListener('click',e=>{const b=e.target.closest('[data-adel]');if(!b)return;const g=b.dataset.adel;
+$('#authorList').addEventListener('click',e=>{const ed=e.target.closest('[data-aedit]');if(ed){renameItem('author',ed.dataset.aedit);return}const b=e.target.closest('[data-adel]');if(!b)return;const g=b.dataset.adel;
   confirmBox(`¿Eliminar a “${g}”?`,'Se quitará de las sugerencias. Los libros conservan su autor.','Eliminar',()=>{S.profile.authors=authorList().filter(x=>x!==g);persistProfile();renderAuthors();sfx('close',10)},{icon:'trash'})});
+function renameItem(k,old){const G=k==='genre';
+  modal(`<h2>Editar ${G?'género':'autor'}</h2><p class="sub">El cambio se aplicará a todos los libros que lo usan.</p><form id="rnf"><div class="field"><input id="rnV" maxlength="${G?40:60}" value="${esc(old)}" autocomplete="off" autocapitalize="words"></div><div class="acts"><button type="button" class="btn gray" data-x>Cancelar</button><button class="btn pri">Guardar</button></div></form>`);
+  $('#modalBox [data-x]').onclick=closeModal;
+  $('#rnf').onsubmit=e=>{e.preventDefault();const v=$('#rnV').value.trim().replace(/\s+/g,' ');if(!v){toast('Escribe el nombre');return}if(v===old){closeModal();return}
+    const same=x=>norm(x)===norm(old);let n=0;
+    books().forEach(b=>{if(same(b[k]||'')){persistBook({...b,[k]:v});n++}});
+    if(G){S.profile.genres=gsort(genreList().filter(x=>!same(x)).concat(v));if(genreF.has(old)){genreF.delete(old);genreF.add(v)}}
+    else{S.profile.authors=gsort(authorList().filter(x=>!same(x)).concat(v));if(authorF.has(old)){authorF.delete(old);authorF.add(v)}}
+    persistProfile();closeModal();sfx('save',10);toast(n?`Actualizado en ${n} ${n===1?'libro':'libros'}`:'Guardado');
+    G?renderGenres():renderAuthors();shelfKey=''}}
 function acShow(inp){const box=$('#acl');if(!box)return;const v=norm(inp.value);
   const l=v?authorList().filter(a=>norm(a).includes(v)&&norm(a)!==v).sort((a,b)=>(norm(b).startsWith(v)-norm(a).startsWith(v))).slice(0,5):[];
   box.innerHTML=l.map(a=>`<button type="button" role="option" data-ac="${esc(a)}">${ic('user')}${esc(a)}</button>`).join('');box.classList.toggle('on',l.length>0)}
