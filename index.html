@@ -662,7 +662,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 </div>
 
 <nav class="nav" aria-label="Secciones">
-  <svg class="navbg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z" fill="#222222"/><path d="M0 24C70 8 150 2 220 4S350 12 400 22" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="navglow" id="glw"></div><div class="navband"></div>
+  <svg class="navbg" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C70 8 150 2 220 4S350 12 400 22V100H0Z" fill="#222222"/><path id="navCurve" d="M0 24C70 8 150 2 220 4S350 12 400 22" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="navglow" id="glw"></div><div class="navband"></div>
   <div class="tabs">
   <a href="#repisa"><svg class="i"><use href="#i-shelf"/></svg><span class="lbl">Repisa</span></a>
   <a href="#deseados"><svg class="i"><use href="#i-heart"/></svg><span class="lbl">Deseados</span></a>
@@ -987,7 +987,14 @@ function route(){
   document.querySelectorAll('nav.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   placeGlow();window.scrollTo(0,0);renderView(v);renderMini();
 }
-function placeGlow(){const a=document.querySelector('nav.nav a[aria-current]'),n=document.querySelector('nav.nav');if(!a)return;const ic=a.querySelector('svg').getBoundingClientRect(),q=n.getBoundingClientRect();const x=ic.left-q.left+ic.width/2,ax=q.width*.54,u=Math.max(-.98,Math.min(.98,(x-q.width/2)/ax)),s=Math.sqrt(1-u*u),dy=14*(1-s),ang=Math.atan(14*u/(ax*s))*180/Math.PI;$('#glw').style.transform=`translate(${x.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`}
+let NAVPTS=null;
+function placeIcons(){const n=document.querySelector('nav.nav'),c=document.getElementById('navCurve');if(!n||!c)return;
+  if(!NAVPTS){NAVPTS=[];const L=c.getTotalLength();for(let i=0;i<=200;i++){const p=c.getPointAtLength(L*i/200);NAVPTS.push([p.x,p.y])}}
+  const q=n.getBoundingClientRect(),sx=q.width/400,sy=q.height/100,yAt=x=>{const u=x/sx;let i=NAVPTS.findIndex(p=>p[0]>=u);if(i<=0)i=1;const [x0,y0]=NAVPTS[i-1],[x1,y1]=NAVPTS[i]||NAVPTS[i-1];return (y0+(y1-y0)*((u-x0)/((x1-x0)||1)))*sy};
+  const ymin=Math.min(...NAVPTS.map(p=>p[1]))*sy;
+  n.querySelectorAll('.tabs a').forEach(a=>{a.style.transform='none';const r=a.getBoundingClientRect(),x=r.left-q.left+r.width/2,dy=(yAt(x)-ymin)*.9,ang=Math.atan2(yAt(x+6)-yAt(x-6),12)*180/Math.PI;
+    a.style.transform=`translateY(${dy.toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`})}
+function placeGlow(){placeIcons();const a=document.querySelector('nav.nav a[aria-current]'),n=document.querySelector('nav.nav');if(!a)return;const ic=a.querySelector('svg').getBoundingClientRect(),q=n.getBoundingClientRect();const x=ic.left-q.left+ic.width/2,ax=q.width*.54,u=Math.max(-.98,Math.min(.98,(x-q.width/2)/ax)),s=Math.sqrt(1-u*u),dy=14*(1-s),ang=Math.atan(14*u/(ax*s))*180/Math.PI;$('#glw').style.transform=`translate(${x.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`}
 addEventListener('resize',placeGlow);const navRO=new ResizeObserver(placeGlow);navRO.observe(document.querySelector('nav.nav'));
 addEventListener('hashchange',route);
 document.querySelector('nav.nav').addEventListener('click',()=>sfx('tap',8));
