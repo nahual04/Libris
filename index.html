@@ -1121,8 +1121,8 @@ function renderView(v){({repisa:renderShelf,deseados:renderWish,leer:renderTimer
 function cur(){return VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'repisa'}
 function applyTheme(){const t=S.profile.theme||'claro',r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.dataset.theme=t==='oscuro'?'dark':'light';
   document.querySelectorAll('#themeSeg [data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t))}
-const SPT0=Date.now();function splashOut(){const sp=document.getElementById('splash');if(!sp||sp.dataset.go)return;sp.dataset.go=1;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),700)},Math.max(0,1500-(Date.now()-SPT0)))}
-setTimeout(()=>splashOut(),6000);
+const SPT0=Date.now();function splashOut(){const sp=document.getElementById('splash');if(!sp||sp.dataset.go)return;sp.dataset.go=1;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),700)},Math.max(0,2500-(Date.now()-SPT0)))}
+setTimeout(()=>splashOut(),7000);
 function renderAll(){applyTheme();renderView(cur());renderMini();checkAch()}
 let ready=false;
 function checkAch(force){if(!ready)return;if(!force&&($('#sheet').classList.contains('on')||$('#modal').classList.contains('on')))return;NOLIVE=true;let m;try{m=metrics()}finally{NOLIVE=false}const got=ACH.filter(a=>{const [c,n]=a[3](m);return c>=n}).map(a=>a[0]);let seen=null;try{seen=JSON.parse(localStorage.getItem('racha-ach')||'null')}catch(e){}
