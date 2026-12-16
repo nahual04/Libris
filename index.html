@@ -145,6 +145,7 @@ body.dragging{-webkit-user-select:none;user-select:none}
 .dpg button:active{transform:scale(.88)}
 .dpg button.sun{color:var(--acc-l)}
 .dpg button.out{color:var(--mut);opacity:.4}
+.dpg button:disabled{opacity:.18;text-decoration:line-through;pointer-events:none}
 .dpg button.td{font-weight:900}
 .dpg button.sel{color:var(--acc-l);font-weight:900}
 .dpg button.sel::after{content:"";position:absolute;left:30%;right:30%;bottom:5px;height:3px;border-radius:3px;background:var(--acc);animation:grow .35s var(--spring)}
@@ -939,18 +940,19 @@ function confirmBox(title,text,okLabel,fn,o={}){
 /* ---------- date picker ---------- */
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const calIc=d=>`<svg viewBox="0 0 80 72"><rect x="22" y="2" width="7" height="12" rx="3.5" fill="#E8412F"/><rect x="51" y="2" width="7" height="12" rx="3.5" fill="#E8412F"/><path d="M8 14a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v4l3 44a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6l3-44z" fill="#C20000"/><path d="M8 14a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v22H8z" fill="#E0291E"/><rect x="5" y="66" width="70" height="5" rx="2.5" fill="#9e0000"/><text x="40" y="54" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="36" fill="#fff">${pad(d)}</text></svg>`;
-function datePicker(val,onPick){
+function datePicker(val,onPick,lim){lim=lim||{};const ok=ds=>(!lim.min||ds>=lim.min)&&(!lim.max||ds<=lim.max);
   let sel=val||'',base=parseD(val||today()),y=base.getFullYear(),m=base.getMonth();const ty=new Date().getFullYear();
   const grid=()=>{const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());let h=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'].map((w,i)=>`<div class="wd ${i?'':'sun'}">${w}</div>`).join('');
     const last=new Date(y,m+1,0).getDate(),rows=Math.ceil((first.getDay()+last)/7);
-    for(let i=0;i<rows*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=dstr(d);h+=`<button data-d="${ds}" class="${d.getMonth()!==m?'out':''} ${d.getDay()===0?'sun':''} ${ds===sel?'sel':''} ${ds===today()?'td':''}" aria-label="${d.getDate()} de ${MESES[d.getMonth()]}">${pad(d.getDate())}</button>`}
+    for(let i=0;i<rows*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=dstr(d);h+=`<button data-d="${ds}" ${ok(ds)?'':'disabled'} class="${d.getMonth()!==m?'out':''} ${d.getDay()===0?'sun':''} ${ds===sel?'sel':''} ${ds===today()?'td':''}" aria-label="${d.getDate()} de ${MESES[d.getMonth()]}">${pad(d.getDate())}</button>`}
     $('#dpg').innerHTML=h;$('#dpIc').innerHTML=calIc(sel?parseD(sel).getDate():new Date().getDate())};
   modal(`<div class="dp"><div class="dph"><h2>Selecciona<br>la fecha</h2><div class="calic" id="dpIc"></div></div>
   <div class="dps"><select id="dpM" aria-label="Mes">${MESES.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n}</option>`).join('')}</select><select id="dpY" aria-label="Año">${Array.from({length:12},(_,i)=>ty-10+i).map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select></div>
   <div class="dpg" id="dpg"></div><button class="confirm" id="dpOk">Confirmar</button>${val?'<button class="clr" id="dpClr">Quitar fecha</button>':''}</div>`);
   grid();
-  $('#dpM').onchange=e=>{m=+e.target.value;sfx('tap',5);grid()};$('#dpY').onchange=e=>{y=+e.target.value;sfx('tap',5);grid()};
-  $('#dpg').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;sel=b.dataset.d;const d=parseD(sel);if(d.getMonth()!==m||d.getFullYear()!==y){m=d.getMonth();y=d.getFullYear();$('#dpM').value=m;$('#dpY').value=y}sfx('pop',6);grid()};
+  const keep=()=>{if(!sel)return;const dd=Math.min(parseD(sel).getDate(),new Date(y,m+1,0).getDate());let ns=dstr(new Date(y,m,dd));if(lim.min&&ns<lim.min)ns=lim.min;if(lim.max&&ns>lim.max)ns=lim.max;sel=ns};
+  $('#dpM').onchange=e=>{m=+e.target.value;keep();sfx('tap',5);grid()};$('#dpY').onchange=e=>{y=+e.target.value;keep();sfx('tap',5);grid()};
+  $('#dpg').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;sel=b.dataset.d;const d=parseD(sel);if(d.getMonth()!==m||d.getFullYear()!==y){m=d.getMonth();y=d.getFullYear();$('#dpM').value=m;$('#dpY').value=y}sfx('pop',6);grid()};
   $('#dpOk').onclick=()=>{closeModal();onPick(sel);sfx('save',10)};
   const c=$('#dpClr');if(c)c.onclick=()=>{closeModal();onPick('')};
 }
@@ -1348,7 +1350,7 @@ $('#sheetIn').addEventListener('click',async e=>{
   if(t.hasAttribute('data-save')){if(dirty||isNew)saveSheet();return}
   if(t.hasAttribute('data-golink')){let u=(curB().link||'').trim();if(!u){toast('Agrega primero el link');return}if(!/^https?:\/\//i.test(u))u='https://'+u;window.open(u,'_blank','noopener');return}
   if(t.hasAttribute('data-genre')){genrePicker((curB().genre||'').trim(),g=>{patch('genre',g);const x=$('#sheetIn [data-genre]');if(x){x.classList.remove('empty');x.querySelector('.dtx').textContent=g}});return}
-  if(t.dataset.date){const k=t.dataset.date;datePicker(curB()[k],v=>{const b=patch(k,v);refreshPct(b)});return}
+  if(t.dataset.date){const k=t.dataset.date,cb=curB();datePicker(cb[k],v=>{if(v&&k==='end'&&cb.start&&v<cb.start){toast('La fecha de fin no puede ser antes del inicio');return}if(v&&k==='start'&&cb.end&&v>cb.end){toast('La fecha de inicio no puede ser después del fin');return}const b=patch(k,v);refreshPct(b)},k==='end'?{min:cb.start||''}:{max:cb.end||''});return}
   if(t.hasAttribute('data-rmcover')){const old=curB().coverId;if(old&&old!==origCover)dropAsset(old);patch('cover','');patch('coverId','');sfx('close',10);renderSheet();return}
   if(t.hasAttribute('data-toshelf')){patch('status','por-leer');patch('rack',curRack());const b={...draft,title:(draft.title||'').trim()||'Sin título'};if(origCover&&origCover!==b.coverId)dropAsset(origCover);origCover=b.coverId||'';persistBook(b);draft={...b};dirty=false;sfx('thunk',15);confetti(40);toast('Enviado a tu repisa como «Por leer»');renderSheet();return}
   if(t.dataset.st){sfx('pop',8);const b=patch('status',t.dataset.st);if(b.status==='leido'){confetti(60);sfx('fanfare')}refreshPct(b);const pi=$('#sheetIn [data-k=page]');if(pi)pi.value=b.page||0;return}
