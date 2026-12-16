@@ -1076,7 +1076,7 @@ function renderShelf(){
 }
 let shelfKey='';
 function shelfOrd(b){return typeof b.order==='number'?b.order:(b.created||0)}
-function shelfCmp(a,b){return shelfOrd(a)-shelfOrd(b)||(a.created||0)-(b.created||0)||String(a.id).localeCompare(String(b.id))}
+function shelfCmp(a,b){return shelfOrd(b)-shelfOrd(a)||(b.created||0)-(a.created||0)||String(a.id).localeCompare(String(b.id))}
 /* arrastrar para reordenar */
 let DR=null,dragJust=0;
 (function(){const root=$('#shelves');
@@ -1096,7 +1096,7 @@ let DR=null,dragJust=0;
   const end=e=>{if(!DR||(e.pointerId!==undefined&&e.pointerId!==DR.pid))return;const d=DR;if(!d.on){clear();return}
     dragJust=Date.now();const tid=d.tg&&d.tg.dataset.open;clear();if(!tid||e.type==='pointercancel')return;
     const all=shelfBooks().sort(shelfCmp),from=all.findIndex(b=>b.id===d.id),to=all.findIndex(b=>b.id===tid);if(from<0||to<0)return;
-    const [m]=all.splice(from,1);all.splice(to,0,m);all.forEach((b,i)=>{if(b.order!==i*10)persistBook({...b,order:i*10})});
+    const [m]=all.splice(from,1);all.splice(to,0,m);all.forEach((b,i)=>{const o=(all.length-i)*10;if(b.order!==o)persistBook({...b,order:o})});
     sfx('thunk',[10,30,10]);shelfKey='';renderShelf()};
   addEventListener('pointerup',end);addEventListener('pointercancel',end);
   root.addEventListener('click',e=>{if(Date.now()-dragJust<400){e.stopPropagation();e.preventDefault()}},true);
