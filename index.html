@@ -1262,8 +1262,13 @@ function patch(k,v){draft=applyPatch(draft,k,v);setDirty();return draft}
 function refreshPct(b){if(!$('#pctB'))return;const p=pct(b);$('#pctB').textContent=p+'%';$('#pctBar').style.width=p+'%';$('#pctT').textContent=b.pages?`${b.page||0} de ${b.pages} páginas`:'';
   document.querySelectorAll('#sheetIn [data-st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.st===b.status));
   $('#dS').innerHTML=dateBtn('start',b.start);$('#dE').innerHTML=dateBtn('end',b.end)}
-$('#sheetIn').addEventListener('pointerdown',e=>{const o=e.target.closest('[data-ac]');if(!o)return;e.preventDefault();const inp=$('#sheetIn [data-k=author]');inp.value=o.dataset.ac;inp.dispatchEvent(new Event('input',{bubbles:true}));acHide();sfx('tap',6)});
-$('#sheetIn').addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.k==='author')setTimeout(acHide,150)});
+let acT=0;
+$('#sheetIn').addEventListener('pointerdown',e=>{if(e.target.closest('[data-ac]'))e.preventDefault()});
+$('#sheetIn').addEventListener('mousedown',e=>{if(e.target.closest('[data-ac]'))e.preventDefault()});
+$('#sheetIn').addEventListener('click',e=>{const o=e.target.closest('[data-ac]');
+  if(!o){if(Date.now()-acT<450){e.stopPropagation();e.preventDefault()}return}
+  e.stopPropagation();e.preventDefault();acT=Date.now();const inp=$('#sheetIn [data-k=author]');inp.value=o.dataset.ac;inp.dispatchEvent(new Event('input',{bubbles:true}));acHide();inp.blur();sfx('tap',6)},true);
+$('#sheetIn').addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.k==='author')setTimeout(acHide,350)});
 $('#sheetIn').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;if(k==='author')acShow(e.target);const b=patch(k,e.target.value);if(k==='page'||k==='pages')refreshPct(b);if((k==='title'||k==='author')&&!b.cover){const bt=$('#sheetIn .book.nocover');if(bt)bt.innerHTML=previewHTML(b)}});
 $('#sheetIn').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==='page'||k==='pages')e.target.value=curB()[k]||(k==='page'?0:'')});
 $('#sheetIn').addEventListener('click',async e=>{
