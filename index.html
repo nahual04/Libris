@@ -136,7 +136,7 @@ body.dragging{-webkit-user-select:none;user-select:none}
 #omenu .rc{margin-left:auto;opacity:.8;font-size:12px;font-weight:700}#omenu .rc+svg{margin-left:4px!important;width:16px;height:16px}
 #omenu .mback{opacity:.85;font-size:13px;border-bottom:1px solid rgba(255,255,255,.2);border-radius:14px 14px 0 0;margin-bottom:4px}
 #omenu .ml{display:flex;flex-direction:column;line-height:1.2}#omenu .ml small{font-size:11px;font-weight:600;opacity:.75;margin-top:2px}
-#omenu button[aria-checked=true]{background:rgba(255,255,255,.18)}#omenu button[aria-checked] svg:last-child{margin-left:auto}
+#omenu button[aria-checked=true]{background:rgba(255,255,255,.18)}#omenu button[aria-checked] svg:last-child:not(:first-child){margin-left:auto}
 .btn.dangertx{color:var(--acc-l)!important}
 /* date picker */
 .datebtn{width:100%;height:50px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 9px 0 11px;border-radius:16px;border:1.5px solid var(--line);background:var(--glass2);font-size:15px;font-weight:700;text-align:left}
@@ -601,7 +601,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 <section class="view" id="v-repisa">
   <header class="top"><h1>Libris</h1><button class="plus" id="addBook" aria-label="Agregar libro"><svg class="i"><use href="#i-plus"/></svg></button></header>
   <div class="glass sched" id="streakCard"></div>
-  <div class="toolbar"><div class="chips" id="shelfChips" role="group" aria-label="Filtrar repisa"></div><div class="tright"><button class="tbtn" id="layBtn" data-laym aria-haspopup="menu" aria-expanded="false" aria-label="Acomodo de la repisa"></button><button class="tbtn rackb" id="rackBtn" data-rackm aria-haspopup="menu" aria-expanded="false" aria-label="Repisa"></button><button class="tbtn rackb dotsb" id="dotsBtn" data-opts aria-haspopup="menu" aria-expanded="false" aria-label="Buscar, filtrar y ordenar"><svg class="i"><use href="#i-dots"/></svg></button></div><div class="fmenu" id="fmenu" role="menu" aria-label="Estatus"></div><div class="fmenu rmenu" id="omenu" role="menu" aria-label="Buscar, filtrar y ordenar"></div><div class="fmenu rmenu" id="lmenu" role="menu" aria-label="Acomodo"></div><div class="fmenu rmenu" id="rmenu" role="menu" aria-label="Repisas"></div></div><div class="gbar" id="gbar"></div>
+  <div class="toolbar"><div class="chips" id="shelfChips" role="group" aria-label="Filtrar repisa"></div><div class="tright"><button class="tbtn rackb" id="rackBtn" data-rackm aria-haspopup="menu" aria-expanded="false" aria-label="Repisa"></button><button class="tbtn rackb dotsb" id="dotsBtn" data-opts aria-haspopup="menu" aria-expanded="false" aria-label="Buscar, filtrar y ordenar"><svg class="i"><use href="#i-dots"/></svg></button></div><div class="fmenu" id="fmenu" role="menu" aria-label="Estatus"></div><div class="fmenu rmenu" id="omenu" role="menu" aria-label="Buscar, filtrar y ordenar"></div><div class="fmenu rmenu" id="rmenu" role="menu" aria-label="Repisas"></div></div><div class="gbar" id="gbar"></div>
   <div id="shelves"></div>
 </section>
 
@@ -1132,9 +1132,7 @@ let DR=null,dragJust=0;
 })();
 const LAYS=[['normal','l1','Normal'],['juntos','l2','Juntos'],['inclinado','l3','Inclinados']];
 function renderLay(){const cl=S.profile.shelf||'normal',h=LAYS.map(([k,i,l])=>`<button data-lay="${k}" aria-pressed="${cl===k}" aria-label="${l}" title="${l}">${ic(i)}</button>`).join('');$('#layProf').innerHTML=h;
-  const c=LAYS.find(x=>x[0]===cl)||LAYS[0];$('#layBtn').innerHTML=ic(c[1]);
-  $('#lmenu').innerHTML=LAYS.map(([k,i,l])=>`<button role="menuitemradio" aria-checked="${cl===k}" data-lay="${k}">${ic(i)}${l}${cl===k?ic('check'):''}</button>`).join('');
-  const n=rackCount(),r=curRack();$('#rackBtn').innerHTML=`${ic('shelf')}<span class="rn">${r}</span>`;
+    const n=rackCount(),r=curRack();$('#rackBtn').innerHTML=`${ic('shelf')}<span class="rn">${r}</span>`;
   $('#rmenu').innerHTML=Array.from({length:n},(_,i)=>i+1).map(k=>{const c2=shelfBooks().filter(b=>rackOf(b)===k).length;return `<button role="menuitemradio" aria-checked="${r===k}" data-rack="${k}">${ic('shelf')}${esc(rackName(k))}<small class="rc">${c2}</small>${r===k?ic('check'):''}</button>`}).join('')+`<button role="menuitem" class="addr" data-addrack>${ic('plus')}Nueva repisa</button>`}
 function rackOf(b){return b.rack||1}
 function curRack(){return Math.min(S.profile.rack||1,rackCount())}
@@ -1145,23 +1143,25 @@ function rackName(k){const n=S.profile.rackNames&&S.profile.rackNames[k];return 
 function omenuHTML(view){const c=FILTERS.find(f=>f[0]===filter)||FILTERS[0],so=SORTS.find(x=>x[0]===sortF)||SORTS[0];
   const back=t=>`<button class="mback" data-om="main">${ic('back')}${t}</button>`;
   if(view==='status')return back('Estatus')+FILTERS.map(([k,l])=>`<button role="menuitemradio" aria-checked="${filter===k}" data-f="${k}">${l}${filter===k?ic('check'):''}</button>`).join('');
+  if(view==='lay'){const cl=S.profile.shelf||'normal';return back('Acomodo')+LAYS.map(([k,i,l])=>`<button role="menuitemradio" aria-checked="${cl===k}" data-lay="${k}">${ic(i)}${l}${cl===k?ic('check'):''}</button>`).join('')}
   if(view==='sort')return back('Ordenar')+SORTS.map(([k,l,d])=>`<button role="menuitemradio" aria-checked="${sortF===k}" data-sort="${k}"><span class="ml">${l}<small>${d}</small></span>${sortF===k?ic('check'):''}</button>`).join('');
   return `<button role="menuitem" data-search>${ic('search')}Buscar por nombre</button>
   <button role="menuitem" data-om="status">${ic('bookmark')}Estatus<small class="rc">${c[1]}</small>${ic('next')}</button>
-  <button role="menuitem" data-om="sort">${ic('l1')}Ordenar<small class="rc">${sortF?so[1]:'Repisa'}</small>${ic('next')}</button>
+  <button role="menuitem" data-om="lay">${ic((LAYS.find(x=>x[0]===(S.profile.shelf||'normal'))||LAYS[0])[1])}Acomodo<small class="rc">${(LAYS.find(x=>x[0]===(S.profile.shelf||'normal'))||LAYS[0])[2]}</small>${ic('next')}</button>
+  <button role="menuitem" data-om="sort">${ic('pages')}Ordenar<small class="rc">${sortF?so[1]:'Repisa'}</small>${ic('next')}</button>
   <button role="menuitem" data-genres>${ic('tag')}Filtrar por género${genreF.size?`<span class="cnt">${genreF.size}</span>`:''}</button>
   <button role="menuitem" data-authors>${ic('user')}Filtrar por autor${authorF.size?`<span class="cnt">${authorF.size}</span>`:''}</button>
   <button role="menuitem" data-dates>${ic('cal')}Filtrar por fechas${dOn()?'<span class="cnt">1</span>':''}</button>`}
 function renderChips(){
-  const el=$('#shelfChips'),gOn=filter!=='todos'||genreF.size>0||authorF.size>0||dOn()||!!sortF;$('#fmenu').classList.remove('on');$('#omenu').classList.remove('on');
+  const el=$('#shelfChips'),gOn=filter!=='todos'||genreF.size>0||authorF.size>0||dOn();$('#fmenu').classList.remove('on');$('#omenu').classList.remove('on');
   el.innerHTML=`<button class="rname" data-rename aria-label="Editar repisa"><span>${esc(rackName(curRack()))}</span>${ic('edit')}</button>`;
   $('#dotsBtn').classList.toggle('on',gOn);$('#omenu').innerHTML=omenuHTML('main');
   const c=FILTERS.find(f=>f[0]===filter)||FILTERS[0];
-  const gb=$('#gbar');gb.classList.toggle('on',gOn);const parts=[];if(filter!=='todos')parts.push(c[1]);if(genreF.size)parts.push('Género: '+[...genreF].map(g=>esc(g||'Sin género')).join(', '));if(authorF.size)parts.push('Autor: '+[...authorF].map(g=>esc(g||'Sin autor')).join(', '));if(sortF)parts.push(sortF==='asc'?'Últimos leídos':'Leídos recientemente');if(dOn())parts.push('Fechas: '+(dateF.from&&dateF.to?fmtDate(dateF.from)+' – '+fmtDate(dateF.to):dateF.from?'desde '+fmtDate(dateF.from):'hasta '+fmtDate(dateF.to)));
+  const gb=$('#gbar');gb.classList.toggle('on',gOn);const parts=[];if(filter!=='todos')parts.push(c[1]);if(genreF.size)parts.push('Género: '+[...genreF].map(g=>esc(g||'Sin género')).join(', '));if(authorF.size)parts.push('Autor: '+[...authorF].map(g=>esc(g||'Sin autor')).join(', '));if(dOn())parts.push('Fechas: '+(dateF.from&&dateF.to?fmtDate(dateF.from)+' – '+fmtDate(dateF.to):dateF.from?'desde '+fmtDate(dateF.from):'hasta '+fmtDate(dateF.to)));
   gb.innerHTML=gOn?`<span>${parts.join(' · ')}</span><button data-gclear aria-label="Quitar filtros">${ic('x')}</button>`:''}
-function menus(which){const o=$('#omenu'),lm=$('#lmenu'),rm=$('#rmenu');const oo=which==='o'&&!o.classList.contains('on'),lo=which==='l'&&!lm.classList.contains('on'),ro=which==='r'&&!rm.classList.contains('on');
-  $('#fmenu').classList.remove('on');if(oo)o.innerHTML=omenuHTML('main');o.classList.toggle('on',oo);lm.classList.toggle('on',lo);rm.classList.toggle('on',ro);
-  $('#layBtn').setAttribute('aria-expanded',lo);$('#rackBtn').setAttribute('aria-expanded',ro);$('#dotsBtn').setAttribute('aria-expanded',oo);
+function menus(which){const o=$('#omenu'),rm=$('#rmenu');const oo=which==='o'&&!o.classList.contains('on'),lo=false,ro=which==='r'&&!rm.classList.contains('on');
+  $('#fmenu').classList.remove('on');if(oo)o.innerHTML=omenuHTML('main');o.classList.toggle('on',oo);rm.classList.toggle('on',ro);
+  $('#rackBtn').setAttribute('aria-expanded',ro);$('#dotsBtn').setAttribute('aria-expanded',oo);
   document.querySelector('.toolbar').classList.toggle('open',oo||lo||ro)}
 function editRack(){const k=curRack(),n=rackCount();
   modal(`<h2>Editar repisa</h2><p class="sub">Cambia el nombre de esta repisa o elimínala.</p><form id="rkf"><div class="field"><input id="rkName" maxlength="30" value="${esc(rackName(k))}" placeholder="Repisa ${k}" autocomplete="off"></div>
@@ -1176,7 +1176,6 @@ function editRack(){const k=curRack(),n=rackCount();
 document.querySelector('.toolbar').addEventListener('click',e=>{
   if(e.target.closest('[data-rename]')){menus();editRack();return}
   if(e.target.closest('[data-opts]')){menus('o');sfx('pop',6);e.stopPropagation();return}
-  if(e.target.closest('[data-laym]')){menus('l');sfx('pop',6);e.stopPropagation();return}
   if(e.target.closest('[data-rackm]')){menus('r');sfx('pop',6);e.stopPropagation();return}
   const om=e.target.closest('[data-om]');if(om){$('#omenu').innerHTML=omenuHTML(om.dataset.om);sfx('tap',5);e.stopPropagation();return}
   const st=e.target.closest('[data-sort]');if(st){menus();if(sortF!==st.dataset.sort){sortF=st.dataset.sort;sfx('pop',6);renderShelf()}return}
@@ -1188,7 +1187,7 @@ document.querySelector('.toolbar').addEventListener('click',e=>{
   if(e.target.closest('[data-dates]')){menus();openDates({...dateF});return}
   const b=e.target.closest('[data-f]');if(b){menus();if(filter!==b.dataset.f){filter=b.dataset.f;sfx('pop',6);renderShelf()}}});
 document.addEventListener('click',e=>{if(!e.target.closest('#fmenu,#omenu,#rmenu'))menus()});
-$('#gbar').addEventListener('click',e=>{if(e.target.closest('[data-gclear]')){genreF.clear();authorF.clear();dateF.from=dateF.to='';sortF='';filter='todos';sfx('close',8);renderShelf()}});
+$('#gbar').addEventListener('click',e=>{if(e.target.closest('[data-gclear]')){genreF.clear();authorF.clear();dateF.from=dateF.to='';filter='todos';sfx('close',8);renderShelf()}});
 function openDates(tmp){const y=new Date().getFullYear(),td=today(),m0=td.slice(0,8)+'01';
   const Q=[['Este mes',m0,td],['Últimos 3 meses',dstr(new Date(new Date().getFullYear(),new Date().getMonth()-2,1)),td],['Este año',y+'-01-01',td],['Año pasado',(y-1)+'-01-01',(y-1)+'-12-31']];
   const SO=[['asc','Últimos leídos','De la lectura más vieja a la más nueva'],['desc','Leídos recientemente','De la lectura más nueva a la más vieja']];
