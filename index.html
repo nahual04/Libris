@@ -529,9 +529,10 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .sw{width:56px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .2s}
 .sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{left:27px}
-.num{display:flex;align-items:center;gap:8px}
-.num button{width:40px;height:40px;min-width:40px;max-width:40px;flex:0 0 40px;aspect-ratio:1;padding:0;display:grid;place-items:center;line-height:1;border-radius:50%;background:var(--glass2);font-weight:900;font-size:18px;box-shadow:var(--shadow)}
-.num b{min-width:3.2em;text-align:center}
+.set>div:first-child{min-width:0;flex:1 1 auto}
+.num{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.num button{width:34px;height:34px;min-width:34px;max-width:34px;flex:0 0 34px;aspect-ratio:1;padding:0;display:grid;place-items:center;line-height:1;border-radius:50%;background:var(--glass2);font-weight:900;font-size:18px;box-shadow:var(--shadow)}
+.num b{width:62px;flex:0 0 62px;text-align:center;font-size:15px;white-space:nowrap}
 .sync{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
 .sync i{width:8px;height:8px;border-radius:50%;background:#b8b2c2}
 .sync.ok i{background:#2bb673}
