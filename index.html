@@ -73,9 +73,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fmenu button[aria-checked=true]{background:rgba(255,255,255,.18);color:#fff}
 .fmenu button svg{width:18px;height:18px;color:#fff}
 /* date picker */
-.datebtn{width:100%;height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--glass2);font-size:15px;font-weight:700;text-align:left}
+.datebtn{width:100%;height:50px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 9px 0 11px;border-radius:16px;border:1.5px solid var(--line);background:var(--glass2);font-size:15px;font-weight:700;text-align:left}
 .datebtn.empty{color:var(--mut);font-weight:600}
-.datebtn svg{width:20px;height:20px;color:var(--acc-l);flex:none}
+.datebtn svg{width:18px;height:18px;color:var(--acc-l);flex:none}
 .datebtn .dtx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dp .dph{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .dp .dph h2{font:900 30px/1.1 var(--sans);margin:0;letter-spacing:-.5px}
@@ -172,6 +172,30 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sth2>img,.sth2>.gen{width:100%;height:100%;object-fit:cover}.sth2 .gen{padding:3px}.sth2 .gen b{font-size:6.5px}.sth2 .gen small{display:none}.sth2>svg{width:20px;height:20px}
 .sdur{font-weight:900;color:var(--acc-l);font-size:15px;white-space:nowrap}
 .fc.tap{cursor:pointer}
+.timein{width:auto!important;min-width:0;height:44px;padding:0 12px!important;border-radius:14px;font-weight:800;font-size:16px;-webkit-appearance:none;appearance:none}
+.lrow{display:flex;gap:8px;align-items:center}.lrow input{flex:1;min-width:0}.lrow .btn{flex:none;height:46px}
+/* calificaciones y géneros */
+.rate{display:flex;gap:18px;align-items:center}
+.ravg{flex:none;text-align:center;min-width:104px}.ravg .big{justify-content:center;font-size:44px}
+.rst{display:flex;justify-content:center;gap:2px;margin:2px 0}.rst i{color:var(--line);display:grid}.rst i.on,.rst i.half{color:#f5b301}.rst i.half{opacity:.55}.rst svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.rbars{flex:1;display:grid;gap:7px;min-width:0}
+.rb{display:grid;grid-template-columns:30px 1fr 22px;align-items:center;gap:8px;font-size:13px;font-weight:800}
+.rb span{display:flex;align-items:center;gap:2px;color:var(--mut)}.rb span svg{width:12px;height:12px;fill:#f5b301;stroke:none}
+.rb .bar{height:9px}.rb b{text-align:right}
+.rtop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.rt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;border:0;color:var(--ink);text-align:center;position:relative}
+.rt .rk{position:absolute;top:-6px;left:4px;z-index:2;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(194,0,0,.35)}
+.rt .rc{width:64px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 8px 16px rgba(0,0,0,.18)}.rt .rc>img,.rt .rc>.gen{width:100%;height:100%;object-fit:cover}.rt .rc .gen{padding:4px}.rt .rc .gen b{font-size:8px}.rt .rc .gen small{display:none}
+.rt .rn{min-width:0;width:100%}.rt .rn b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt .rn small{color:#f5b301;font-size:11px;letter-spacing:1px}
+.donut{display:flex;align-items:center;gap:18px}
+.dw{position:relative;width:132px;height:132px;flex:none}
+.dn{width:100%;height:100%;transform:rotate(-90deg)}.dn circle{fill:none;stroke-width:17}
+.dn{animation:dIn 1.1s var(--soft) both}
+@keyframes dIn{from{opacity:0;transform:rotate(-200deg) scale(.7)}}
+.dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.dc b{font:400 30px/1 var(--serif)}.dc small{font-size:12px;font-weight:800;color:var(--mut)}
+.dl{flex:1;display:grid;gap:7px;min-width:0}
+.dl div{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.dl i{width:12px;height:12px;border-radius:4px}.dl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl b{font-weight:900;color:var(--mut)}
 /* opciones de portada */
 .opts{display:grid;gap:8px;margin-top:14px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:18px;background:var(--glass2);border:1px solid var(--line);text-align:left;color:var(--ink)}
@@ -356,6 +380,8 @@ nav.nav a:active svg{transform:scale(.82)}
 .item .th .gen{padding:5px}.item .th .gen b{font-size:10px}.item .th .gen small{display:none}
 a.btn,a.icobtn{text-decoration:none;color:inherit}a.btn.pri{color:#fff}
 .item p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.item h3,.item p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word}
+.item .grow{min-width:0}
 .field{display:grid;gap:6px;margin-bottom:12px}
 .field label,.lbl{font-size:13px;font-weight:800;color:var(--mut)}
 input,select,textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--glass2);outline:none}
@@ -431,7 +457,24 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .savebar .btn{pointer-events:auto;width:min(320px,70%);height:60px;border-radius:999px;background:var(--acc);color:#fff;font-size:18px;font-weight:800;box-shadow:0 12px 28px rgba(194,0,0,.32);transition:opacity .3s,transform .4s var(--soft)}
 .savebar .btn.idle{opacity:.55}
 .savebar .btn{transition:width .5s var(--soft),background .35s,box-shadow .35s,opacity .3s,transform .4s var(--soft)}
-.savebar .btn.done{width:60px;padding:0;background:#1fb85a;box-shadow:0 12px 28px rgba(31,184,90,.38);opacity:1;animation:okPop .5s .32s var(--spring) both}
+.savebar .btn.done{width:60px;padding:0;--lq:#1fb85a;box-shadow:0 12px 28px rgba(31,184,90,.38);opacity:1;animation:okPop .5s .32s var(--spring) both}
+.savebar .btn{position:relative;background:transparent!important;isolation:isolate;overflow:visible;--lq:var(--acc)}
+.savebar .sl{position:relative;z-index:2;display:grid;place-items:center}
+.liq{position:absolute;inset:-22px;z-index:-1;filter:url(#goo);pointer-events:none}
+.liq b{position:absolute;inset:22px;border-radius:999px;background:var(--lq);transition:background .35s;animation:wob 3.2s ease-in-out infinite}
+.liq i{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--lq);transition:background .35s,opacity .3s;left:50%;top:50%;margin:-8px}
+.liq i:nth-child(2){animation:d1 3.6s ease-in-out infinite}
+.liq i:nth-child(3){width:12px;height:12px;margin:-6px;animation:d2 4.2s ease-in-out infinite .6s}
+.liq i:nth-child(4){width:18px;height:18px;margin:-9px;animation:d3 3.9s ease-in-out infinite 1.1s}
+.liq i:nth-child(5){width:10px;height:10px;margin:-5px;animation:d4 4.8s ease-in-out infinite .3s}
+.liq i:nth-child(6){width:13px;height:13px;margin:-6.5px;animation:d5 4.4s ease-in-out infinite 1.7s}
+@keyframes wob{0%,100%{border-radius:999px;transform:scale(1,1)}25%{transform:scale(1.015,.96)}50%{transform:scale(.99,1.04)}75%{transform:scale(1.02,.98)}}
+@keyframes d1{0%,100%{transform:translate(70px,0)}45%{transform:translate(118px,-6px)}60%{transform:translate(124px,-4px)}}
+@keyframes d2{0%,100%{transform:translate(-60px,14px)}50%{transform:translate(-82px,46px)}65%{transform:translate(-84px,50px)}}
+@keyframes d3{0%,100%{transform:translate(20px,-14px)}50%{transform:translate(34px,-44px)}62%{transform:translate(36px,-48px)}}
+@keyframes d4{0%,100%{transform:translate(-100px,-4px)}50%{transform:translate(-138px,-10px)}}
+@keyframes d5{0%,100%{transform:translate(40px,16px)}50%{transform:translate(58px,48px)}64%{transform:translate(60px,52px)}}
+.savebar .btn.done .liq i{opacity:0}
 .savebar .btn .ok{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:okDraw .38s .3s ease-out forwards}
 @keyframes okDraw{to{stroke-dashoffset:0}}
 @keyframes okPop{50%{transform:scale(1.12)}}
@@ -486,7 +529,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .2s}
 .sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{left:27px}
 .num{display:flex;align-items:center;gap:8px}
-.num button{width:40px;height:40px;border-radius:50%;background:var(--glass2);font-weight:900;font-size:18px;box-shadow:var(--shadow)}
+.num button{width:40px;height:40px;min-width:40px;max-width:40px;flex:0 0 40px;aspect-ratio:1;padding:0;display:grid;place-items:center;line-height:1;border-radius:50%;background:var(--glass2);font-weight:900;font-size:18px;box-shadow:var(--shadow)}
 .num b{min-width:3.2em;text-align:center}
 .sync{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
 .sync i{width:8px;height:8px;border-radius:50%;background:#b8b2c2}
@@ -494,7 +537,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .hide{display:none!important}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></svg>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="app">
 
@@ -573,6 +616,13 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
     <div class="set"><div><h3>Apariencia</h3><div class="sub">Claro, oscuro o como tu celular</div></div><div class="lay seg" id="themeSeg" role="group" aria-label="Apariencia"><button data-th="claro">Claro</button><button data-th="oscuro">Oscuro</button><button data-th="auto">Auto</button></div></div>
     <div class="set"><div><h3>Acomodo de la repisa</h3><div class="sub">Normal, juntos o inclinados</div></div><div class="lay" id="layProf" role="group" aria-label="Acomodo de la repisa"></div></div>
     <div class="set"><div><h3>Probar alarma</h3><div class="sub">Sube el volumen del teléfono</div></div><button class="btn sm" id="testSound"><svg class="i"><use href="#i-bell"/></svg>Probar</button></div>
+  </div>
+  <h2>Recordatorios</h2>
+  <div class="glass card">
+    <div class="set"><div><h3>Recordarme leer</h3><div class="sub" id="remSub">Una notificación si aún no cumples tu meta</div></div><button class="sw" id="remSw" role="switch" aria-checked="false" aria-label="Recordarme leer"></button></div>
+    <div class="set"><div><h3>Hora del aviso</h3><div class="sub">Todos los días</div></div><input type="time" id="remTime" class="timein" value="20:00" aria-label="Hora del recordatorio"></div>
+    <div class="set"><div><h3>Agregar a mi calendario</h3><div class="sub">Te avisa aunque la app esté cerrada</div></div><button class="btn sm pri" id="remIcs"><svg class="i"><use href="#i-cal"/></svg>Agregar</button></div>
+    <div class="set"><div><h3>Probar aviso</h3><div class="sub">Envía una notificación ahora</div></div><button class="btn sm" id="remTest"><svg class="i"><use href="#i-bell"/></svg>Probar</button></div>
   </div>
   <h2>Tus datos</h2>
   <div class="glass card">
@@ -660,7 +710,7 @@ const STATUS_ALL={...STATUS,deseado:['Deseado','heart']};
 
 /* ---------- state ---------- */
 const LS='racha-lectora-v1',LT='racha-lectora-timer';
-const blank=()=>({books:{},sessions:{},profile:{name:'',bio:'',avatar:'',goal:20,yearGoal:12,sound:true,ui:true,shelf:'normal',theme:'claro',genres:null}});
+const blank=()=>({books:{},sessions:{},profile:{name:'',bio:'',avatar:'',goal:20,yearGoal:12,sound:true,ui:true,shelf:'normal',theme:'claro',genres:null,remind:{on:false,time:'20:00'}}});
 let S=blank();
 try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);S={...blank(),...o,profile:{...blank().profile,...(o.profile||{})}}}}catch(e){}
 applyTheme();
@@ -713,7 +763,8 @@ async function connect(){
 /* ---------- derived ---------- */
 function allSessions(){return Object.values(S.sessions).flat()}
 function dayTotals(){const t={};for(const x of allSessions())t[x.d]=(t[x.d]||0)+x.s;return t}
-function liveSec(){return T.acc+(T.running?(Date.now()-T.start)/1000:0)}
+let NOLIVE=false;
+function liveSec(){if(NOLIVE)return 0;return T.acc+(T.running?(Date.now()-T.start)/1000:0)}
 function todaySec(){return (dayTotals()[today()]||0)+liveSec()}
 const goalS=()=>S.profile.goal*60;
 function streaks(){
@@ -856,13 +907,15 @@ function datePicker(val,onPick){
 
 /* ---------- audio ---------- */
 let AC=null;
-try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const sndOn=()=>!!(S&&S.profile&&(S.profile.ui||S.profile.sound));
+function setSession(){try{if(navigator.audioSession)navigator.audioSession.type=sndOn()?'playback':'ambient'}catch(e){}}
+let lastSnd=0,stale=false;
 let silentOk=false;const SILENT='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
-function unlock(){try{if(AC&&AC.state==='closed')AC=null;if(AC&&AC.state!=='running')silentOk=false;AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
+function unlock(){if(!sndOn()){setSession();return}setSession();try{if(AC&&(AC.state==='closed'||stale||(lastSnd&&Date.now()-lastSnd>25000))){try{AC.close()}catch(e){}AC=null;NB=null;silentOk=false;stale=false}lastSnd=Date.now();if(AC&&AC.state==='closed')AC=null;if(AC&&AC.state!=='running')silentOk=false;AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
   if(!silentOk){silentOk=true;const a=new Audio(SILENT);a.setAttribute('playsinline','');a.volume=.01;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{silentOk=false})}
   if(AC.state!=='running'){const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}}catch(e){}}
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){silentOk=false;if(AC&&AC.state!=='running')try{AC.resume()}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stale=true;else{silentOk=false;if(AC&&AC.state!=='running')try{AC.resume()}catch(e){}}});
 addEventListener('pageshow',()=>{silentOk=false});
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tone(f1,f2,dur,type='sine',vol=.08,delay=0){const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
@@ -883,7 +936,7 @@ const SFX={
   success:()=>{tone(880,880,.14,'sine',.09);tone(1318.5,1318.5,.4,'sine',.09,.11);tone(1760,1760,.45,'triangle',.035,.19);noise(.18,5000,9000,.025,.12)},
   fanfare:()=>[392,523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,f*1.003,.45,'triangle',.07,i*.085)),
 };
-function sfx(n,vib){if(vib&&navigator.vibrate)try{navigator.vibrate(vib)}catch(e){}if(!S.profile.ui)return;unlock();if(!AC)return;const go=()=>{try{SFX[n]()}catch(e){}};if(AC.state==='running')go();else{const pr=AC.resume();if(pr&&pr.then)pr.then(go).catch(()=>{})}}
+function sfx(n,vib){if(vib&&navigator.vibrate)try{navigator.vibrate(vib)}catch(e){}if(!S.profile.ui)return;unlock();if(!AC)return;lastSnd=Date.now();const go=()=>{try{SFX[n]()}catch(e){}};if(AC.state==='running')go();else{const pr=AC.resume();if(pr&&pr.then)pr.then(go).catch(()=>{})}}
 function confetti(n=70){if(RM())return;const C=['#C20000','#ff5a3c','#ffb199','#ffcf4a','#ffffff','#7a0000'],x0=innerWidth/2,y0=innerHeight*.38;
   for(let i=0;i<n;i++){const d=document.createElement('i');d.className='cf';d.style.background=C[i%C.length];if(i%3===0)d.style.borderRadius='50%';document.body.appendChild(d);
     const a=Math.random()*Math.PI*2,v=90+Math.random()*220,dx=Math.cos(a)*v,dy=Math.sin(a)*v-160,rot=(Math.random()-.5)*900;
@@ -927,7 +980,7 @@ function applyTheme(){const t=S.profile.theme||'claro',r=document.documentElemen
   document.querySelectorAll('#themeSeg [data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t))}
 function renderAll(){applyTheme();renderView(cur());renderMini();checkAch()}
 let ready=false;
-function checkAch(){if(!ready)return;const m=metrics(),got=ACH.filter(a=>{const [c,n]=a[3](m);return c>=n}).map(a=>a[0]);let seen=null;try{seen=JSON.parse(localStorage.getItem('racha-ach')||'null')}catch(e){}
+function checkAch(force){if(!ready)return;if(!force&&($('#sheet').classList.contains('on')||$('#modal').classList.contains('on')))return;NOLIVE=true;let m;try{m=metrics()}finally{NOLIVE=false}const got=ACH.filter(a=>{const [c,n]=a[3](m);return c>=n}).map(a=>a[0]);let seen=null;try{seen=JSON.parse(localStorage.getItem('racha-ach')||'null')}catch(e){}
   try{localStorage.setItem('racha-ach',JSON.stringify(got))}catch(e){}
   if(!seen)return;const nw=got.filter(x=>!seen.includes(x));
   if(nw.length)setTimeout(()=>achModal(nw),500)}
@@ -936,7 +989,7 @@ function achModal(names){
   modal(`<div class="achm"><div class="ring"><div class="med">${art(a[2])}</div></div><h2>${esc(a[0])}</h2><p class="sub">${esc(a[1])}</p>${names.length>1?`<p class="sub">También ganaste: <strong>${names.slice(1).map(esc).join(', ')}</strong></p>`:''}
   <div class="acts" style="justify-content:center"><button class="btn out" data-x>¡Genial!</button></div></div>`);
   document.querySelectorAll('#modalBox [data-x]').forEach(b=>b.addEventListener('click',closeModal));
-  sfx('fanfare',[30,40,60]);setTimeout(()=>confetti(100),250);
+  unlock();sfx('fanfare',[30,40,60]);setTimeout(()=>sfx('success'),620);setTimeout(()=>confetti(100),250);
 }
 
 /* ---------- shelf ---------- */
@@ -1031,12 +1084,14 @@ function saveSheet(){
   const wasNew=isNew;persistBook(b);dirty=false;draft={...b};isNew=false;
   const btn=$('#saveBtn'),msg=wasNew?(b.status==='deseado'?'Agregado a deseados':'Libro agregado a tu repisa'):'Cambios guardados';
   sfx('success',[12,40,18]);
-  if(!btn||RM()){hideSheet();toast(msg);return true}
-  btn.disabled=true;btn.classList.remove('idle');btn.innerHTML='<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';btn.setAttribute('aria-label','Guardado');btn.classList.add('done');
-  setTimeout(()=>{hideSheet();toast(msg)},1050);return true;
+  const after=()=>{renderView(cur());renderMini();if(wasNew)renderSheet();else{const b2=$('#saveBtn');if(b2){b2.disabled=false;b2.classList.remove('done');b2.classList.add('idle');b2.removeAttribute('aria-label');b2.querySelector('.sl').textContent='Guardar'}}toast(msg);setTimeout(()=>checkAch(true),400)};
+  if(!btn||RM()){after();return true}
+  btn.disabled=true;btn.classList.remove('idle');btn.querySelector('.sl').innerHTML='<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';btn.setAttribute('aria-label','Guardado');btn.classList.add('done');
+  setTimeout(after,1300);return true;
 }
+const LIQ='<span class="liq" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i></span>';
 function previewHTML(b){return `<div class="pv">${coverHTML({...b,cover:'',title:(b.title||'').trim()||'Título del libro',author:(b.author||'').trim()})}</div><span class="pvc" aria-hidden="true">${ic('cam')}</span>`}
-function setDirty(){dirty=true;const s=$('#saveBtn');if(s)s.classList.remove('idle')}
+function setDirty(){dirty=true;const s=$('#saveBtn');if(s&&!s.classList.contains('done'))s.classList.remove('idle')}
 function dateBtn(k,v){return `<button class="datebtn ${v?'':'empty'}" data-date="${k}"><span class="dtx">${fmtDate(v||today())}</span>${ic('cal')}</button>`}
 function renderSheet(){
   const b=curB();if(!b)return hideSheet();const wish=b.status==='deseado';
@@ -1061,9 +1116,10 @@ function renderSheet(){
     <div class="field"><span class="lbl">Género</span><button class="datebtn selbtn ${b.genre?'':'empty'}" data-genre><span class="dtx">${b.genre?esc(b.genre):'Elegir género'}</span>${ic('tag')}</button></div>
     <div class="field ${wish?'hide':''}"><span class="lbl">Tu calificación</span><div class="stars">${[1,2,3,4,5].map(n=>`<button data-rate="${n}" class="${(b.rating||0)>=n?'on':''}" aria-label="${n} estrellas">${ic('star','i')}</button>`).join('')}</div></div>
     <div class="field ${wish?'hide':''}"><label for="dQ">Cita favorita</label><textarea id="dQ" class="quote" data-k="quote" placeholder="“La frase que quieres recordar…”">${esc(b.quote)}</textarea></div>
+    ${wish?`<div class="field"><label for="dL">Link</label><div class="lrow"><input id="dL" type="url" inputmode="url" data-k="link" value="${esc(b.link||'')}" placeholder="https://tienda.com/libro" autocomplete="off"><button class="btn sm pri" data-golink aria-label="Abrir link">${ic('link')}Abrir</button></div></div>`:''}
     <div class="field" style="margin:0"><label for="dN">${wish?'Dónde o por qué':'Nota personal'}</label><textarea id="dN" data-k="note" placeholder="${wish?'Recomendado por…, dónde comprarlo, precio…':'Qué te pareció, personajes, ideas…'}">${esc(b.note)}</textarea></div>
   </div>
-  <div class="savebar"><button class="btn ${dirty||isNew?'':'idle'}" id="saveBtn" data-save>Guardar</button></div>`;
+  <div class="savebar"><button class="btn ${dirty||isNew?'':'idle'}" id="saveBtn" data-save>${LIQ}<span class="sl">Guardar</span></button></div>`;
 }
 function applyPatch(b0,k,v,quiet){
   const b={...b0};b[k]=v;b.updated=Date.now();
@@ -1083,6 +1139,7 @@ $('#sheetIn').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t||!draft)return;
   if(t.hasAttribute('data-close'))return closeSheet();
   if(t.hasAttribute('data-save'))return dirty||isNew?saveSheet():hideSheet();
+  if(t.hasAttribute('data-golink')){let u=(curB().link||'').trim();if(!u){toast('Agrega primero el link');return}if(!/^https?:\/\//i.test(u))u='https://'+u;window.open(u,'_blank','noopener');return}
   if(t.hasAttribute('data-genre')){genrePicker((curB().genre||'').trim(),g=>{patch('genre',g);const x=$('#sheetIn [data-genre]');if(x){x.classList.remove('empty');x.querySelector('.dtx').textContent=g}});return}
   if(t.dataset.date){const k=t.dataset.date;datePicker(curB()[k],v=>{const b=patch(k,v);refreshPct(b)});return}
   if(t.hasAttribute('data-rmcover')){const old=curB().coverId;if(old&&old!==origCover)dropAsset(old);patch('cover','');patch('coverId','');sfx('close',10);renderSheet();return}
@@ -1168,14 +1225,14 @@ $('#manualBtn').onclick=()=>{
   <div class="g2"><div class="field"><label for="mMin">Minutos</label><input id="mMin" type="number" inputmode="numeric" min="1" required value="${S.profile.goal}"></div>
   <div class="field"><label for="mDay">Día</label><input id="mDay" type="date" value="${today()}" max="${today()}" required></div></div>
   <div class="field"><label for="mBook">Libro</label><select id="mBook"><option value="">Sin libro</option>${l.map(b=>`<option value="${esc(b.id)}" ${b.id===T.bookId?'selected':''}>${esc(b.title)}</option>`).join('')}</select></div>
-  <div class="field"><label for="mPg">Páginas leídas</label><input id="mPg" type="number" inputmode="numeric" min="0" placeholder="0"><div class="sub" id="mPgH" style="margin-top:6px"></div></div>
+  <div class="field"><label for="mPg">Página actual</label><input id="mPg" type="number" inputmode="numeric" min="0" placeholder="¿En qué página vas?"><div class="sub" id="mPgH" style="margin-top:6px"></div></div>
   <div class="acts"><button type="button" class="btn ghost" data-x>Cancelar</button><button class="btn pri">Guardar</button></div></form>`);
   $('#modalBox [data-x]').onclick=closeModal;
-  const pgHint=()=>{const b=S.books[$('#mBook').value],n=Math.max(0,+$('#mPg').value||0);$('#mPg').disabled=!b;$('#mPgH').textContent=b?(b.pages?`Vas en la página ${Math.min(b.pages,(b.page||0)+n)} de ${b.pages}`:`Vas en la página ${(b.page||0)+n}`):'Elige un libro para sumar páginas'};
-  $('#mBook').onchange=pgHint;$('#mPg').oninput=pgHint;pgHint();
+  const pgHint=()=>{const b=S.books[$('#mBook').value];$('#mPg').disabled=!b;if(b&&!$('#mPg').dataset.t){$('#mPg').value=b.page||''}$('#mPgH').textContent=b?(b.pages?`Ibas en la página ${b.page||0} de ${b.pages}`:`Ibas en la página ${b.page||0}`):'Elige un libro para actualizar su página'};
+  $('#mBook').onchange=()=>{delete $('#mPg').dataset.t;pgHint()};$('#mPg').oninput=()=>{$('#mPg').dataset.t=1};pgHint();
   $('#mf').onsubmit=e=>{e.preventDefault();const mins=+$('#mMin').value;if(!mins)return;const id=$('#mBook').value,n=Math.max(0,Math.round(+$('#mPg').value||0));
     logSession(id,mins*60,$('#mDay').value,12,true);let msg='Lectura registrada';
-    if(id&&n&&S.books[id]){let b={...S.books[id]};if(b.status==='por-leer'||b.status==='abandonado'){b.status='leyendo';if(!b.start)b.start=$('#mDay').value}b=applyPatch(b,'page',(b.page||0)+n);persistBook(b);msg=b.status==='leido'?'¡Libro terminado!':`Lectura registrada · +${n} págs.`}
+    if(id&&n&&S.books[id]&&n!==(S.books[id].page||0)){let b={...S.books[id]};if(b.status==='por-leer'||b.status==='abandonado'){b.status='leyendo';if(!b.start)b.start=$('#mDay').value}b=applyPatch(b,'page',n);persistBook(b);msg=b.status==='leido'?'¡Libro terminado!':`Lectura registrada · página ${n}`}
     closeModal();renderAll();sfx('save',15);toast(msg)};
 };
 function renderMini(){
@@ -1257,7 +1314,7 @@ const WALKER=`<svg class="wk" viewBox="0 0 80 96" aria-hidden="true"><defs><line
 <ellipse cx="45.5" cy="35.2" rx="2.8" ry="2" fill="#d81e1e" stroke="#3b1512" stroke-width="1.2"/>
 
 <path d="M40 39.5q5.5 6.5 11-1z" fill="#4a2018" stroke="#3b1512" stroke-width="1.3" stroke-linejoin="round"/><path d="M42.6 42.3q2.6-1.6 5.4-.6-2.6 2.2-5.4.6z" fill="#ff6f6f"/>
-<path d="M38.5 44.5q1 .8 2.2 .2M50.5 43.4q1 .7 2.1-.1" stroke="#3b1512" stroke-width="1" fill="none" stroke-linecap="round"/>
+
 <ellipse cx="45" cy="55" rx="10" ry="4.2" fill="#F9C935" stroke="#3b1512" stroke-width="1.5" transform="rotate(-4 45 55)"/>
 
 </g>
@@ -1344,7 +1401,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 function renderAchs(){
   const m=metrics(),got=ACH.filter(a=>{const [c,n]=a[3](m);return c>=n}).length;
   $('#achs').innerHTML=`<p class="sub" style="margin-top:0">Llevas <strong>${got} de ${ACH.length}</strong> logros. Toca uno desbloqueado para volver a verlo.</p><div class="ach">${ACH.map(([ti,de,i,f],x)=>{const [c,n]=f(m),on=c>=n;
-    return `<div class="glass ac ${on?'on':''}" style="--i:${x}" ${on?`data-ach="${x}" role="button" tabindex="0"`:''}><div class="med">${art(i)}</div><h3>${ti}</h3><p>${de}</p>${on?'<span class="sub" style="color:var(--acc-l);font-weight:800">Desbloqueado</span>':`<div class="bar"><i style="width:0" data-w="${Math.min(100,c/n*100)}%"></i></div><span class="sub" style="font-size:12px">${Math.min(c,n).toLocaleString('es-MX')} / ${n.toLocaleString('es-MX')}</span>`}</div>`}).join('')}</div>`;
+    return `<div class="glass ac ${on?'on':''}" style="--i:${x}" ${on?`data-ach="${x}" role="button" tabindex="0"`:''}><div class="med">${art(i)}</div><h3>${ti}</h3><p>${de}</p>${on?'<span class="sub" style="color:#1fb85a;font-weight:800">Ganado</span>':`<div class="bar"><i style="width:0" data-w="${Math.min(100,c/n*100)}%"></i></div><span class="sub" style="font-size:12px">${Math.min(c,n).toLocaleString('es-MX')} / ${n.toLocaleString('es-MX')}</span>`}</div>`}).join('')}</div>`;
   grow($('#achs'));
 }
 $('#achs').addEventListener('click',e=>{const a=e.target.closest('[data-ach]');if(a)achModal([ACH[+a.dataset.ach][0]])});
@@ -1352,6 +1409,18 @@ function miniChart(vals,labels,cls,goal){const mx=Math.max(1,goal||0,...vals);
   return `<div class="mc ${cls||''}"><div class="mcb">${vals.map(v=>`<i><b style="height:0" data-h="${v?Math.max(6,v/mx*100):0}%"></b></i>`).join('')}${goal?`<span class="mcg" style="bottom:${goal/mx*100}%"></span>`:''}</div><div class="mcl">${labels.map(l=>`<span>${l}</span>`).join('')}</div></div>`}
 function fcHead(t,href){return `<div class="fch"><h3>${t}</h3>${href?`<a class="chev" href="${href}" aria-label="Ver ${t}">${ic('next')}</a>`:''}</div>`}
 function ring(p){const r=34,c=2*Math.PI*r,v=Math.min(1,p);return `<svg class="ring2" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="${r}" class="rt"/><circle cx="44" cy="44" r="${r}" class="rv" style="stroke-dasharray:${c};stroke-dashoffset:${c}" data-off="${(c*(1-v)).toFixed(1)}"/></svg><span class="rarr">${ic('next')}</span>`}
+function rateCard(){const r=shelfBooks().filter(b=>b.rating>0);const c=[0,0,0,0,0];r.forEach(b=>c[Math.min(5,Math.max(1,Math.round(b.rating)))-1]++);const mx=Math.max(1,...c),avg=r.length?r.reduce((a,b)=>a+b.rating,0)/r.length:0;
+  const top=r.slice().sort((a,b)=>b.rating-a.rating||(b.updated||0)-(a.updated||0)).slice(0,3);
+  return `<div class="glass fc wide" style="--i:8">${fcHead('Calificaciones')}${r.length?`<div class="rate"><div class="ravg"><b class="big r1"><span data-n="${avg.toFixed(1)}" data-dec="1">0</span></b><div class="rst">${[1,2,3,4,5].map(n=>`<i class="${avg>=n-.25?'on':avg>=n-.75?'half':''}">${ic('star','i')}</i>`).join('')}</div><span class="fs">${r.length} ${r.length===1?'libro calificado':'libros calificados'}</span></div>
+    <div class="rbars">${[5,4,3,2,1].map(n=>`<div class="rb"><span>${n}${ic('star','i')}</span><div class="bar"><i style="width:0" data-w="${c[n-1]/mx*100}%"></i></div><b>${c[n-1]}</b></div>`).join('')}</div></div>
+    <div class="rtop">${top.map((b,i)=>`<button class="rt" data-open="${esc(b.id)}"><span class="rk">${i+1}</span><span class="rc">${coverHTML(b)}</span><span class="rn"><b>${esc(b.title)}</b><small>${'★'.repeat(Math.round(b.rating))}</small></span></button>`).join('')}</div>`:`<p class="fs">Califica tus libros con estrellas en su detalle para ver aquí tu ranking.</p>`}</div>`}
+function genreCard(){const gc={};shelfBooks().forEach(b=>{const g=(b.genre||'').trim();if(g)gc[g]=(gc[g]||0)+1});let l=Object.entries(gc).sort((a,b)=>b[1]-a[1]);
+  if(!l.length)return `<div class="glass fc wide" style="--i:8">${fcHead('Géneros','#generos')}<p class="fs">Asigna un género a tus libros para ver cómo se reparte tu lectura.</p></div>`;
+  if(l.length>6){const o=l.slice(5).reduce((a,x)=>a+x[1],0);l=l.slice(0,5).concat([['Otros',o]])}
+  const tot=l.reduce((a,x)=>a+x[1],0),C=['#C20000','#ff6a50','#8f0000','#ffb199','#e8452c','#d9c3c0'],R0=40,cf=2*Math.PI*R0;let acc=0;
+  const segs=l.map(([g,v],i)=>{const len=v/tot*cf,s=`<circle cx="50" cy="50" r="${R0}" stroke="${C[i%C.length]}" stroke-dasharray="${Math.max(0,len-1.5).toFixed(2)} ${cf.toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" style="--d:${i*90}ms"/>`;acc+=len;return s}).join('');
+  return `<div class="glass fc wide" style="--i:8">${fcHead('Géneros','#generos')}<div class="donut"><div class="dw"><svg viewBox="0 0 100 100" class="dn">${segs}</svg><div class="dc"><b data-n="${tot}">0</b><small>${tot===1?'libro':'libros'}</small></div></div>
+    <div class="dl">${l.map(([g,v],i)=>`<div><i style="background:${C[i%C.length]}"></i><span>${esc(g)}</span><b>${Math.round(v/tot*100)}%</b></div>`).join('')}</div></div></div>`}
 function renderStats(){
   const m=metrics(),g=goalS(),t=dayTotals(),td=todaySec();t[today()]=td;
   const mon=addD(today(),-((parseD(today()).getDay()+6)%7));let wk=[];for(let i=0;i<7;i++){const d=addD(mon,i);wk.push([d,d>today()?0:(t[d]||0)])}
@@ -1384,6 +1453,7 @@ function renderStats(){
     <div class="miles"><span style="right:0;transform:none;text-align:right"><b>${yg}</b><small>libros</small></span></div></div>
   <div class="glass fc" style="--i:7">${fcHead('Tiempo total')}<span class="fl">Desde el inicio</span><b class="big r1"><span data-n="${(m.total/3600).toFixed(1)}" data-dec="1">0</span><small>H</small></b><span class="fs">${m.days?Math.round(m.total/60/m.days):0} min promedio por día lector</span></div>
   <div class="glass fc" style="--i:8">${fcHead('Páginas')}<span class="fl">Leídas</span><b class="big r2"><span data-n="${m.pages}">0</span><small>PÁG</small></b><span class="fs">${m.read.length} ${m.read.length===1?'libro terminado':'libros terminados'}</span></div>
+  ${rateCard()}${genreCard()}
   <div class="glass fc wide" style="--i:9">${fcHead('Constancia')}<div class="heat">${cells}</div><div class="legend">Menos <i style="background:var(--line)"></i><i class="l1" style="background:var(--ld31)"></i><i style="background:var(--ld32)"></i><i style="background:var(--acc)"></i><i style="background:var(--ld33)"></i> Más</div></div>
   </div>`;
   countUp($('#stats'));grow($('#stats'));walkCycle($('#stats'));
@@ -1398,7 +1468,7 @@ function renderProfile(){
   if(document.activeElement!==$('#pName'))$('#pName').value=p.name||'';
   if(document.activeElement!==$('#pBio'))$('#pBio').value=p.bio||'';
   $('#gVal').textContent=p.goal+' min';$('#yVal').textContent=p.yearGoal;
-  $('#sound').setAttribute('aria-checked',!!p.sound);$('#uiSound').setAttribute('aria-checked',!!p.ui);renderLay();
+  $('#sound').setAttribute('aria-checked',!!p.sound);$('#uiSound').setAttribute('aria-checked',!!p.ui);renderLay();{const r=p.remind||{};$('#remSw').setAttribute('aria-checked',!!r.on);$('#remTime').value=r.time||'20:00';$('#remSub').textContent=remStatus()}
   const gotL=ACH.filter(a=>{const [c,n]=a[3](m);return c>=n}),got=gotL.length;
   $('#achCard').innerHTML=`<div class="grow"><h3>${got} de ${ACH.length} logros</h3><div class="sub">Ver todas tus medallas</div></div>${ic('next')}`;
   $('#pKpis').innerHTML=`<div class="glass kpi"><b data-n="${m.st.best}">0</b><span>mejor racha</span></div><div class="glass kpi" style="--i:1"><b data-n="${m.read.length}">0</b><span>libros leídos</span></div><div class="glass kpi" style="--i:2"><b data-n="${shelfBooks().filter(b=>b.status==='leyendo').length}">0</b><span>leyendo ahora</span></div><div class="glass kpi" style="--i:3"><b data-n="${got}">0</b><span>logros</span></div>`;countUp($('#pKpis'));
@@ -1415,6 +1485,33 @@ $('#gMinus').onclick=step('goal',-5,5,240);$('#gPlus').onclick=step('goal',5,5,2
 $('#yMinus').onclick=step('yearGoal',-1,1,200);$('#yPlus').onclick=step('yearGoal',1,1,200);
 $('#sound').onclick=()=>{S.profile.sound=!S.profile.sound;persistProfile();sfx('tap',8);$('#sound').setAttribute('aria-checked',!!S.profile.sound)};
 $('#uiSound').onclick=()=>{S.profile.ui=!S.profile.ui;persistProfile();sfx('pop',8);$('#uiSound').setAttribute('aria-checked',!!S.profile.ui)};
+/* ---------- recordatorios ---------- */
+const NOTIF='Notification' in window;
+function remStatus(){const r=S.profile.remind||{};if(!r.on)return 'Una notificación si aún no cumples tu meta';if(!NOTIF)return 'Este navegador no permite notificaciones. Usa el calendario.';
+  if(Notification.permission==='denied')return 'Las notificaciones están bloqueadas en los ajustes del celular';return `Te avisaré a las ${fmtTime(r.time)} si aún no cumples tu meta`}
+function fmtTime(t){const [H,M]=(t||'20:00').split(':').map(Number),d=new Date();d.setHours(H,M,0,0);return d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})}
+async function notify(title,body){try{if(!NOTIF||Notification.permission!=='granted')return false;
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'libris-remind',renotify:true});return true}
+  new Notification(title,{body,icon:'icons/icon-192.png',tag:'libris-remind'});return true}catch(e){return false}}
+let remT=null;
+function remindMsg(){const left=Math.max(0,Math.ceil((goalS()-todaySec())/60)),b=T.bookId&&S.books[T.bookId];return `Te faltan ${left} min para tu meta de hoy${b?` · ¿Seguimos con “${b.title}”?`:'.'}`}
+function remCheck(){clearTimeout(remT);const r=S.profile.remind||{};if(!r.on||!NOTIF||Notification.permission!=='granted')return;
+  const [H,M]=(r.time||'20:00').split(':').map(Number),now=new Date(),at=new Date();at.setHours(H,M,0,0);
+  let last='';try{last=localStorage.getItem('libris-remind')||''}catch(e){}
+  if(now>=at){if(last!==today()&&!streaks().todayMet){notify('Hora de leer 📖',remindMsg());try{localStorage.setItem('libris-remind',today())}catch(e){}}at.setDate(at.getDate()+1)}
+  remT=setTimeout(remCheck,Math.min(at-now+500,6*3600e3))}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)remCheck()});
+$('#remSw').onclick=async()=>{const r=S.profile.remind=S.profile.remind||{on:false,time:'20:00'};r.on=!r.on;sfx('tap',8);
+  if(r.on&&NOTIF&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
+  if(r.on&&(!NOTIF||Notification.permission!=='granted'))toast(NOTIF?'Permite las notificaciones para recibir el aviso':'Aquí no hay notificaciones: agrega el aviso a tu calendario');
+  persistProfile();renderProfile();remCheck()};
+$('#remTime').onchange=()=>{const r=S.profile.remind=S.profile.remind||{on:false,time:'20:00'};r.time=$('#remTime').value||'20:00';try{localStorage.removeItem('libris-remind')}catch(e){}persistProfile();$('#remSub').textContent=remStatus();remCheck();toast(`Aviso a las ${fmtTime(r.time)}`)};
+$('#remTest').onclick=async()=>{if(NOTIF&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
+  const ok=await notify('Hora de leer 📖',remindMsg());if(!ok)toast(NOTIF&&Notification.permission==='denied'?'Activa las notificaciones de Libris en Ajustes':'Este navegador no deja enviar notificaciones aquí');else toast('Aviso enviado');renderProfile()};
+$('#remIcs').onclick=()=>{const t=(S.profile.remind&&S.profile.remind.time)||$('#remTime').value||'20:00',[H,M]=t.split(':'),d=today().replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Libris//Recordatorio//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:libris-recordatorio@libris','DTSTAMP:'+st,`DTSTART:${d}T${H}${M}00`,`DURATION:PT${S.profile.goal||20}M`,'RRULE:FREQ=DAILY','SUMMARY:📖 Hora de leer · Libris',`DESCRIPTION:Lee ${S.profile.goal||20} minutos para mantener tu racha.`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hora de leer','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='libris-recordatorio.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Abre el archivo para agregarlo a tu calendario')};
+setTimeout(remCheck,1500);
 $('#testSound').onclick=()=>{const s=S.profile.sound;S.profile.sound=true;chime();confetti(50);S.profile.sound=s};
 $('#copyData').onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);toast('Respaldo copiado. Pégalo en una nota.')}catch(e){
   modal(`<h2>Tu respaldo</h2><p class="sub">Selecciona todo y cópialo.</p><textarea readonly style="min-height:200px;font-size:12px">${esc(txt)}</textarea><div class="acts"><button class="btn" data-x>Cerrar</button></div>`);$('#modalBox [data-x]').onclick=closeModal}};
