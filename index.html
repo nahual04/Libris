@@ -1178,14 +1178,15 @@ function closeSheet(force){
   hideSheet();
 }
 function saveSheet(){
-  const b={...draft,title:(draft.title||'').trim(),updated:Date.now()};
+  let b={...draft,title:(draft.title||'').trim(),updated:Date.now()};
   if(!b.title){toast('Escribe el título del libro');const t=$('#sheetIn [data-k=title]');if(t)t.focus();return false}
   if(isNew)b.created=Date.now();
+  const st0=b.status;b=autoStatus(b,true,isNew);const fin=b.status==='leido'&&st0!=='leido';
   if(origCover&&origCover!==b.coverId)dropAsset(origCover);
   const wasNew=isNew;persistBook(b);dirty=false;draft={...b};isNew=false;
   const btn=$('#saveBtn'),msg=wasNew?(b.status==='deseado'?'Agregado a deseados':'Libro agregado a tu repisa'):'Cambios guardados';
   sfx('success',[12,40,18]);
-  const after=()=>{renderView(cur());renderMini();if(wasNew)renderSheet();else{const b2=$('#saveBtn');if(b2){b2.disabled=false;b2.classList.remove('done');b2.classList.add('idle');b2.removeAttribute('aria-label');b2.querySelector('.sl').textContent='Guardar'}}toast(msg);setTimeout(()=>checkAch(true),400)};
+  const after=()=>{renderView(cur());renderMini();if(wasNew)renderSheet();else{const b2=$('#saveBtn');if(b2){b2.disabled=false;b2.classList.remove('done');b2.classList.add('idle');b2.removeAttribute('aria-label');b2.querySelector('.sl').textContent='Guardar'}refreshPct(draft)}if(fin){toast('¡Libro terminado! Felicidades.');confetti(80);sfx('fanfare',[20,40,20])}else toast(msg);setTimeout(()=>checkAch(true),400)};
   if(!btn||RM()){after();return true}
   btn.disabled=true;btn.classList.remove('idle');btn.querySelector('.sl').innerHTML='<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';btn.setAttribute('aria-label','Guardado');btn.classList.add('done');
   setTimeout(after,1300);return true;
@@ -1226,7 +1227,7 @@ function renderSheet(){
   <div class="glass card ${wish?'hide':''}">
     <div class="pct"><b id="pctB">${p}%</b><span class="sub" id="pctT">${b.pages?`${b.page||0} de ${b.pages} páginas`:''}</span></div>
     <div class="bar" style="height:12px;margin-bottom:16px"><i id="pctBar" style="width:${p}%"></i></div>
-    <div class="g2"><div class="field"><span class="lbl">Página actual</span><div class="step"><button data-pg="-1" aria-label="Menos una página">−</button><input type="number" inputmode="numeric" min="0" data-k="page" value="${b.page||0}" aria-label="Página actual"><button data-pg="1" aria-label="Más una página">+</button></div></div>
+    <div class="g2"><div class="field"><span class="lbl">Página actual</span><input type="number" inputmode="numeric" min="0" data-k="page" value="${b.page||0}" aria-label="Página actual"></div>
     <div class="field"><label for="dPages">Páginas totales</label><input id="dPages" type="number" inputmode="numeric" min="0" data-k="pages" value="${b.pages||''}"></div></div>
     <div class="g2"><div class="field"><span class="lbl">Fecha de inicio</span><div id="dS">${dateBtn('start',b.start)}</div></div><div class="field"><span class="lbl">Fecha de fin</span><div id="dE">${dateBtn('end',b.end)}</div></div></div>
     <div class="row sub" style="justify-content:space-between"><span>Tiempo leído: <strong>${secs?fmtMin(secs):'0 min'}</strong></span>${isNew?'':`<button class="btn sm pri" data-read>${ic('timer')}Leer ahora</button>`}</div>
@@ -1242,15 +1243,20 @@ function renderSheet(){
   <div class="savebar"><button class="btn ${dirty||isNew?'':'idle'}" id="saveBtn" data-save>${LIQ}<span class="sl">Guardar</span></button></div>`;
   liqLoop();
 }
-function applyPatch(b0,k,v,quiet){
+function autoStatus(b,quiet,fresh){
+    if(b.page>0&&b.status==='por-leer'&&!fresh){b.status='leyendo';if(!b.start)b.start=today()}
+    if(b.pages&&b.page>=b.pages&&b.status!=='leido'&&b.status!=='deseado'){b.status='leido';if(!b.end)b.end=today();if(!quiet){toast('¡Libro terminado! Felicidades.');confetti(80);sfx('fanfare',[20,40,20])}}
+  return b}
+function applyPatch(b0,k,v,quiet,defer){
   const b={...b0};b[k]=v;b.updated=Date.now();
   if(k==='page'||k==='pages'){b.page=Math.max(0,+b.page||0);b.pages=Math.max(0,+b.pages||0);if(b.pages&&b.page>b.pages)b.page=b.pages;
+    if(defer)return b;
     if(b.page>0&&b.status==='por-leer'&&!isNew){b.status='leyendo';if(!b.start)b.start=today()}
     if(b.pages&&b.page>=b.pages&&b.status!=='leido'&&b.status!=='deseado'){b.status='leido';if(!b.end)b.end=today();if(!quiet){toast('¡Libro terminado! Felicidades.');confetti(80);sfx('fanfare',[20,40,20])}}}
   if(k==='status'){if(v==='leyendo'&&!b.start)b.start=today();if(v==='leido'){if(!b.end)b.end=today();if(b.pages)b.page=b.pages}}
   return b;
 }
-function patch(k,v){draft=applyPatch(draft,k,v);setDirty();return draft}
+function patch(k,v){draft=applyPatch(draft,k,v,false,true);setDirty();return draft}
 function refreshPct(b){if(!$('#pctB'))return;const p=pct(b);$('#pctB').textContent=p+'%';$('#pctBar').style.width=p+'%';$('#pctT').textContent=b.pages?`${b.page||0} de ${b.pages} páginas`:'';
   document.querySelectorAll('#sheetIn [data-st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.st===b.status));
   $('#dS').innerHTML=dateBtn('start',b.start);$('#dE').innerHTML=dateBtn('end',b.end)}
