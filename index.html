@@ -629,7 +629,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
   <h2>Tus datos</h2>
   <div class="glass card">
     <p class="sub" style="margin-top:0" id="syncTxt"></p>
-    <div class="acts" style="justify-content:flex-start"><button class="btn sm" id="copyData">Copiar respaldo</button><button class="btn sm" id="importData">Importar respaldo</button><button class="btn sm danger" id="wipe">Borrar todo</button></div>
+    <div class="acts" style="justify-content:flex-start"><button class="btn sm pri" id="exportData">Exportar datos</button><button class="btn sm" id="importData">Importar</button><button class="btn sm danger" id="wipe">Borrar todo</button></div>
   </div>
 </section>
 </div>
@@ -1475,7 +1475,7 @@ function renderProfile(){
   $('#achCard').innerHTML=`<div class="grow"><h3>${got} de ${ACH.length} logros</h3><div class="sub">Ver todas tus medallas</div></div>${ic('next')}`;
   $('#pKpis').innerHTML=`<div class="glass kpi"><b data-n="${m.st.best}">0</b><span>mejor racha</span></div><div class="glass kpi" style="--i:1"><b data-n="${m.read.length}">0</b><span>libros leídos</span></div><div class="glass kpi" style="--i:2"><b data-n="${shelfBooks().filter(b=>b.status==='leyendo').length}">0</b><span>leyendo ahora</span></div><div class="glass kpi" style="--i:3"><b data-n="${got}">0</b><span>logros</span></div>`;countUp($('#pKpis'));
   $('#sync').className='sync'+(cloud?' ok':'');$('#sync').lastChild.textContent=cloud?'Guardado en tu cuenta':'Solo en este dispositivo';
-  $('#syncTxt').textContent=cloud?'Tus libros y sesiones se guardan en tu cuenta de Claude y solo tú los ves. Ábrela en el celular o en la compu y verás lo mismo.':'Tus datos se guardan en este navegador. Copia un respaldo de vez en cuando para no perderlos.';
+  $('#syncTxt').textContent=cloud?'Tus libros y sesiones se guardan en tu cuenta de Claude y solo tú los ves. Ábrela en el celular o en la compu y verás lo mismo.':'Tus datos se guardan en este navegador. Exporta un respaldo de vez en cuando para no perderlos.';
 }
 let pT;
 function profField(k,v){S.profile[k]=v;saveLocal();clearTimeout(pT);pT=setTimeout(()=>put(pProf(),S.profile),600)}
@@ -1516,17 +1516,40 @@ $('#remIcs').onclick=()=>{const t=(S.profile.remind&&S.profile.remind.time)||$('
   if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(!d)return fallback();d.save({filename:'libris-recordatorio.ics',data:new Blob([ics],{type:'text/calendar'})}).then(()=>toast('Abre el archivo para agregarlo a tu calendario')).catch(()=>toast('No se descargó el archivo'))}).catch(fallback)}else fallback()};
 setTimeout(remCheck,1500);
 $('#testSound').onclick=()=>{const s=S.profile.sound;S.profile.sound=true;chime();confetti(50);S.profile.sound=s};
-$('#copyData').onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);toast('Respaldo copiado. Pégalo en una nota.')}catch(e){
-  modal(`<h2>Tu respaldo</h2><p class="sub">Selecciona todo y cópialo.</p><textarea readonly style="min-height:200px;font-size:12px">${esc(txt)}</textarea><div class="acts"><button class="btn" data-x>Cerrar</button></div>`);$('#modalBox [data-x]').onclick=closeModal}};
-$('#importData').onclick=()=>{modal(`<h2>Importar respaldo</h2><p class="sub">Pega aquí el texto de un respaldo. Reemplaza tus datos actuales.</p><textarea id="imp" style="min-height:160px;font-size:12px"></textarea><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn pri" data-ok>Importar</button></div>`);
+const toDataURL=u=>new Promise(r=>{if(!u||/^data:/.test(u))return r(u||'');fetch(u).then(x=>{if(!x.ok)throw 0;return x.blob()}).then(bl=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(u);f.readAsDataURL(bl)}).catch(()=>r(u))});
+async function buildBackup(){const books={};for(const [id,b] of Object.entries(S.books))books[id]={...b,cover:await toDataURL(b.cover),coverId:''};
+  let ach=null;try{ach=JSON.parse(localStorage.getItem('racha-ach')||'null')}catch(e){}
+  return {app:'Libris',version:1,exported:new Date().toISOString(),data:{...S,books,profile:{...S.profile,avatar:await toDataURL(S.profile.avatar),avatarId:''}},ach}}
+function saveFile(name,blob,okMsg){const done=()=>toast(okMsg);
+  const anchor=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);done()};
+  const share=()=>{try{const f=new File([blob],name,{type:blob.type});const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+    if(standalone&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(done).catch(e=>{if(e&&e.name!=='AbortError')anchor()});return}}catch(e){}anchor()};
+  if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(!d)return share();d.save({filename:name,data:blob}).then(done).catch(()=>toast('No se descargó el archivo'))}).catch(share)}else share()}
+$('#exportData').onclick=async()=>{const btn=$('#exportData');btn.disabled=true;try{const bk=await buildBackup();
+  saveFile(`libris-respaldo-${today()}.json`,new Blob([JSON.stringify(bk)],{type:'application/json'}),'Respaldo exportado. Guárdalo en un lugar seguro.');sfx('pop',8)}
+  catch(e){toast('No se pudo exportar')}finally{btn.disabled=false}};
+const dataURLBlob=u=>fetch(u).then(r=>r.blob());
+async function restoreImg(u){if(!u||!/^data:image/.test(u)||!(assets&&cloud))return {url:u||'',id:''};try{const a=await assets.upload(await dataURLBlob(u));return {url:a.url,id:a.id}}catch(e){return {url:u,id:''}}}
+async function applyBackup(raw){const o=raw&&raw.data&&typeof raw.data==='object'?raw.data:raw;if(!o||typeof o.books!=='object')throw 0;
+  const old=Object.keys(S.books),oldM=Object.keys(S.sessions),oldCov=Object.values(S.books).map(b=>b.coverId).concat(S.profile.avatarId||'');
+  const books={};for(const [id,b] of Object.entries(o.books||{})){const r=await restoreImg(b.cover);books[id]={...b,cover:r.url,coverId:r.id}}
+  const av=await restoreImg((o.profile||{}).avatar);
+  S={...blank(),...o,books,sessions:o.sessions||{},profile:{...blank().profile,...(o.profile||{}),avatar:av.url,avatarId:av.id}};saveLocal();
+  if(raw&&Array.isArray(raw.ach))try{localStorage.setItem('racha-ach',JSON.stringify(raw.ach))}catch(e){}
+  oldCov.forEach(dropAsset);old.filter(id=>!S.books[id]).forEach(id=>del(pBook(id)));oldM.filter(k=>!S.sessions[k]).forEach(k=>del(pMonth(k)));
+  persistProfile();Object.values(S.books).forEach(persistBook);Object.keys(S.sessions).forEach(persistMonth);renderAll()}
+$('#importData').onclick=()=>{modal(`<h2>Importar respaldo</h2><p class="sub">Elige el archivo que exportaste desde Libris. Reemplaza toda la información actual de la app.</p>
+  <input type="file" id="impFile" accept=".json,application/json,text/plain" hidden><button class="btn pri" id="impPick" style="width:100%">Elegir archivo</button>
+  <details style="margin-top:14px"><summary class="sub" style="cursor:pointer">O pega el texto de un respaldo</summary><textarea id="imp" style="min-height:120px;font-size:12px;margin-top:8px"></textarea><button class="btn" id="impTxt" style="width:100%;margin-top:8px">Importar texto</button></details>
+  <div class="acts"><button class="btn ghost" data-x>Cancelar</button></div>`);
   $('#modalBox [data-x]').onclick=closeModal;
-  $('#modalBox [data-ok]').onclick=()=>{try{const o=JSON.parse($('#imp').value);if(!o||typeof o.books!=='object')throw 0;
-    const old=Object.keys(S.books),oldM=Object.keys(S.sessions);
-    S={...blank(),...o,profile:{...blank().profile,...(o.profile||{})}};saveLocal();
-    old.filter(id=>!S.books[id]).forEach(id=>del(pBook(id)));oldM.filter(k=>!S.sessions[k]).forEach(k=>del(pMonth(k)));
-    persistProfile();Object.values(S.books).forEach(persistBook);Object.keys(S.sessions).forEach(persistMonth);
-    closeModal();renderAll();toast('Respaldo importado')}catch(e){toast('Ese texto no parece un respaldo válido')}}};
-$('#wipe').onclick=()=>confirmBox('¿Borrar todos tus datos?','Se eliminarán libros, sesiones, logros y perfil. No se puede deshacer; copia un respaldo antes si lo necesitas.','Borrar todo',()=>{
+  const run=async txt=>{let o;try{o=JSON.parse(txt)}catch(e){return toast('Ese archivo no parece un respaldo de Libris')}
+    if(!o||typeof((o.data||o).books)!=='object')return toast('Ese archivo no parece un respaldo de Libris');
+    closeModal();toast('Restaurando tu información…');try{await applyBackup(o);sfx('success',20);confetti(40);toast('Respaldo importado')}catch(e){toast('No se pudo importar el respaldo')}};
+  $('#impPick').onclick=()=>$('#impFile').click();
+  $('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>run(r.result);r.onerror=()=>toast('No pude leer el archivo');r.readAsText(f)};
+  $('#impTxt').onclick=()=>run($('#imp').value)};
+$('#wipe').onclick=()=>confirmBox('¿Borrar todos tus datos?','Se eliminarán libros, sesiones, logros y perfil. No se puede deshacer; exporta un respaldo antes si lo necesitas.','Borrar todo',()=>{
   Object.keys(S.books).forEach(id=>{dropAsset(S.books[id].coverId);del(pBook(id))});Object.keys(S.sessions).forEach(k=>del(pMonth(k)));
   S=blank();persistProfile();T={bookId:null,running:false,start:0,acc:0,alerted:''};saveT();renderAll();toast('Datos borrados')});
 
