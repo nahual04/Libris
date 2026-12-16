@@ -1122,7 +1122,7 @@ function shelfCmp(a,b){return shelfOrd(b)-shelfOrd(a)||(b.created||0)-(a.created
 /* arrastrar para reordenar, menú del libro y selección */
 let DR=null,dragJust=0,selMode=false;const SEL=new Set();
 function delBooks(ids){ids.forEach(id=>{const b=S.books[id];if(!b)return;delete S.books[id];del(pBook(id));dropAsset(b.coverId);if(T.bookId===id){T.bookId=null;saveT()}});saveLocal();shelfKey='';renderShelf();renderMini()}
-function moveBooks(ids,k){ids.forEach(id=>{const b=S.books[id];if(b&&rackOf(b)!==k)persistBook({...b,rack:k})});shelfKey='';renderShelf()}
+function moveBooks(ids,k){const L=ids.map(id=>S.books[id]).filter(b=>b&&rackOf(b)!==k).sort(shelfCmp),base=Date.now();L.forEach((b,i)=>persistBook({...b,rack:k,order:base+(L.length-i)}));shelfKey='';renderShelf()}
 function rackPicker(ids,done){const cur=curRack(),n=rackCount();
   modal(`<h2>Mover a repisa</h2><p class="sub">${ids.length===1?'Elige a qué repisa va este libro.':'Elige a qué repisa van los '+ids.length+' libros.'}</p><div class="gpick">${Array.from({length:n},(_,i)=>i+1).map(k=>`<button data-rk="${k}" ${k===cur?'aria-pressed="true"':''}>${esc(rackName(k))}${k===cur?'<small style="font-weight:700;opacity:.8">Actual</small>':''}</button>`).join('')}<button data-rk="new">${ic('plus')} Nueva repisa</button></div><div class="acts"><button class="btn gray" data-x>Cancelar</button></div>`);
   $('#modalBox [data-x]').onclick=closeModal;
@@ -1214,7 +1214,9 @@ function editRack(){const k=curRack(),n=rackCount();
   $('#modalBox [data-del]').onclick=()=>{if(n<=1){toast('Necesitas al menos una repisa');return}
     const books=shelfBooks().filter(b=>rackOf(b)===k),dest=k>1?k-1:2;
     confirmBox(`¿Eliminar “${rackName(k)}”?`,books.length?`${books.length===1?'Su libro pasará':'Sus '+books.length+' libros pasarán'} a “${rackName(dest)}”.`:'La repisa está vacía.','Eliminar',()=>{
-      shelfBooks().forEach(b=>{const r=rackOf(b);let nr=r;if(r===k)nr=k>1?k-1:1;else if(r>k)nr=r-1;if(nr!==r)persistBook({...b,rack:nr})});
+      const moved=shelfBooks().filter(b=>rackOf(b)===k).sort(shelfCmp),base=Date.now();
+      shelfBooks().forEach(b=>{const r=rackOf(b);if(r===k)return;if(r>k)persistBook({...b,rack:r-1})});
+      moved.forEach((b,i)=>persistBook({...b,rack:k>1?k-1:1,order:base+(moved.length-i)}));
       const nm={};const old=S.profile.rackNames||{};for(let i=1;i<=n;i++){if(i===k)continue;const j=i>k?i-1:i;if(old[i])nm[j]=old[i]}
       S.profile.rackNames=nm;S.profile.racks=n-1;S.profile.rack=Math.max(1,k>1?k-1:1);persistProfile();sfx('close',10);renderShelf();toast('Repisa eliminada')},{icon:'trash'})}}
 document.querySelector('.toolbar').addEventListener('click',e=>{
