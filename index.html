@@ -898,7 +898,7 @@ function linkImage(maxW){return new Promise(res=>{modal(`<h2>Imagen desde un enl
   $('#lf').onsubmit=async e=>{e.preventDefault();let s=gUrl($('#lUrl').value)||$('#lUrl').value.trim();if(!/^https?:\/\//.test(s)){toast('Escribe un link que empiece con https://');return}closeModal();toast('Cargando imagen…');
     try{const r=await fetch(s,{mode:'cors'});const b=await r.blob();if(b.type.startsWith('image/'))return res(await blobToCover(b,maxW))}catch(e){}
     res(await imgToCover(s,maxW))}})}
-function coverMenu(maxW){return new Promise(res=>{const O=[['paste','paste','Pegar','Desde el portapapeles'],['link','link','Link','Pegar el enlace de una imagen'],['upload','img','Subir imagen','De tus fotos'],['camera','cam','Tomar foto','Con la cámara'],['file','file','Seleccionar archivo','Desde Archivos']];
+function coverMenu(maxW){return new Promise(res=>{const O=[['paste','paste','Pegar','Desde el portapapeles'],['link','link','Link','Pegar el enlace de una imagen'],['upload','img','Subir imagen','De tus fotos'],['camera','cam','Tomar foto','Con la cámara']];
   modal(`<h2>Portada</h2><div class="opts">${O.map(o=>`<button class="opt" data-o="${o[0]}"><span class="oi">${ic(o[1])}</span><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}</div><div class="acts"><button class="btn gray" data-x>Cancelar</button></div>`);
   $('#modalBox [data-x]').onclick=()=>{closeModal();res(null)};
   $('#modalBox').querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{const o=b.dataset.o;
