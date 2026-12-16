@@ -1609,15 +1609,13 @@ async function applyBackup(raw){const o=raw&&raw.data&&typeof raw.data==='object
   persistProfile();Object.values(S.books).forEach(persistBook);Object.keys(S.sessions).forEach(persistMonth);renderAll()}
 $('#importData').onclick=()=>{modal(`<h2>Importar respaldo</h2><p class="sub">Elige el archivo que exportaste desde Libris. Reemplaza toda la información actual de la app.</p>
   <input type="file" id="impFile" accept=".json,application/json,text/plain" hidden><button class="btn pri" id="impPick" style="width:100%">Elegir archivo</button>
-  <details style="margin-top:14px"><summary class="sub" style="cursor:pointer">O pega el texto de un respaldo</summary><textarea id="imp" style="min-height:120px;font-size:12px;margin-top:8px"></textarea><button class="btn" id="impTxt" style="width:100%;margin-top:8px">Importar texto</button></details>
   <div class="acts"><button class="btn ghost" data-x>Cancelar</button></div>`);
   $('#modalBox [data-x]').onclick=closeModal;
   const run=async txt=>{let o;try{o=JSON.parse(txt)}catch(e){return toast('Ese archivo no parece un respaldo de Libris')}
     if(!o||typeof((o.data||o).books)!=='object')return toast('Ese archivo no parece un respaldo de Libris');
     closeModal();toast('Restaurando tu información…');try{await applyBackup(o);sfx('success',20);confetti(40);toast('Respaldo importado')}catch(e){toast('No se pudo importar el respaldo')}};
   $('#impPick').onclick=()=>$('#impFile').click();
-  $('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>run(r.result);r.onerror=()=>toast('No pude leer el archivo');r.readAsText(f)};
-  $('#impTxt').onclick=()=>run($('#imp').value)};
+  $('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>run(r.result);r.onerror=()=>toast('No pude leer el archivo');r.readAsText(f)};};
 $('#wipe').onclick=()=>confirmBox('¿Borrar todos tus datos?','Se eliminarán libros, sesiones, logros y perfil. No se puede deshacer; exporta un respaldo antes si lo necesitas.','Borrar todo',()=>{
   Object.keys(S.books).forEach(id=>{dropAsset(S.books[id].coverId);del(pBook(id))});Object.keys(S.sessions).forEach(k=>del(pMonth(k)));
   S=blank();persistProfile();T={bookId:null,running:false,start:0,acc:0,alerted:''};saveT();renderAll();toast('Datos borrados')});
