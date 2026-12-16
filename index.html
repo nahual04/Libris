@@ -127,6 +127,7 @@ body.dragging{-webkit-user-select:none;user-select:none}
 .rmenu button{justify-content:flex-start;gap:10px;color:#fff}.rmenu button>svg:last-child:not(:first-child){margin-left:auto}
 .rmenu .rc{margin-left:auto;opacity:.75;font-size:12px}.rmenu .rc+svg{margin-left:8px!important}
 .rmenu .addr{border-top:1px solid rgba(255,255,255,.22);border-radius:0 0 14px 14px;margin-top:4px;padding-top:4px}
+.bsl .srow{cursor:default;gap:8px}.bsl .srow:last-child{border-bottom:0}.bsl .grow b{display:block}.bsl .grow small{color:var(--mut)}
 /* date picker */
 .datebtn{width:100%;height:50px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 9px 0 11px;border-radius:16px;border:1.5px solid var(--line);background:var(--glass2);font-size:15px;font-weight:700;text-align:left}
 .datebtn.empty{color:var(--mut);font-weight:600}
@@ -1277,7 +1278,7 @@ function renderSheet(){
     <div class="g2"><div class="field"><span class="lbl">Página actual</span><input type="number" inputmode="numeric" min="0" data-k="page" value="${b.page||0}" aria-label="Página actual"></div>
     <div class="field"><label for="dPages">Páginas totales</label><input id="dPages" type="number" inputmode="numeric" min="0" data-k="pages" value="${b.pages||''}"></div></div>
     <div class="g2"><div class="field"><span class="lbl">Fecha de inicio</span><div id="dS">${dateBtn('start',b.start)}</div></div><div class="field"><span class="lbl">Fecha de fin</span><div id="dE">${dateBtn('end',b.end)}</div></div></div>
-    <div class="row sub" style="justify-content:space-between"><span>Tiempo leído: <strong>${secs?fmtMin(secs):'0 min'}</strong></span>${isNew?'':`<button class="btn sm pri" data-read>${ic('timer')}Leer ahora</button>`}</div>
+    <div class="row sub" style="justify-content:space-between"><span>Tiempo leído: <strong id="bTime">${secs?fmtMin(secs):'0 min'}</strong></span>${isNew?'':`<button class="btn sm pri" data-read>${ic('timer')}Leer ahora</button>`}</div>
   </div>
   <h2>Sobre el libro</h2>
   <div class="glass card">
@@ -1287,9 +1288,34 @@ function renderSheet(){
     ${wish?`<div class="field"><label for="dL">Link</label><div class="lrow"><input id="dL" type="url" inputmode="url" data-k="link" value="${esc(b.link||'')}" placeholder="https://tienda.com/libro" autocomplete="off"><button class="btn sm pri" data-golink aria-label="Abrir link">${ic('link')}Abrir</button></div></div>`:''}
     <div class="field" style="margin:0"><label for="dN">${wish?'Dónde o por qué':'Nota personal'}</label><textarea id="dN" data-k="note" placeholder="${wish?'Recomendado por…, dónde comprarlo, precio…':'Qué te pareció, personajes, ideas…'}">${esc(b.note)}</textarea></div>
   </div>
+  ${wish||isNew?'':`<h2>Sesiones de lectura</h2><div id="bSess">${bookSessHTML(b.id)}</div>`}
   <div class="savebar"><button class="btn ${dirty||isNew?'':'idle'}" id="saveBtn" data-save>${LIQ}<span class="sl">Guardar</span></button></div>`;
   liqLoop();
 }
+function bookSessList(id){const out=[];for(const m of Object.keys(S.sessions))(S.sessions[m]||[]).forEach((x,i)=>{if(x.b===id)out.push({...x,_m:m,_i:i})});
+  return out.sort((a,b)=>(b.d>a.d?1:b.d<a.d?-1:(b.t||0)-(a.t||0)))}
+function bookSessHTML(id){const L=bookSessList(id);
+  if(!L.length)return `<div class="glass empty" style="padding:18px"><p style="margin:0">Aún no hay sesiones de este libro. Usa «Leer ahora» o registra una lectura.</p></div>`;
+  return `<div class="glass slist bsl">${L.map(x=>{const dd=parseD(x.d),lab=x.d===today()?'Hoy':x.d===addD(today(),-1)?'Ayer':dd.toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short',year:dd.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+    const hr=x.m?'Registro manual':x.t?new Date(x.t-x.s*1000).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'}):'';
+    return `<div class="srow bs"><div class="grow"><b>${lab.charAt(0).toUpperCase()+lab.slice(1)}</b><small>${hr}</small></div><span class="sdur">${fmtMin(x.s)}</span><button class="icobtn sm" data-sedit="${x._m}|${x._i}" aria-label="Editar sesión">${ic('edit')}</button><button class="icobtn sm" data-sdel="${x._m}|${x._i}" aria-label="Borrar sesión">${ic('trash')}</button></div>`}).join('')}</div>`}
+function refreshBookSess(){if(!openId)return;const el=$('#bSess');if(el)el.innerHTML=bookSessHTML(openId);const t=$('#bTime');if(t){const s=bookSec(openId);t.textContent=s?fmtMin(s):'0 min'}renderView(cur());renderMini()}
+function editSess(m,i,tmp){const x=(S.sessions[m]||[])[i];if(!x)return;tmp=tmp||{min:Math.max(1,Math.round(x.s/60)),d:x.d};
+  modal(`<h2>Editar sesión</h2><p class="sub">Corrige los minutos o el día de esta lectura.</p>
+  <div class="g2"><div class="field"><label for="esM">Minutos</label><input id="esM" type="number" inputmode="numeric" min="1" value="${tmp.min}"></div><div class="field"><span class="lbl">Día</span><button class="datebtn" data-esd><span class="dtx">${fmtDate(tmp.d)}</span>${ic('cal')}</button></div></div>
+  <div class="acts"><button class="btn gray" data-x>Cancelar</button><button class="btn pri" data-ok>Guardar</button></div>`);
+  const box=$('#modalBox');box.querySelector('[data-x]').onclick=closeModal;
+  box.querySelector('[data-esd]').onclick=()=>{tmp.min=+$('#esM').value||tmp.min;datePicker(tmp.d,v=>{if(v)tmp.d=v;editSess(m,i,tmp)})};
+  box.querySelector('[data-ok]').onclick=()=>{const mins=Math.round(+$('#esM').value);if(!(mins>0)){toast('Escribe los minutos');return}
+    if(tmp.d>today()){toast('Esa fecha todavía no llega');return}
+    const nx={...x,s:mins*60,d:tmp.d};const nm=tmp.d.slice(0,7);
+    if(nm===m){S.sessions[m][i]=nx;persistMonth(m)}else{S.sessions[m].splice(i,1);persistMonth(m);S.sessions[nm]=S.sessions[nm]||[];S.sessions[nm].push(nx);persistMonth(nm)}
+    closeModal();sfx('save',10);toast('Sesión actualizada');refreshBookSess()}}
+document.addEventListener('click',e=>{const ed=e.target.closest('#bSess [data-sedit]'),dl=e.target.closest('#bSess [data-sdel]');if(!ed&&!dl)return;e.stopPropagation();
+  const [m,i]=(ed||dl).dataset[ed?'sedit':'sdel'].split('|');
+  if(ed){editSess(m,+i);return}
+  const x=(S.sessions[m]||[])[+i];if(!x)return;
+  confirmBox('¿Borrar esta sesión?',`Se quitarán ${fmtMin(x.s)} de tu historial y de tus estadísticas.`,'Borrar',()=>{S.sessions[m].splice(+i,1);persistMonth(m);sfx('close',10);toast('Sesión borrada');refreshBookSess()},{icon:'trash'})},true);
 function autoStatus(b,quiet,fresh){
     if(b.page>0&&b.status==='por-leer'&&!fresh){b.status='leyendo';if(!b.start)b.start=today()}
     if(b.pages&&b.page>=b.pages&&b.status!=='leido'&&b.status!=='deseado'){b.status='leido';if(!b.end)b.end=today();if(!quiet){toast('¡Libro terminado! Felicidades.');confetti(80);sfx('fanfare',[20,40,20])}}
