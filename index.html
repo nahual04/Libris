@@ -1100,6 +1100,7 @@ let wkAnim=false;
 $('#streakCard').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(!b||b.disabled)return;const d=+b.dataset.wk;wkOff=Math.min(0,wkOff+d);wkDir=d;wkAnim=true;sfx('tap',6);$('#streakCard').innerHTML=streakCard();wkAnim=false});
 function cols(){const w=Math.min(innerWidth,760);return w>=680?5:w>=520?4:3}
 function renderShelf(){
+  sortF=S.profile.sort||'';
   $('#streakCard').innerHTML=streakCard();renderLay();
   renderChips();
   const list=shelfBooks().filter(b=>(filter==='todos'||b.status===filter)&&(!genreF.size||genreF.has((b.genre||'').trim()))&&(!authorF.size||authorF.has((b.author||'').trim()))&&inDates(b)&&rackOf(b)===curRack()).sort(shelfCmp);
@@ -1224,7 +1225,7 @@ document.querySelector('.toolbar').addEventListener('click',e=>{
   if(e.target.closest('[data-opts]')){menus('o');sfx('pop',6);e.stopPropagation();return}
   if(e.target.closest('[data-rackm]')){menus('r');sfx('pop',6);e.stopPropagation();return}
   const om=e.target.closest('[data-om]');if(om){$('#omenu').innerHTML=omenuHTML(om.dataset.om);sfx('tap',5);e.stopPropagation();return}
-  const st=e.target.closest('[data-sort]');if(st){menus();if(sortF!==st.dataset.sort){sortF=st.dataset.sort;sfx('pop',6);renderShelf()}return}
+  const st=e.target.closest('[data-sort]');if(st){menus();if(sortF!==st.dataset.sort){sortF=st.dataset.sort;S.profile.sort=sortF;persistProfile();sfx('pop',6);renderShelf()}return}
   const rk=e.target.closest('[data-rack]');if(rk){menus();const k=+rk.dataset.rack;if(k!==curRack()){S.profile.rack=k;SEL.clear();persistProfile();sfx('shuffle',[10,30,10]);renderShelf()}return}
   if(e.target.closest('[data-addrack]')){menus();const n=rackCount()+1;S.profile.racks=n;S.profile.rack=n;persistProfile();sfx('thunk',[10,30,10]);renderShelf();toast(`${rackName(n)} lista para nuevos libros`);return}
   if(e.target.closest('[data-select]')){menus();setSel(true);return}
