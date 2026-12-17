@@ -921,7 +921,7 @@ async function connect(){
     }
     renderAll();
   }catch(e){console.warn(e)}
-  finally{ready=true;checkAch();splashOut();hydrated.then(()=>{shelfKey='';renderAll()})}
+  finally{ready=true;splashOut();hydrated.then(()=>{shelfKey='';renderAll()})}
 }
 
 /* ---------- derived ---------- */
@@ -1156,8 +1156,9 @@ setTimeout(()=>splashOut(),7000);
 function renderAll(){applyTheme();renderView(cur());renderMini();checkAch()}
 let ready=false;
 function checkAch(force){if(!ready)return;if(!force&&($('#sheet').classList.contains('on')||$('#modal').classList.contains('on')))return;NOLIVE=true;let m;try{m=metrics()}finally{NOLIVE=false}const got=ACH.filter(a=>{const [c,n]=a[3](m);return c>=n}).map(a=>a[0]);let seen=null;try{seen=JSON.parse(localStorage.getItem('racha-ach')||'null')}catch(e){}
-  try{localStorage.setItem('racha-ach',JSON.stringify(got))}catch(e){}
-  if(!seen)return;const nw=got.filter(x=>!seen.includes(x));
+  if(seen&&!Array.isArray(seen))seen=[];const nw=seen?got.filter(x=>!seen.includes(x)):[];
+  try{localStorage.setItem('racha-ach',JSON.stringify([...new Set([...(seen||[]),...got])]))}catch(e){}
+  if(!seen)return;
   if(nw.length)setTimeout(()=>achModal(nw),500)}
 function achModal(names){
   const a=ACH.find(x=>x[0]===names[0]);if(!a)return;
