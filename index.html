@@ -1966,8 +1966,9 @@ function renderRates(){const r=shelfBooks().filter(b=>b.rating>0),avg=r.length?r
     return `<div class="rgh"><span class="rst2">${Array.from({length:5},(_,k)=>`<i class="${k<n?'on':''}">${ic('star','i')}</i>`).join('')}</span><small>${l.length} ${l.length===1?'libro':'libros'}</small></div>${rgrid(l)}`}).join('')
   :`<div class="glass empty"><p>Califica tus libros con estrellas en su detalle y aparecerán aquí.</p></div>`}
 function renderByGenre(){const all=shelfBooks(),gl=genreList();const by={};all.forEach(b=>{const g=(b.genre||'').trim();const k=gl.find(x=>x.toLowerCase()===g.toLowerCase())||g||'';(by[k]=by[k]||[]).push(b)});
-  const keys=[...gl,...Object.keys(by).filter(k=>k&&!gl.includes(k))].sort((a,b)=>(by[b]||[]).length-(by[a]||[]).length||a.localeCompare(b,'es'));if(by[''])keys.push('');
-  $('#bgSub').textContent=`${gl.length} ${gl.length===1?'género':'géneros'} · ${all.length} ${all.length===1?'libro':'libros'}`;
+  const keys=Object.keys(by).filter(k=>k).sort((a,b)=>by[b].length-by[a].length||a.localeCompare(b,'es')),nb=keys.reduce((a,k)=>a+by[k].length,0);
+  $('#bgSub').textContent=keys.length?`${keys.length} ${keys.length===1?'género':'géneros'} · ${nb} ${nb===1?'libro':'libros'}`:'Aún no asignas géneros';
+  if(!keys.length){$('#bgList').innerHTML=`<div class="glass empty"><p>Asigna un género a tus libros en su detalle y aparecerán aquí.</p></div>`;return}
   $('#bgList').innerHTML=keys.map((g,i)=>{const l=(by[g]||[]).sort(shelfCmp);return `<details class="glass bgx" style="--i:${Math.min(i,12)}" ${i<1&&l.length?'open':''}><summary><span class="gi">${ic('tag')}</span><div class="grow"><b>${esc(g||'Sin género')}</b><small>${l.length?`${l.length} ${l.length===1?'libro':'libros'}`:'Sin libros'}</small></div>${l.length?`<span class="bgc">${l.slice(0,3).map(b=>`<span class="book">${coverHTML(b)}</span>`).join('')}</span>`:''}${ic('next')}</summary>${l.length?rgrid(l):'<p class="sub" style="margin:4px 0 6px">Todavía no hay libros de este género.</p>'}</details>`}).join('')}
 function rateCard(){const r=shelfBooks().filter(b=>b.rating>0);const c=[0,0,0,0,0];r.forEach(b=>c[Math.min(5,Math.max(1,Math.round(b.rating)))-1]++);const mx=Math.max(1,...c),avg=r.length?r.reduce((a,b)=>a+b.rating,0)/r.length:0;
   const top=r.slice().sort((a,b)=>b.rating-a.rating||(b.updated||0)-(a.updated||0)).slice(0,3);
