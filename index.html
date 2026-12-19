@@ -145,6 +145,7 @@ body.dragging{-webkit-user-select:none;user-select:none}
 .rgh{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.rgh small{color:var(--mut);font-weight:700}.rst2{display:flex;gap:2px}.rst2 i svg{width:20px;height:20px;fill:var(--line);stroke:none}.rst2 i.on svg{fill:#F5B301}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}.rgi{display:flex;flex-direction:column;gap:6px;text-align:left;min-width:0;animation:rise .6s var(--soft) both;animation-delay:calc(var(--i)*40ms)}.rgi .book{width:100%;aspect-ratio:2/3;display:block}.rgi b{font-size:13px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rgi small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bgx{padding:12px 14px;margin-bottom:10px}.bgx summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer}.bgx summary::-webkit-details-marker{display:none}.bgx summary>svg:last-child{width:18px;height:18px;color:var(--mut);transition:transform .3s var(--spring)}.bgx[open] summary>svg:last-child{transform:rotate(90deg)}.bgx .grow b{display:block}.bgx .grow small{color:var(--mut);font-weight:700;font-size:12.5px}.bgx .rgrid{margin:14px 0 4px}
+.rgx summary .rgn{margin-left:auto;color:var(--mut);font-weight:700;font-size:13px}
 .bgc{display:flex}.bgc .book{width:26px;height:39px;margin-left:-8px;display:block;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .thf{display:grid;place-items:center;width:100%;aspect-ratio:2/3;border-radius:8px;background:var(--acc);color:#fff}.thf svg{width:22px;height:22px}
 .rname .rcnt{flex:none;min-width:26px;height:24px;padding:0 8px;border-radius:99px;background:var(--acc);color:#fff;font:800 13px/24px var(--sans);text-align:center;margin-left:2px}
@@ -276,7 +277,7 @@ body.selecting .mini{opacity:0;pointer-events:none}
 .grow2 b,.srow b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grow2 small,.srow small{display:block;font-size:12.5px;color:var(--mut);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icobtn.sm{width:38px;height:38px;flex:none}.icobtn.sm svg{width:18px;height:18px}
 .gpick{display:grid;gap:6px;margin-top:12px}
-html.mlock .sheet,html.mlock body{overflow:hidden!important}.modal{overscroll-behavior:contain;touch-action:none}.modal .box{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+html.mlock .sheet{overflow:hidden!important}.modal{overscroll-behavior:contain;touch-action:none}.modal .box{touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .gpick button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 16px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:16px;font-weight:700;color:var(--ink);text-align:left}
 .gpick button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.gpick svg{width:18px;height:18px}
 .sday{margin-bottom:16px}.sdh{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px;font-size:15px}
@@ -330,6 +331,7 @@ html.mlock .sheet,html.mlock body{overflow:hidden!important}.modal{overscroll-be
 /* walker */
 .yr .track{position:relative;padding-top:114px;margin:6px 4px 0}
 .yr .bar{height:16px}
+.wk .worry{display:none}.walker.worried .wk .worry{display:inline}.walker.worried .wk .happy{display:none}
 .walker{position:absolute;bottom:6px;width:92px;transform:translateX(-50%);transition:left 1.6s var(--soft);pointer-events:none}
 .walker svg{width:92px;height:110px;display:block;overflow:visible}
 .wk path,.wk use{transform-box:view-box}
@@ -598,6 +600,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 @keyframes medalIn{from{transform:scale(.2) rotate(-40deg);opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .achm h2{font-size:30px;margin:4px 0 6px}.achm .kick{font-size:13px;font-weight:800;color:var(--acc-l);text-transform:none}
+.set.stk{flex-direction:column;align-items:stretch!important;gap:10px}.set.stk .seg{display:flex;width:100%}.set.stk .seg button{flex:1}
 .achp{display:flex;align-items:center;gap:14px}
 .achp .mini3{display:flex}
 .achp .mini3 span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--glass2);margin-left:-10px}
@@ -762,8 +765,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
     <div class="set"><div><h3>Alarma de meta</h3><div class="sub">Suena y vibra al cumplir la meta</div></div><button class="sw" id="sound" role="switch" aria-checked="true" aria-label="Alarma"></button></div>
     <div class="set"><div><h3>Sonidos de la app</h3><div class="sub">Toques, pasar página, logros</div></div><button class="sw" id="uiSound" role="switch" aria-checked="true" aria-label="Sonidos de la app"></button></div>
     <div class="set"><div><h3>Timer en pantalla bloqueada</h3><div class="sub">Muestra tu lectura en la pantalla de bloqueo y suena la alarma aunque bloquees el celular. Mientras el timer corre, pausa la música de otras apps.</div></div><button class="sw" id="lockSw" role="switch" aria-checked="true" aria-label="Timer en pantalla bloqueada"></button></div>
-    <div class="set"><div><h3>Apariencia</h3><div class="sub">Claro, oscuro o como tu celular</div></div><div class="lay seg" id="themeSeg" role="group" aria-label="Apariencia"><button data-th="claro">Claro</button><button data-th="oscuro">Oscuro</button><button data-th="auto">Auto</button></div></div>
-    <div class="set"><div><h3>Acomodo de la repisa</h3><div class="sub">Normal, juntos o inclinados</div></div><div class="lay" id="layProf" role="group" aria-label="Acomodo de la repisa"></div></div>
+    <div class="set stk"><div><h3>Apariencia</h3><div class="sub">Claro, oscuro o como tu celular</div></div><div class="lay seg" id="themeSeg" role="group" aria-label="Apariencia"><button data-th="claro">Claro</button><button data-th="oscuro">Oscuro</button><button data-th="auto">Auto</button></div></div>
     <div class="set"><div><h3>Probar alarma</h3><div class="sub">Sube el volumen del teléfono</div></div><button class="btn sm" id="testSound"><svg class="i"><use href="#i-bell"/></svg>Probar</button></div>
   </div>
   <h2>Recordatorios</h2>
@@ -932,14 +934,14 @@ function liveSec(){if(NOLIVE)return 0;return T.acc+(T.running?(Date.now()-T.star
 function todaySec(){return (dayTotals()[today()]||0)+liveSec()}
 const goalS=()=>S.profile.goal*60;
 function streaks(){
-  const t=dayTotals(),g=goalS(),met=d=>(t[d]||0)>=g;
+  const t=dayTotals(),g=goalS(),met=d=>(t[d]||0)>=g,has=d=>(t[d]||0)>0;
   let d=today(),cur=0;
-  const todayMet=(t[d]||0)+liveSec()>=g;
-  if(todayMet){cur=1;d=addD(d,-1)}else d=addD(d,-1);
-  while(met(d)){cur++;d=addD(d,-1)}
-  const days=Object.keys(t).filter(met).sort();let best=0,run=0,prev=null;
+  const todayMet=(t[d]||0)+liveSec()>=g,todayHas=has(d)||liveSec()>=60;
+  if(todayHas){cur=1;d=addD(d,-1)}else d=addD(d,-1);
+  while(has(d)){cur++;d=addD(d,-1)}
+  const days=Object.keys(t).filter(has).sort();let best=0,run=0,prev=null;
   for(const x of days){run=prev&&addD(prev,1)===x?run+1:1;best=Math.max(best,run);prev=x}
-  return {cur,best:Math.max(best,cur),todayMet,metDays:days.length};
+  return {cur,best:Math.max(best,cur),todayMet,todayHas,metDays:Object.keys(t).filter(met).length};
 }
 const books=()=>Object.values(S.books);
 const shelfBooks=()=>books().filter(b=>b.status!=='deseado');
@@ -1188,7 +1190,7 @@ function streakCard(){
   return `<div class="sh"><div><h3>Racha de lectura</h3><div class="sub"><strong style="color:var(--acc-l)">${st.cur} ${st.cur===1?'día':'días'}</strong> seguidos${wkOff?' · '+mes:''}</div></div>
   <div class="arrows"><button data-wk="-1" aria-label="Semana anterior">${ic('back')}</button><button data-wk="1" aria-label="Semana siguiente" ${wkOff>=0?'disabled':''}>${ic('next')}</button></div></div>
   <div class="days ${wkAnim?'sl':''}" style="--dir:${wkDir}">${days}</div>
-  <p class="msg">${st.todayMet?'Meta de hoy cumplida. ¡Bien!':`Te faltan <strong>${left} min</strong> hoy para mantenerla.`}</p>`;
+  <p class="msg">${st.todayMet?'Meta de hoy cumplida. ¡Bien!':st.todayHas?`Racha a salvo. Te faltan <strong>${left} min</strong> para tu meta.`:st.cur?`Registra una lectura hoy para no perder tu racha.`:`Lee hoy para empezar tu racha.`}</p>`;
 }
 let wkAnim=false;
 $('#streakCard').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(!b||b.disabled)return;const d=+b.dataset.wk;wkOff=Math.min(0,wkOff+d);wkDir=d;wkAnim=true;sfx('tap',6);$('#streakCard').innerHTML=streakCard();wkAnim=false});
@@ -1272,7 +1274,7 @@ function markSel(){document.querySelectorAll('#shelves [data-open]').forEach(bt=
 addEventListener('hashchange',()=>{if(selMode)setSel(false)});
 function setSel(on){selMode=on;SEL.clear();hideBMenu();markSel();if(on)toast('Toca los libros que quieres seleccionar')}
 const LAYS=[['normal','l1','Normal'],['juntos','l2','Juntos'],['inclinado','l3','Inclinados']];
-function renderLay(){const cl=S.profile.shelf||'normal',h=LAYS.map(([k,i,l])=>`<button data-lay="${k}" aria-pressed="${cl===k}" aria-label="${l}" title="${l}">${ic(i)}</button>`).join('');$('#layProf').innerHTML=h;
+function renderLay(){const cl=S.profile.shelf||'normal',h=LAYS.map(([k,i,l])=>`<button data-lay="${k}" aria-pressed="${cl===k}" aria-label="${l}" title="${l}">${ic(i)}</button>`).join('');if($('#layProf'))$('#layProf').innerHTML=h;
     const n=rackCount(),r=curRack();$('#rackBtn').innerHTML=`${ic('shelf')}<span class="rn">${r}</span>`;
   const cl2=S.profile.shelf||'normal';$('#rmenu').innerHTML=`<div class="rlay" role="group" aria-label="Acomodo">${LAYS.map(([k,i,l])=>`<button data-lay="${k}" aria-pressed="${cl2===k}" aria-label="${l}" title="${l}">${ic(i)}</button>`).join('')}</div><div class="rsep"></div>`+Array.from({length:n},(_,i)=>i+1).map(k=>{const c2=shelfBooks().filter(b=>rackOf(b)===k).length;return `<button role="menuitemradio" aria-checked="${r===k}" data-rack="${k}">${ic('shelf')}${esc(rackName(k))}<small class="rc">${c2}</small>${r===k?ic('check'):''}</button>`}).join('')+`<button role="menuitem" class="addr" data-addrack>${ic('plus')}Nueva repisa</button>`}
 function rackOf(b){return b.rack||1}
@@ -1604,7 +1606,7 @@ function renderTimer(){dragScroll($('#pick'));
   const b=S.books[T.bookId];
   $('#nowCover').innerHTML=b?`<span class="book">${coverHTML(b)}</span>`:'';
   $('#nowTitle').textContent=b?b.title:'Elige un libro';
-  $('#nowAuthor').textContent=b?(b.author||'')+(b.pages?` · pág. ${b.page||0} de ${b.pages}`:''):'Puedes cronometrar aunque no elijas libro';
+  $('#nowAuthor').textContent=b?(b.author||'')+(b.pages?` · pág. ${b.page||0} de ${b.pages} · ${pct(b)}%`:''):'Puedes cronometrar aunque no elijas libro';
   $('#goalTxt').textContent=`Meta diaria: ${S.profile.goal} min`;
   const td=allSessions().filter(x=>x.d===today()).sort((a,b)=>b.t-a.t);
   $('#todayList').innerHTML=td.length?td.map((x,i)=>{const bk=S.books[x.b];return `<div class="glass item" style="--i:${i}${bk?';cursor:pointer':''}" ${bk?`data-open="${esc(bk.id)}"`:''}><div class="th">${bk?`<span class="book">${coverHTML(bk)}</span>`:`<span class="thf">${ic('timer')}</span>`}</div><div class="grow"><h3>${esc(bk?bk.title:'Lectura libre')}</h3><p>${new Date(x.t).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})}${x.m?' · registro manual':''}</p></div><b>${fmtMin(x.s)}</b></div>`}).join(''):`<div class="glass empty"><p>Todavía no lees hoy. Dale play y que empiece la racha.</p></div>`;
@@ -1802,7 +1804,8 @@ const ART={
  arch:`<rect x="6" y="6" width="52" height="52" rx="4" fill="#B98A5A"/><rect x="10" y="10" width="44" height="12" fill="#7a4f2a"/><rect x="10" y="26" width="44" height="12" fill="#7a4f2a"/><rect x="10" y="42" width="44" height="12" fill="#7a4f2a"/>${[[12,RR],[17,Y],[22,B],[36,P],[41,G]].map(([x,c])=>`<rect x="${x}" y="12" width="4.4" height="10" fill="${c}"/><rect x="${x+2}" y="28" width="4.4" height="10" fill="${c}"/><rect x="${x+4}" y="44" width="4.4" height="10" fill="${c}"/>`).join('')}${tag('3')}`,
  s100:`<circle cx="32" cy="34" r="22" fill="${RR}"/><circle cx="32" cy="34" r="17" fill="${W}"/><rect x="28" y="4" width="8" height="7" rx="2" fill="${O}"/><path d="M32 34V22M32 34l7 4" stroke="#C20000" stroke-width="3.5" stroke-linecap="round"/>${tag('100',Y)}`,
  d50:`<rect x="6" y="10" width="52" height="46" rx="6" fill="${W}"/><path d="M6 16a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v6H6z" fill="${G}"/><g fill="${O}">${Array.from({length:15},(_,i)=>`<rect x="${11+(i%5)*9.4}" y="${27+Math.floor(i/5)*9}" width="6.4" height="6" rx="1.4" opacity="${i<12?1:.25}"/>`).join('')}</g>${tag('50',Y)}`,
- wish:`<path d="M14 8h32l6 5v43H20l-6-5z" fill="${P}"/><path d="M14 51l6 5V13l-6-5z" fill="${PD}"/><path d="M20 51h32v5H20z" fill="${W}"/><path d="M36 41s-11-6-11-13a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 13-11 13z" fill="${W}"/><path d="M8 20l1.5 3 3 1.5-3 1.5L8 29l-1.5-3-3-1.5 3-1.5z" fill="${Y}"/>`,
+ wish:`<rect x="17" y="11" width="34" height="46" rx="3" fill="${PD}"/><rect x="16" y="9" width="33" height="45.5" rx="1.5" fill="${W}"/><path d="M47 13v39M44.5 52.5h-26M49 16v34" stroke="${L}" stroke-width="1.2"/><rect x="12" y="6" width="34" height="46" rx="3.5" fill="${P}"/><path d="M15.5 6H12a3.5 3.5 0 0 0-3.5 3.5v39A3.5 3.5 0 0 0 12 52h3.5z" fill="${PD}"/><path d="M8.6 13h7M8.6 45h7" stroke="${W}" stroke-width="2.2" opacity=".8"/><path d="M30 40s-10-5.6-10-12.2a5.2 5.2 0 0 1 10-1.6 5.2 5.2 0 0 1 10 1.6C40 34.4 30 40 30 40z" fill="${W}"/><path d="M20 52v9l3-2.4 3 2.4v-9z" fill="${RR}"/><path d="M41 8c2 2 2 40 0 42" stroke="#fff" stroke-width="1.6" opacity=".35" fill="none"/><path d="M52 6l1.4 3.2 3.2 1.4-3.2 1.4L52 15.2l-1.4-3.2-3.2-1.4 3.2-1.4zM57 20l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="${Y}"/>${tag('5')}`,
+
 };
 const WALKER=`<svg class="wk" viewBox="0 0 80 96" aria-hidden="true"><defs><linearGradient id="wkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec3b2f"/><stop offset="1" stop-color="#C20000"/></linearGradient>
 <g id="wkShoe"><path d="M-5 5.2c-.4-3.4 1.2-6.4 4.4-6.6h4.6c1.6 0 2.5 1.2 2.6 2.8l3.6 1c1.5.4 1.9 1.3 1.9 2.6v.6H-4.4c-.4 0-.6-.2-.6-.4z" fill="#C20000" stroke="#3b1512" stroke-width="1.5" stroke-linejoin="round"/><path d="M-5.2 4.4h17.6v2.2H-4.4c-.5 0-.8-.4-.8-.9z" fill="#FFF3E2" stroke="#3b1512" stroke-width="1.3"/><path d="M1.2 .2l2.6 2M0 1.8l2.6 1.8" stroke="#FFF3E2" stroke-width="1" stroke-linecap="round"/></g>
@@ -1818,13 +1821,13 @@ const WALKER=`<svg class="wk" viewBox="0 0 80 96" aria-hidden="true"><defs><line
 <path d="M24 7.2l30-2.6M27 8.6l29-2.4" stroke="#c9b9a8" stroke-width=".9"/>
 <path d="M31 8.5L30 -1L34.5 1.2L37 -2.2L37.6 7.8" fill="#8f0000" stroke="#3b1512" stroke-width="1.5" stroke-linejoin="round"/>
 <path d="M27 11L62 8V64L27 67Z" fill="url(#wkG)" stroke="#3b1512" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M33.5 20.5q3.5-2.6 7 -.6M46 19.2q3.4-2.4 7 .2" stroke="#3b1512" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<path class="happy" d="M33.5 20.5q3.5-2.6 7 -.6M46 19.2q3.4-2.4 7 .2" stroke="#3b1512" stroke-width="1.3" fill="none" stroke-linecap="round"/><path class="worry" d="M33.5 21.6q3.6-.2 7-3M46 18.4q3.4 2.6 7 2.6" stroke="#3b1512" stroke-width="1.5" fill="none" stroke-linecap="round"/>
 <ellipse cx="38" cy="28" rx="4.6" ry="5.8" fill="#fff" stroke="#3b1512" stroke-width="1.4"/><ellipse cx="50" cy="27" rx="4.6" ry="5.8" fill="#fff" stroke="#3b1512" stroke-width="1.4"/>
 <ellipse cx="39.3" cy="29" rx="3" ry="4" fill="#4a2018"/><ellipse cx="51.3" cy="28" rx="3" ry="4" fill="#4a2018"/>
 <path d="M38.6 27.2l2.2-1.2-.4 2zM50.6 26.2l2.2-1.2-.4 2z" fill="#fff"/>
 <ellipse cx="45.5" cy="35.2" rx="2.8" ry="2" fill="#d81e1e" stroke="#3b1512" stroke-width="1.2"/>
 
-<path d="M40 39.5q5.5 6.5 11-1z" fill="#4a2018" stroke="#3b1512" stroke-width="1.3" stroke-linejoin="round"/><path d="M42.6 42.3q2.6-1.6 5.4-.6-2.6 2.2-5.4.6z" fill="#ff6f6f"/>
+<g class="happy"><path d="M40 39.5q5.5 6.5 11-1z" fill="#4a2018" stroke="#3b1512" stroke-width="1.3" stroke-linejoin="round"/><path d="M42.6 42.3q2.6-1.6 5.4-.6-2.6 2.2-5.4.6z" fill="#ff6f6f"/></g><g class="worry"><path d="M40.5 42.6q1.6-2.4 3.2 0t3.2 0 3.2 0" stroke="#3b1512" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 14.5c1.6 2.4 2.4 3.9 2.4 5a2.4 2.4 0 0 1-4.8 0c0-1.1.8-2.6 2.4-5z" fill="#9ED8FF" stroke="#3b1512" stroke-width="1"/></g>
 
 <ellipse cx="45" cy="55" rx="10" ry="4.2" fill="#F9C935" stroke="#3b1512" stroke-width="1.5" transform="rotate(-4 45 55)"/>
 
@@ -1964,7 +1967,7 @@ function rgrid(l){return `<div class="rgrid">${l.map((b,i)=>`<button class="rgi"
 function renderRates(){const r=shelfBooks().filter(b=>b.rating>0),avg=r.length?r.reduce((a,b)=>a+b.rating,0)/r.length:0;
   $('#rateSub').textContent=r.length?`${r.length} ${r.length===1?'libro calificado':'libros calificados'} · promedio ${avg.toLocaleString('es-MX',{maximumFractionDigits:1})} ★`:'Aún no calificas libros';
   $('#rateList').innerHTML=r.length?[5,4,3,2,1].map(n=>{const l=r.filter(b=>Math.round(b.rating)===n).sort((a,b)=>(b.updated||0)-(a.updated||0));if(!l.length)return '';
-    return `<div class="rgh"><span class="rst2">${Array.from({length:5},(_,k)=>`<i class="${k<n?'on':''}">${ic('star','i')}</i>`).join('')}</span><small>${l.length} ${l.length===1?'libro':'libros'}</small></div>${rgrid(l)}`}).join('')
+    return `<details class="glass bgx rgx" open><summary><span class="rst2">${Array.from({length:5},(_,k)=>`<i class="${k<n?'on':''}">${ic('star','i')}</i>`).join('')}</span><small class="rgn">${l.length} ${l.length===1?'libro':'libros'}</small>${ic('next')}</summary>${rgrid(l)}</details>`}).join('')
   :`<div class="glass empty"><p>Califica tus libros con estrellas en su detalle y aparecerán aquí.</p></div>`}
 function renderByGenre(){const all=shelfBooks(),gl=genreList();const by={};all.forEach(b=>{const g=(b.genre||'').trim();const k=gl.find(x=>x.toLowerCase()===g.toLowerCase())||g||'';(by[k]=by[k]||[]).push(b)});
   const keys=Object.keys(by).filter(k=>k).sort((a,b)=>by[b].length-by[a].length||a.localeCompare(b,'es')),nb=keys.reduce((a,k)=>a+by[k].length,0);
@@ -1996,7 +1999,7 @@ function renderStats(){
   const fan=gBooks.slice(0,5),n=fan.length,gRead=gBooks.filter(b=>b.status==='leido').length;
   const last=allSessions().slice().sort((a,b)=>(b.t||0)-(a.t||0))[0],lb=last&&S.books[last.b];
   const got=ACH.filter(a=>{const [c,k]=a[3](m);return c>=k}),la=got[got.length-1];
-  const yg=S.profile.yearGoal,yr=m.readYear.length,wd=d=>parseD(d).toLocaleDateString('es',{weekday:'long'});
+  const yg=S.profile.yearGoal,yr=m.readYear.length,worried=new Date().getMonth()>=9&&yr<yg,wd=d=>parseD(d).toLocaleDateString('es',{weekday:'long'});
   const lastDay=last?(last.d===today()?'hoy':last.d===addD(today(),-1)?'ayer':wd(last.d)):'';
   $('#rAv').innerHTML=S.profile.avatar?`<img src="${esc(S.profile.avatar)}" alt="">`:esc((S.profile.name||'L').trim().charAt(0).toUpperCase()||'L');
   $('#stats').innerHTML=`<div class="fgrid">
@@ -2011,7 +2014,7 @@ function renderStats(){
     <div class="gtx"><span class="gk">Tu género favorito</span><h3>${esc(topG[0])}</h3><span class="gs">${gBooks.length} ${gBooks.length===1?'libro':'libros'} · ${gRead} ${gRead===1?'leído':'leídos'}</span>
     <a class="gbtn" href="#repisa">Ver mi repisa</a></div></div>`:''}
   <div class="glass fc wide yr" style="--i:6">${fcHead('Libros del año')}<div class="pct"><b>${yr} <span class="sub" style="font:700 16px var(--sans)">de ${yg}</span></b><span class="sub">${yr>=yg?'¡Meta anual lograda!':`te faltan ${yg-yr}`}</span></div>
-    <div class="track"><div class="bar"><i style="width:0" data-w="${Math.min(100,yr/yg*100)}%"></i></div><div class="walker" style="left:28px" data-l="clamp(28px, ${Math.min(100,yr/yg*100)}%, calc(100% - 28px))">${WALKER}</div></div>
+    <div class="track"><div class="bar"><i style="width:0" data-w="${Math.min(100,yr/yg*100)}%"></i></div><div class="walker ${worried?'worried':''}" style="left:28px" data-l="clamp(28px, ${Math.min(100,yr/yg*100)}%, calc(100% - 28px))">${WALKER}</div></div>
     <div class="miles"><span style="right:0;transform:none;text-align:right"><b>${yg}</b><small>libros</small></span></div></div>
   <div class="glass fc" style="--i:7">${fcHead('Tiempo total')}<span class="fl">Desde el inicio</span><b class="big r1"><span data-n="${(m.total/3600).toFixed(1)}" data-dec="1">0</span><small>H</small></b><span class="fs">${m.days?Math.round(m.total/60/m.days):0} min promedio por día lector</span></div>
   <div class="glass fc" style="--i:8">${fcHead('Páginas')}<span class="fl">Leídas</span><b class="big r2"><span data-n="${m.pages}">0</span><small>PÁG</small></b><span class="fs">${m.read.length} ${m.read.length===1?'libro terminado':'libros terminados'}</span></div>
@@ -2024,8 +2027,8 @@ function renderStats(){
 
 /* ---------- profile ---------- */
 function renderProfile(){
-  {const na=authorList().length;$('#autCard').innerHTML=`<div class="grow"><h3>Autores</h3><div class="sub">${na} ${na===1?'autor':'autores'} · se autocompletan al escribir</div></div>${ic('next')}`}
-  {const n=genreList().length;$('#genCard').innerHTML=`<div class="grow"><h3>Géneros literarios</h3><div class="sub">${n} géneros · crea y organiza los tuyos</div></div>${ic('next')}`}
+  {const na=authorList().length;$('#autCard').innerHTML=`<div class="grow"><h3>Autores</h3></div>${ic('next')}`}
+  {const n=genreList().length;$('#genCard').innerHTML=`<div class="grow"><h3>Géneros</h3></div>${ic('next')}`}
   const p=S.profile,m=metrics();
   $('#avatar').innerHTML=p.avatar?`<img src="${esc(p.avatar)}" alt="Tu foto">`:esc((p.name||'L').trim().charAt(0).toUpperCase()||'L');
   if(document.activeElement!==$('#pName'))$('#pName').value=p.name||'';
@@ -2062,7 +2065,7 @@ function remindMsg(){const left=Math.max(0,Math.ceil((goalS()-todaySec())/60)),b
 function remCheck(){clearTimeout(remT);const r=S.profile.remind||{};if(!r.on||!NOTIF||Notification.permission!=='granted')return;
   const [H,M]=(r.time||'20:00').split(':').map(Number),now=new Date(),at=new Date();at.setHours(H,M,0,0);
   let last='';try{last=localStorage.getItem('libris-remind')||''}catch(e){}
-  if(now>=at){if(last!==today()&&!streaks().todayMet){notify('Hora de leer 📖',remindMsg());try{localStorage.setItem('libris-remind',today())}catch(e){}}at.setDate(at.getDate()+1)}
+  if(now>=at){if(last!==today()&&!streaks().todayHas){notify('Hora de leer 📖',remindMsg());try{localStorage.setItem('libris-remind',today())}catch(e){}}at.setDate(at.getDate()+1)}
   remT=setTimeout(remCheck,Math.min(at-now+500,6*3600e3))}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)remCheck()});
 $('#remSw').onclick=async()=>{const r=S.profile.remind=S.profile.remind||{on:false,time:'20:00'};r.on=!r.on;sfx('tap',8);
