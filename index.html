@@ -150,19 +150,19 @@ body.dragging{-webkit-user-select:none;user-select:none}
 .dragsrc.deco,.dghost.deco{background:none}
 .dpick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.dpick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px;border-radius:16px;background:var(--glass2);border:1px solid var(--line)}.dpick span{width:44px;height:66px;display:block}.dpick svg{width:100%;height:100%}.dpick small{font-size:11px;font-weight:700;color:var(--ink);text-align:center;line-height:1.15}.dpick button.added{animation:wig .6s var(--spring);border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.deco *{animation:none!important}}
-.shelf .books.flex{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start;gap:0;padding:0 6px;grid-template-columns:none}.books.flex .bk{flex:none}.books.flex .bk{min-width:0;max-width:100%}.books.flex .book{width:100%;height:100%;min-width:0;max-width:100%;aspect-ratio:auto;padding:0;margin:0}.book.spine .spt,.book.flat .spt{min-width:0;min-height:0;overflow:hidden}
+.shelf .books.flex{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start;gap:0;padding:0 6px;grid-template-columns:none}.books.flex .bk{flex:none}.books.flex .bk{min-width:0;max-width:100%}.books.flex .book{width:100%;height:100%;min-width:0;max-width:100%;aspect-ratio:auto;padding:0;margin:0}.book.spine .spnt,.book.flat .spnt{min-width:0;min-height:0;overflow:hidden}
 .pile{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:none}.pile .bk{animation-name:drop}
 .book.spine,.book.flat{border-radius:3px 4px 4px 3px;box-shadow:0 6px 12px rgba(30,20,50,.28),inset 2px 0 0 rgba(255,255,255,.2),inset -2px 0 0 rgba(0,0,0,.18)}
 .book.flat{border-radius:3px;box-shadow:0 3px 8px rgba(30,20,50,.25),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.18)}
 .spn{position:absolute;inset:0}
-.spt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.22) 50%,rgba(0,0,0,.42));text-shadow:0 1px 2px rgba(0,0,0,.5);overflow:hidden}
-.book.spine .spt{writing-mode:vertical-rl;padding:10px 0}
-.book.spine .spt::before,.book.spine .spt::after,.book.flat .spt::before,.book.flat .spt::after{content:"";position:absolute;background:rgba(255,236,190,.75)}
-.book.spine .spt::before{left:3px;right:3px;top:7px;height:1.5px}.book.spine .spt::after{left:3px;right:3px;bottom:7px;height:1.5px}
-.book.flat .spt::before{top:3px;bottom:3px;left:8px;width:1.5px}.book.flat .spt::after{top:3px;bottom:3px;right:8px;width:1.5px}
-.spt b{font:400 var(--fs,12px)/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:74%;max-width:84%}
-.spt small{font:800 calc(var(--fs,12px)*.52)/1 var(--sans);letter-spacing:.3px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:26%;max-width:30%}
-.book.spine .spt small{max-width:none}
+.spnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.22) 50%,rgba(0,0,0,.42));text-shadow:0 1px 2px rgba(0,0,0,.5);overflow:hidden}
+.book.spine .spnt{writing-mode:vertical-rl;padding:10px 0}
+.book.spine .spnt::before,.book.spine .spnt::after,.book.flat .spnt::before,.book.flat .spnt::after{content:"";position:absolute;background:rgba(255,236,190,.75)}
+.book.spine .spnt::before{left:3px;right:3px;top:7px;height:1.5px}.book.spine .spnt::after{left:3px;right:3px;bottom:7px;height:1.5px}
+.book.flat .spnt::before{top:3px;bottom:3px;left:8px;width:1.5px}.book.flat .spnt::after{top:3px;bottom:3px;right:8px;width:1.5px}
+.spnt b{font:400 var(--fs,12px)/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:74%;max-width:84%}
+.spnt small{font:800 calc(var(--fs,12px)*.52)/1 var(--sans);letter-spacing:.3px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:26%;max-width:30%}
+.book.spine .spnt small{max-width:none}
 .book.spine .badge,.book.flat .badge{display:none}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.seg3 button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:12.5px;font-weight:800;color:var(--ink)}.seg3 button svg{width:30px;height:30px}.seg3 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .oact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.oact button{height:52px;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(194,0,0,.22)}.oact svg{width:20px;height:20px}
@@ -982,7 +982,7 @@ function coverHTML(b){
   return `<div class="gen" style="background:linear-gradient(155deg,${a} 0%,${a} 55%,${c} 160%)"><b>${esc(b.title)}</b><small>${esc(b.author||'')}</small></div>`;
 }
 function spineHTML(b,flat){const [a,c]=PAL[hash(b.title)%PAL.length];const bg=b.cover?`background:${a} url('${String(b.cover).replace(/'/g,'%27')}') ${flat?'center 35%':'6% center'}/cover no-repeat`:`background:linear-gradient(${flat?180:90}deg,${a},${c} 150%)`;
-  return `<span class="spn" style="${esc(bg)}"></span><span class="spt"><b>${esc(b.title||'Sin título')}</b>${b.author?`<small>${esc(b.author)}</small>`:''}</span>`}
+  return `<span class="spn" style="${esc(bg)}"></span><span class="spnt"><b>${esc(b.title||'Sin título')}</b>${b.author?`<small>${esc(b.author)}</small>`:''}</span>`}
 const VIEWS_B=[['cover','Portada','<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="2" width="17" height="26" rx="2" fill="currentColor" opacity=".85"/><path d="M11 8h9M11 11h6" stroke="var(--glass2,#fff)" stroke-width="1.6" stroke-linecap="round"/></svg>'],['spine','Lomo vertical','<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="8" y="2" width="6" height="26" rx="1.2" fill="currentColor" opacity=".85"/><rect x="16" y="5" width="6" height="23" rx="1.2" fill="currentColor" opacity=".55"/></svg>'],['flat','Lomo horizontal','<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="21" width="24" height="6" rx="1.2" fill="currentColor" opacity=".85"/><rect x="5" y="14" width="20" height="6" rx="1.2" fill="currentColor" opacity=".55"/></svg>']];
 function bookBtn(b,extra=''){
   let bd='';
