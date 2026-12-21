@@ -150,7 +150,7 @@ body.dragging{-webkit-user-select:none;user-select:none}
 .dragsrc.deco,.dghost.deco{background:none}
 .dpick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.dpick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px;border-radius:16px;background:var(--glass2);border:1px solid var(--line)}.dpick span{width:44px;height:66px;display:block}.dpick svg{width:100%;height:100%}.dpick small{font-size:11px;font-weight:700;color:var(--ink);text-align:center;line-height:1.15}.dpick button.added{animation:wig .6s var(--spring);border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.deco *{animation:none!important}}
-.books.flex{display:flex;align-items:flex-end;padding:0 6px}.books.flex .bk{flex:none}.books.flex .book{width:100%;height:100%;aspect-ratio:auto}
+.shelf .books.flex{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start;gap:0;padding:0 6px;grid-template-columns:none}.books.flex .bk{flex:none}.books.flex .bk{min-width:0;max-width:100%}.books.flex .book{width:100%;height:100%;min-width:0;max-width:100%;aspect-ratio:auto;padding:0;margin:0}.book.spine .spt,.book.flat .spt{min-width:0;min-height:0;overflow:hidden}
 .pile{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:none}.pile .bk{animation-name:drop}
 .book.spine,.book.flat{border-radius:3px 4px 4px 3px;box-shadow:0 6px 12px rgba(30,20,50,.28),inset 2px 0 0 rgba(255,255,255,.2),inset -2px 0 0 rgba(0,0,0,.18)}
 .book.flat{border-radius:3px;box-shadow:0 3px 8px rgba(30,20,50,.25),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.18)}
@@ -1272,7 +1272,10 @@ function renderShelf(){
     const gp=(p,u)=>p&&p.t==='s'&&u.t==='s'?3:gap;const rows=[];let row=[],rw=0;
     for(const u of units){const g=row.length?gp(row[row.length-1],u):0;if(row.length&&rw+g+u.w>W){rows.push(row);row=[];rw=0}rw+=(row.length?gp(row[row.length-1],u):0)+u.w;row.push(u)}if(row.length)rows.push(row);
     const fs=(w,hh,f)=>Math.max(8,Math.min(15,f?hh*.42:w*.42)).toFixed(1);
-    h=rows.map(r=>`<div class="shelf"><div class="books flex">${r.map((u,ui)=>{const ml=ui?gp(r[ui-1],u):0;
+    const rwid=r=>r.reduce((a,u,ui)=>a+u.w+(ui?gp(r[ui-1],u):0),0);
+    rows.forEach((r,ri)=>{if(ri===rows.length-1&&rows.length>1&&rwid(r)<W*.7)return;const sum=r.reduce((a,u)=>a+u.w,0),gs=rwid(r)-sum,f=Math.min(1.15,(W-gs)/sum);
+      if(f>1)r.forEach(u=>{u.w*=f;if(u.pile)u.list.forEach(e=>{e[1]=[e[1][0]*f,e[1][1]*f,e[1][2]]});else u.d=[u.d[0]*f,u.d[1]*f,u.d[2]]});const sl=Math.max(0,W-rwid(r)),bg=r.filter((u,ui)=>ui&&gp(r[ui-1],u)===gap).length;r.ex=bg?sl/bg:0;r.pl=bg?0:sl/2});
+    h=rows.map(r=>`<div class="shelf"><div class="books flex">${r.map((u,ui)=>{const ml=ui?gp(r[ui-1],u)+(gp(r[ui-1],u)===gap?r.ex||0:0):(r.pl||0);
       if(u.pile)return `<div class="pile" style="width:${u.w.toFixed(1)}px;margin-left:${ml}px">${u.list.map(([x,d])=>`<div class="bk" style="--i:${k++};width:${d[0].toFixed(1)}px;height:${d[1].toFixed(1)}px;--fs:${fs(d[0],d[1],1)}px">${it(x)}</div>`).join('')}</div>`;
       return `<div class="bk${u.x.deco?' dk':''}" style="--i:${k++};width:${u.d[0].toFixed(1)}px;height:${u.d[1].toFixed(1)}px;margin-left:${ml}px;--fs:${fs(u.d[0],u.d[1])}px">${it(u.x)}</div>`}).join('')}</div>${PL}</div>`).join('')}
   else{const n=c*2,w=c===3?30:c===4?23:19,st=((100-w)/(n-1)).toFixed(3);
