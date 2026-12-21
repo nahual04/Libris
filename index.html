@@ -150,21 +150,6 @@ body.dragging{-webkit-user-select:none;user-select:none}
 .dragsrc.deco,.dghost.deco{background:none}
 .dpick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.dpick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px;border-radius:16px;background:var(--glass2);border:1px solid var(--line)}.dpick span{width:44px;height:66px;display:block}.dpick svg{width:100%;height:100%}.dpick small{font-size:11px;font-weight:700;color:var(--ink);text-align:center;line-height:1.15}.dpick button.added{animation:wig .6s var(--spring);border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.deco *{animation:none!important}}
-.shelf .books.flex{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start;gap:0;padding:0 6px;grid-template-columns:none}.books.flex .bk{flex:none}.books.flex .bk{min-width:0;max-width:100%}.books.flex .book{width:100%;height:100%;min-width:0;max-width:100%;aspect-ratio:auto;padding:0;margin:0}.book.spine .spnt,.book.flat .spnt{min-width:0;min-height:0;overflow:hidden}
-.pile{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:none}.pile .bk{animation-name:drop}
-.book.spine,.book.flat{border-radius:3px 4px 4px 3px;box-shadow:0 6px 12px rgba(30,20,50,.28),inset 2px 0 0 rgba(255,255,255,.2),inset -2px 0 0 rgba(0,0,0,.18)}
-.book.flat{border-radius:3px;box-shadow:0 3px 8px rgba(30,20,50,.25),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.18)}
-.spn{position:absolute;inset:0}
-.spnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.22) 50%,rgba(0,0,0,.42));text-shadow:0 1px 2px rgba(0,0,0,.5);overflow:hidden}
-.book.spine .spnt{writing-mode:vertical-rl;padding:10px 0}
-.book.spine .spnt::before,.book.spine .spnt::after,.book.flat .spnt::before,.book.flat .spnt::after{content:"";position:absolute;background:rgba(255,236,190,.75)}
-.book.spine .spnt::before{left:3px;right:3px;top:7px;height:1.5px}.book.spine .spnt::after{left:3px;right:3px;bottom:7px;height:1.5px}
-.book.flat .spnt::before{top:3px;bottom:3px;left:8px;width:1.5px}.book.flat .spnt::after{top:3px;bottom:3px;right:8px;width:1.5px}
-.spnt b{font:400 var(--fs,12px)/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:74%;max-width:84%}
-.spnt small{font:800 calc(var(--fs,12px)*.52)/1 var(--sans);letter-spacing:.3px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:26%;max-width:30%}
-.book.spine .spnt small{max-width:none}
-.book.spine .badge,.book.flat .badge{display:none}
-.thf2 .lbl{display:flex;justify-content:space-between}.thf2 output{color:var(--acc);font-weight:800}.throw{display:flex;align-items:center;gap:10px;color:var(--ink2,#6b5a5a)}.throw svg{width:18px;height:24px;flex:none}.throw input{flex:1;accent-color:#C20000;height:28px}.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.seg3 button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:12.5px;font-weight:800;color:var(--ink)}.seg3 button svg{width:30px;height:30px}.seg3 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .oact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.oact button{height:52px;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(194,0,0,.22)}.oact svg{width:20px;height:20px}
 .ofl{display:flex;flex-direction:column;margin-top:8px;border-radius:18px;overflow:hidden;background:var(--glass);border:1px solid var(--line)}.ofl button{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;text-align:left;font-weight:700;font-size:15px;color:var(--ink);min-width:0}.ofl button+button{border-top:1px solid var(--line)}.ofl small{margin-left:auto;color:var(--mut);font-weight:600;font-size:13px;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ofl svg{width:20px;height:20px;flex:none;color:var(--acc)}.ofl svg:last-child{width:16px;height:16px;color:var(--mut)}
 .rgh{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.rgh small{color:var(--mut);font-weight:700}.rst2{display:flex;gap:2px}.rst2 i svg{width:20px;height:20px;fill:var(--line);stroke:none}.rst2 i.on svg{fill:#F5B301}
@@ -459,7 +444,7 @@ box-shadow:inset 0 0 0 1px rgba(120,65,20,.28),inset 8px 0 8px -5px rgba(110,55,
 .bk .book:active{transform:rotate(var(--r,0deg)) translateY(-8px) scale(.98)}
 @keyframes drop{from{opacity:0;transform:translateY(-44px)}55%{opacity:1}}
 .books.stack{position:relative;margin:0 6px;padding:0}
-.books.stack .bk{position:absolute;bottom:0;width:calc(var(--w) * var(--z,1));left:calc(var(--j) * var(--st) + var(--w) * (1 - var(--z,1)) / 2)}
+.books.stack .bk{position:absolute;bottom:0;width:var(--w);left:calc(var(--j) * var(--st))}
 .books.stack .book{box-shadow:-8px 0 14px rgba(30,5,5,.3),0 8px 16px rgba(30,20,50,.25),inset 3px 0 0 rgba(255,255,255,.18)}
 .book{position:relative;display:block;width:100%;aspect-ratio:2/3;border-radius:6px 8px 8px 6px;overflow:hidden;box-shadow:0 8px 16px rgba(30,20,50,.28),inset 3px 0 0 rgba(255,255,255,.18);transition:transform .2s}
 .book:active{transform:scale(.97)}
@@ -981,15 +966,11 @@ function coverHTML(b){
   const [a,c]=PAL[hash(b.title)%PAL.length];
   return `<div class="gen" style="background:linear-gradient(155deg,${a} 0%,${a} 55%,${c} 160%)"><b>${esc(b.title)}</b><small>${esc(b.author||'')}</small></div>`;
 }
-function spineHTML(b,flat){const [a,c]=PAL[hash(b.title)%PAL.length];const bg=b.cover?`background:${a} url('${String(b.cover).replace(/'/g,'%27')}') ${flat?'center 35%':'6% center'}/cover no-repeat`:`background:linear-gradient(${flat?180:90}deg,${a},${c} 150%)`;
-  return `<span class="spn" style="${esc(bg)}"></span><span class="spnt"><b>${esc(b.title||'Sin título')}</b>${b.author?`<small>${esc(b.author)}</small>`:''}</span>`}
-const VIEWS_B=[['cover','Portada','<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="2" width="17" height="26" rx="2" fill="currentColor" opacity=".85"/><path d="M11 8h9M11 11h6" stroke="var(--glass2,#fff)" stroke-width="1.6" stroke-linecap="round"/></svg>'],['spine','Lomo vertical','<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="8" y="2" width="6" height="26" rx="1.2" fill="currentColor" opacity=".85"/><rect x="16" y="5" width="6" height="23" rx="1.2" fill="currentColor" opacity=".55"/></svg>'],['flat','Lomo horizontal','<svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="21" width="24" height="6" rx="1.2" fill="currentColor" opacity=".85"/><rect x="5" y="14" width="20" height="6" rx="1.2" fill="currentColor" opacity=".55"/></svg>']];
 function bookBtn(b,extra=''){
   let bd='';
   if(b.status==='leyendo')bd=`<span class="badge">${pct(b)}%</span>`;
   else if(b.status==='leido')bd=`<span class="badge ok">Leído</span>`;
-  const v=b.view==='spine'||b.view==='flat'?b.view:'';
-  return `<button class="book${v?' '+v:''}" data-open="${esc(b.id)}" aria-label="${esc(b.title)}" ${extra}>${v?spineHTML(b,v==='flat'):coverHTML(b)}${bd}</button>`;
+  return `<button class="book" data-open="${esc(b.id)}" aria-label="${esc(b.title)}" ${extra}>${coverHTML(b)}${bd}</button>`;
 }
 function cropImage(img,ratio=2/3,maxW=520){return new Promise(res=>{
   modal(`<h2>${ratio===1?'Recortar foto':'Recortar portada'}</h2><p class="sub">Arrastra para acomodar y usa la barra o dos dedos para acercar.</p><div class="crop" id="crop" style="aspect-ratio:${ratio}"><img id="cropImg" alt="" draggable="false"><div class="cframe"></div></div><div class="czoom">${ic('img')}<input type="range" id="cropZ" min="1" max="4" step="0.01" value="1" aria-label="Acercar">${ic('img')}</div><div class="acts"><button class="btn gray" data-x>Cancelar</button><button class="btn blk" data-ok>${ratio===1?'Usar foto':'Usar portada'}</button></div>`);
@@ -1261,25 +1242,13 @@ function renderShelf(){
     $('#shelves').innerHTML=`<div class="glass empty"><h2 style="margin-top:0">${curRack()>1?'Repisa '+curRack()+' vacía':'Tu repisa está vacía'}</h2><p>${shelfBooks().filter(b=>rackOf(b)===curRack()).length?'No hay libros con este filtro.':curRack()>1?'Los libros que agregues con el botón + se guardarán aquí.':'Agrega tu primer libro con el botón +.'}</p></div>`;return;
   }
   const c=cols(),lay=S.profile.shelf||'normal';
-  const key=JSON.stringify([curRack(),filter,[...genreF],[...authorF],dateF.from,dateF.to,sortF,lay,c,list.map(b=>[b.id,b.status,pct(b),b.cover,b.title,b.author,b.rating,b.view,b.size,b.thick]),$('#shelves').clientWidth,decs.map(d=>[d.id,d.k,d.order])]);
+  const key=JSON.stringify([curRack(),filter,[...genreF],[...authorF],dateF.from,dateF.to,sortF,lay,c,list.map(b=>[b.id,b.status,pct(b),b.cover,b.title,b.author,b.rating]),decs.map(d=>[d.id,d.k,d.order])]);
   const items=decs.length?[...list,...decs.map(d=>({...d,deco:1}))].sort(shelfCmp):list,it=x=>x.deco?decoBtn(x):bookBtn(x);
   if(key===shelfKey&&$('#shelves .shelf')){markSel();return}shelfKey=key;
   const PL='<div class="plank"><i class="brk l"></i><i class="brk r"></i></div>';let h='',k=0;
-  const SZ={s:.8,m:1,l:1.16},zf=x=>x.deco?1:(SZ[x.size]||1);
-  if(lay==='normal'){const W=Math.max(260,(($('#shelves').clientWidth||360)-12)),gap=12,cw=(W-gap*(c-1))/c;
-    const dims=x=>{const z=zf(x);if(x.deco)return [cw,cw*1.5,'d'];const tk=+x.thick||1;if(x.view==='spine')return [Math.max(12,cw*.3*z*tk),cw*1.5*z,'s'];if(x.view==='flat')return [Math.min(W,cw*1.22*z),Math.max(11,cw*.27*z*tk),'f'];return [cw*z,cw*1.5*z,'c']};
-    const units=[];for(const x of items){const d=dims(x);if(d[2]==='f'){const u=units[units.length-1];if(u&&u.pile&&u.list.length<5){u.list.push([x,d]);u.w=Math.max(u.w,d[0]);continue}units.push({pile:1,list:[[x,d]],w:d[0],t:'f'})}else units.push({x,d,w:d[0],t:d[2]})}
-    const gp=(p,u)=>p&&p.t==='s'&&u.t==='s'?3:gap;const rows=[];let row=[],rw=0;
-    for(const u of units){const g=row.length?gp(row[row.length-1],u):0;if(row.length&&rw+g+u.w>W){rows.push(row);row=[];rw=0}rw+=(row.length?gp(row[row.length-1],u):0)+u.w;row.push(u)}if(row.length)rows.push(row);
-    const fs=(w,hh,f)=>Math.max(8,Math.min(15,f?hh*.42:w*.42)).toFixed(1);
-    const rwid=r=>r.reduce((a,u,ui)=>a+u.w+(ui?gp(r[ui-1],u):0),0);
-    rows.forEach((r,ri)=>{if(ri===rows.length-1&&rows.length>1&&rwid(r)<W*.7)return;const sum=r.reduce((a,u)=>a+u.w,0),gs=rwid(r)-sum,f=Math.min(1.15,(W-gs)/sum);
-      if(f>1)r.forEach(u=>{u.w*=f;if(u.pile)u.list.forEach(e=>{e[1]=[e[1][0]*f,e[1][1]*f,e[1][2]]});else u.d=[u.d[0]*f,u.d[1]*f,u.d[2]]});});
-    h=rows.map(r=>`<div class="shelf"><div class="books flex">${r.map((u,ui)=>{const ml=ui?gp(r[ui-1],u):0;
-      if(u.pile)return `<div class="pile" style="width:${u.w.toFixed(1)}px;margin-left:${ml}px">${u.list.map(([x,d])=>`<div class="bk" style="--i:${k++};width:${d[0].toFixed(1)}px;height:${d[1].toFixed(1)}px;--fs:${fs(d[0],d[1],1)}px">${it(x)}</div>`).join('')}</div>`;
-      return `<div class="bk${u.x.deco?' dk':''}" style="--i:${k++};width:${u.d[0].toFixed(1)}px;height:${u.d[1].toFixed(1)}px;margin-left:${ml}px;--fs:${fs(u.d[0],u.d[1])}px">${it(u.x)}</div>`}).join('')}</div>${PL}</div>`).join('')}
+  if(lay==='normal'){for(let i=0;i<items.length;i+=c)h+=`<div class="shelf"><div class="books" style="--cols:${c}">${items.slice(i,i+c).map(b=>`<div class="bk${b.deco?' dk':''}" style="--i:${k++}">${it(b)}</div>`).join('')}</div>${PL}</div>`}
   else{const n=c*2,w=c===3?30:c===4?23:19,st=((100-w)/(n-1)).toFixed(3);
-    for(let i=0;i<items.length;i+=n){const mz=Math.max(1,...items.slice(i,i+n).map(b=>b.deco?1:zf(b)));h+=`<div class="shelf"><div class="books stack" style="--w:${w}%;--st:${st}%;aspect-ratio:100/${(w*1.5*mz+(lay==='inclinado'&&mz>1?4:0)).toFixed(2)}">${items.slice(i,i+n).map((b,j)=>{const r=!b.deco&&lay==='inclinado'?(-7+j/(n-1)*10+((hash(b.id)%5)-2)*.9).toFixed(1):0;return `<div class="bk${b.deco?' dk':''}" style="--i:${k++};--j:${j};--r:${r}deg;--z:${zf(b)}">${it(b.deco?b:{...b,view:''})}</div>`}).join('')}</div>${PL}</div>`}}
+    for(let i=0;i<items.length;i+=n)h+=`<div class="shelf"><div class="books stack" style="--w:${w}%;--st:${st}%;aspect-ratio:100/${(w*1.5).toFixed(2)}">${items.slice(i,i+n).map((b,j)=>{const r=!b.deco&&lay==='inclinado'?(-7+j/(n-1)*10+((hash(b.id)%5)-2)*.9).toFixed(1):0;return `<div class="bk${b.deco?' dk':''}" style="--i:${k++};--j:${j};--r:${r}deg">${it(b)}</div>`}).join('')}</div>${PL}</div>`}
   $('#shelves').innerHTML=h;markSel();
 }
 let shelfKey='';
@@ -1552,9 +1521,6 @@ function renderSheet(){
     <div class="g2"><div class="field"><span class="lbl">Fecha de inicio</span><div id="dS">${dateBtn('start',b.start)}</div></div><div class="field"><span class="lbl">Fecha de fin</span><div id="dE">${dateBtn('end',b.end)}</div></div></div>
     <div class="row sub" style="justify-content:space-between"><span>Tiempo leído: <strong id="bTime">${secs?fmtMin(secs):'0 min'}</strong></span>${isNew?'':`<button class="btn sm pri" data-read>${ic('timer')}Leer ahora</button>`}</div>
   </div>
-  ${wish?'':`<h2>En la repisa</h2><div class="glass card"><div class="field"><span class="lbl">Vista</span><div class="seg3" role="group" aria-label="Vista en la repisa">${VIEWS_B.map(([k,l,svg])=>`<button data-bview="${k}" aria-pressed="${(b.view||'cover')===k}">${svg}${l}</button>`).join('')}</div></div>
-  <div class="field" style="margin:0"><span class="lbl">Tamaño</span><div class="seg3" role="group" aria-label="Tamaño en la repisa">${[['s','Chico',.62],['m','Mediano',.8],['l','Grande',1]].map(([k,l,z])=>`<button data-bsize="${k}" aria-pressed="${(b.size||'m')===k}"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="${(15-9*z).toFixed(1)}" y="${(29-27*z).toFixed(1)}" width="${(18*z).toFixed(1)}" height="${(27*z).toFixed(1)}" rx="2" fill="currentColor" opacity=".85"/></svg>${l}</button>`).join('')}</div></div>
-  <div class="field thf2" style="margin:14px 0 0" id="thickF"${b.view?'':' hidden'}><span class="lbl">Grosor del lomo <output id="thickV">${Math.round((+b.thick||1)*100)}%</output></span><div class="throw"><svg viewBox="0 0 24 30" aria-hidden="true"><rect x="9" y="2" width="6" height="26" rx="1.5" fill="currentColor" opacity=".8"/></svg><input type="range" id="thickR" data-thick="1" min="0.5" max="2" step="0.05" value="${+b.thick||1}" aria-label="Grosor del lomo"><svg viewBox="0 0 24 30" aria-hidden="true"><rect x="3" y="2" width="18" height="26" rx="2" fill="currentColor" opacity=".8"/></svg></div></div></div>`}
   <h2>Sobre el libro</h2>
   <div class="glass card">
     <div class="field"><span class="lbl">Género</span><button class="datebtn selbtn ${b.genre?'':'empty'}" data-genre><span class="dtx">${b.genre?esc(b.genre):'Elegir género'}</span>${ic('tag')}</button></div>
@@ -1615,7 +1581,7 @@ $('#sheetIn').addEventListener('click',e=>{const o=e.target.closest('[data-ac]')
   if(!o){if(Date.now()-acT<450){e.stopPropagation();e.preventDefault()}return}
   e.stopPropagation();e.preventDefault();acT=Date.now();const inp=$('#sheetIn [data-k=author]');inp.value=o.dataset.ac;inp.dispatchEvent(new Event('input',{bubbles:true}));acHide();inp.blur();sfx('tap',6)},true);
 $('#sheetIn').addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.k==='author')setTimeout(acHide,350)});
-$('#sheetIn').addEventListener('input',e=>{if(e.target.dataset.thick){const v=+e.target.value;patch('thick',v===1?'':v);$('#thickV').textContent=Math.round(v*100)+'%';return}const k=e.target.dataset.k;if(!k)return;if(k==='author')acShow(e.target);const b=patch(k,e.target.value);if(k==='page'||k==='pages')refreshPct(b);if((k==='title'||k==='author')&&!b.cover){const bt=$('#sheetIn .book.nocover');if(bt)bt.innerHTML=previewHTML(b)}});
+$('#sheetIn').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;if(k==='author')acShow(e.target);const b=patch(k,e.target.value);if(k==='page'||k==='pages')refreshPct(b);if((k==='title'||k==='author')&&!b.cover){const bt=$('#sheetIn .book.nocover');if(bt)bt.innerHTML=previewHTML(b)}});
 $('#sheetIn').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==='page'||k==='pages')e.target.value=curB()[k]||(k==='page'?0:'')});
 $('#sheetIn').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t||!draft)return;
@@ -1628,8 +1594,6 @@ $('#sheetIn').addEventListener('click',async e=>{
   if(t.hasAttribute('data-toshelf')){patch('status','por-leer');patch('rack',curRack());const b={...draft,title:(draft.title||'').trim()||'Sin título'};if(origCover&&origCover!==b.coverId)dropAsset(origCover);origCover=b.coverId||'';persistBook(b);draft={...b};dirty=false;sfx('thunk',15);confetti(40);toast('Enviado a tu repisa como «Por leer»');renderSheet();return}
   if(t.dataset.st){sfx('pop',8);const b=patch('status',t.dataset.st);if(b.status==='leido'){confetti(60);sfx('fanfare')}refreshPct(b);const pi=$('#sheetIn [data-k=page]');if(pi)pi.value=b.page||0;return}
   if(t.dataset.pg){sfx('tap',5);const b=patch('page',(+curB().page||0)+(+t.dataset.pg));$('#sheetIn [data-k=page]').value=b.page;refreshPct(b);return}
-  if(t.dataset.bview){sfx('pop',8);patch('view',t.dataset.bview==='cover'?'':t.dataset.bview);const tf=$('#thickF');if(tf)tf.hidden=t.dataset.bview==='cover';document.querySelectorAll('#sheetIn [data-bview]').forEach(x=>x.setAttribute('aria-pressed',x===t));return}
-  if(t.dataset.bsize){sfx('pop',8);patch('size',t.dataset.bsize==='m'?'':t.dataset.bsize);document.querySelectorAll('#sheetIn [data-bsize]').forEach(x=>x.setAttribute('aria-pressed',x===t));return}
   if(t.dataset.rate){sfx('pop',8);const n=+t.dataset.rate,b=patch('rating',curB().rating===n?0:n);document.querySelectorAll('#sheetIn [data-rate]').forEach(x=>x.classList.toggle('on',+x.dataset.rate<=b.rating));return}
   if(t.hasAttribute('data-cover')){const r=await coverMenu(520);if(!r||!draft)return;const old=curB().coverId;if(old&&old!==origCover&&old!==r.id)dropAsset(old);patch('cover',r.url);patch('coverId',r.id);sfx('pop',8);renderSheet();return}
   if(t.hasAttribute('data-read')){let b={...draft};if(b.status!=='leyendo')b=applyPatch(b,'status','leyendo',true);if(origCover&&origCover!==b.coverId)dropAsset(origCover);persistBook(b);T.bookId=b.id;saveT();dirty=false;hideSheet();location.hash='#leer';return}
