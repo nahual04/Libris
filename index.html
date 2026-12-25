@@ -148,7 +148,7 @@ body.dragging{-webkit-user-select:none;user-select:none}
 .dragsrc.deco,.dghost.deco{background:none}
 .dpick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.dpick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px;border-radius:16px;background:var(--glass2);border:1px solid var(--line)}.dpick span{width:44px;height:66px;display:block}.dpick svg{width:100%;height:100%}.dpick small{font-size:11px;font-weight:700;color:var(--ink);text-align:center;line-height:1.15}.dpick button.added{animation:wig .6s var(--spring);border-color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.deco *{animation:none!important}}
-.oact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.oact button{height:52px;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(194,0,0,.22)}.oact svg{width:20px;height:20px}
+.oact{display:grid;grid-template-columns:52px 1fr 1fr;gap:10px;margin-top:14px}.oact button{height:52px;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(194,0,0,.22)}.oact svg{width:20px;height:20px}
 .ofl{display:flex;flex-direction:column;margin-top:8px;border-radius:18px;overflow:hidden;background:var(--glass);border:1px solid var(--line)}.ofl button{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;text-align:left;font-weight:700;font-size:15px;color:var(--ink);min-width:0}.ofl button+button{border-top:1px solid var(--line)}.ofl small{margin-left:auto;color:var(--mut);font-weight:600;font-size:13px;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ofl svg{width:20px;height:20px;flex:none;color:var(--acc)}.ofl svg:last-child{width:16px;height:16px;color:var(--mut)}
 .rgh{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.rgh small{color:var(--mut);font-weight:700}.rst2{display:flex;gap:2px}.rst2 i svg{width:20px;height:20px;fill:var(--line);stroke:none}.rst2 i.on svg{fill:#F5B301}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}.rgi{display:flex;flex-direction:column;gap:6px;text-align:left;min-width:0;animation:rise .6s var(--soft) both;animation-delay:calc(var(--i)*40ms)}.rgi .book{width:100%;aspect-ratio:2/3;display:block}.rgi b{font-size:13px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rgi small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -294,7 +294,7 @@ html.mlock .sheet{overflow:hidden!important}.modal{overscroll-behavior:contain;t
 .srow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.srow:last-child{border:0}
 .sth2{width:40px;height:56px;border-radius:6px;overflow:hidden;flex:none;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .sth2>img,.sth2>.gen{width:100%;height:100%;object-fit:cover}.sth2 .gen{padding:3px}.sth2 .gen b{font-size:6.5px}.sth2 .gen small{display:none}.sth2>svg{width:20px;height:20px}
-.sdur{font-weight:900;color:var(--acc-l);font-size:15px;white-space:nowrap}
+.srow.stot b{font-family:var(--serif);font-weight:400;font-size:19px}.srow.stot .sdur{font-size:18px;color:var(--acc)}.sdur{font-weight:900;color:var(--acc-l);font-size:15px;white-space:nowrap}
 .fc.tap{cursor:pointer}
 .timein{width:auto!important;min-width:0;height:44px;padding:0 12px!important;border-radius:14px;font-weight:800;font-size:16px;-webkit-appearance:none;appearance:none}
 .lrow{display:flex;gap:8px;align-items:center}.lrow input{flex:1;min-width:0}.lrow .btn{flex:none;height:46px}
@@ -1322,7 +1322,7 @@ function rackName(k){const n=S.profile.rackNames&&S.profile.rackNames[k];return 
 function optsHTML(){const cl=S.profile.shelf||'normal';
   const fl=(k,icn,t,v)=>`<button data-${k}>${ic(icn)}<span>${t}</span><small>${v||'Todos'}</small>${ic('next')}</button>`;
   return `<h2>Repisa</h2><p class="sub">Busca, filtra y ordena los libros de “${esc(rackName(curRack()))}”.</p>
-  <div class="oact"><button data-search>${ic('search')}Buscar</button><button data-select>${ic('done')}Seleccionar</button><button data-decor>${ic('plus')}Decorar</button></div>
+  <div class="oact"><button data-search aria-label="Buscar" title="Buscar">${ic('search')}</button><button data-select>${ic('done')}Seleccionar</button><button data-decor>${ic('plus')}Decorar</button></div>
   <span class="lbl">Estatus</span><div class="qd">${FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</div>
   <span class="lbl">Ordenar</span><div class="qd">${SORTS.map(([k,l])=>`<button class="chip" data-sort="${k}" aria-pressed="${sortF===k}">${k.startsWith('rate')?ic('star'):''}${l}</button>`).join('')}</div>
   <span class="lbl">Filtrar</span><div class="ofl">${fl('genres','tag','Género',genreF.size?[...genreF].map(g=>esc(g||'Sin género')).join(', '):'')}${fl('authors','user','Autor',authorF.size?[...authorF].map(g=>esc(g||'Sin autor')).join(', '):'')}${fl('dates','cal','Fechas',dOn()?(dateF.from?fmtDate(dateF.from):'…')+' – '+(dateF.to?fmtDate(dateF.to):'…'):'Cualquiera')}</div>
@@ -1535,7 +1535,8 @@ function bookSessList(id){const out=[];for(const m of Object.keys(S.sessions))(S
   return out.sort((a,b)=>(b.d>a.d?1:b.d<a.d?-1:(b.t||0)-(a.t||0)))}
 function bookSessHTML(id){const L=bookSessList(id);
   if(!L.length)return `<div class="glass empty" style="padding:18px"><p style="margin:0">Aún no hay sesiones de este libro. Usa «Leer ahora» o registra una lectura.</p></div>`;
-  return `<div class="glass slist bsl">${L.map(x=>{const dd=parseD(x.d),lab=x.d===today()?'Hoy':x.d===addD(today(),-1)?'Ayer':dd.toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short',year:dd.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+  const tot=L.reduce((a,x)=>a+(+x.s||0),0);
+  return `<div class="glass slist bsl"><div class="srow stot"><div class="grow"><b>Total</b><small>${L.length} ${L.length===1?'sesión':'sesiones'}</small></div><span class="sdur">${fmtMin(tot)}</span></div>${L.map(x=>{const dd=parseD(x.d),lab=x.d===today()?'Hoy':x.d===addD(today(),-1)?'Ayer':dd.toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short',year:dd.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
     const hr=x.m?'Registro manual':x.t?new Date(x.t-x.s*1000).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'}):'';
     return `<div class="srow bs"><div class="grow"><b>${lab.charAt(0).toUpperCase()+lab.slice(1)}</b><small>${hr}</small></div><span class="sdur">${fmtMin(x.s)}</span><button class="icobtn sm" data-sedit="${x._m}|${x._i}" aria-label="Editar sesión">${ic('edit')}</button><button class="icobtn sm" data-sdel="${x._m}|${x._i}" aria-label="Borrar sesión">${ic('trash')}</button></div>`}).join('')}</div>`}
 function refreshBookSess(){if(!openId)return;const el=$('#bSess');if(el)el.innerHTML=bookSessHTML(openId);const t=$('#bTime');if(t){const s=bookSec(openId);t.textContent=s?fmtMin(s):'0 min'}renderView(cur());renderMini()}

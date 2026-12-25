@@ -1,4 +1,4 @@
-const CACHE='libris-v61';
+const CACHE='libris-v62';
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/maskable-512.png','./icons/logo.svg',
 './fonts/fonts.css','./fonts/DMSerifDisplay-normal-latin.woff2','./fonts/DMSerifDisplay-normal-ext.woff2','./fonts/DMSerifDisplay-italic-latin.woff2','./fonts/DMSerifDisplay-italic-ext.woff2','./fonts/Nunito-normal-latin.woff2','./fonts/Nunito-normal-ext.woff2'];
 // Instala todo lo necesario para abrir la app sin conexión (sin usar la caché HTTP del navegador)
