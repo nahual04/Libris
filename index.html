@@ -127,6 +127,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sr .cv{width:38px;height:57px;flex:none;border-radius:5px 7px 7px 5px;background:var(--acc) center/cover;color:#fff;display:grid;place-items:center;font:400 18px var(--serif);box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .sr .tx{flex:1;min-width:0}.sr b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sr small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr .hint{padding:16px 10px 10px;color:var(--mut);text-align:center;font-size:14px}
+.srch.net{background:rgba(30,8,8,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.srch.net .sp{background:var(--bg1)}
+.sr .row .y{color:var(--mut);font-size:12px;font-weight:700}.sr .src{padding:10px 10px 6px;color:var(--mut);text-align:center;font-size:12.5px}
+.sr .hint a,.set .sub a{color:var(--acc-l);font-weight:800}
+.srch.net .cv{position:relative;overflow:hidden}.srch.net .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.netbtn{width:100%;margin:4px 0 16px}
+.keyf{display:grid;gap:10px;margin-top:12px}.keyf .acts{margin:0;justify-content:flex-start}
 .acw{position:relative;width:100%}
 .acl{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);z-index:8;width:min(320px,100%);padding:6px;border-radius:18px;background:var(--acc);box-shadow:0 16px 36px rgba(120,0,0,.3);display:none}
 .acl.on{display:grid;animation:pop .3s var(--spring)}
@@ -782,6 +789,15 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
     <div class="set"><div><h3>Hora del aviso</h3><div class="sub">Todos los días</div></div><input type="time" id="remTime" class="timein" value="20:00" aria-label="Hora del recordatorio"></div>
     <div class="set"><div><h3>Agregar a mi calendario</h3><div class="sub">Te avisa aunque la app esté cerrada</div></div><button class="btn sm pri" id="remIcs"><svg class="i"><use href="#i-cal"/></svg>Agregar</button></div>
     <div class="set"><div><h3>Probar aviso</h3><div class="sub">Envía una notificación ahora</div></div><button class="btn sm" id="remTest"><svg class="i"><use href="#i-bell"/></svg>Probar</button></div>
+  </div>
+  <div id="gbSec">
+  <h2>Buscador de libros</h2>
+  <div class="glass card">
+    <h3>Clave de Google Books</h3>
+    <div class="sub" id="gbSub"></div>
+    <form class="keyf" id="gbForm"><input id="gbKey" type="password" placeholder="Pega aquí tu clave" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Clave de Google Books">
+    <div class="acts"><button class="btn sm pri" id="gbSave">Guardar clave</button><button type="button" class="btn sm" id="gbDel">Quitar</button></div></form>
+  </div>
   </div>
   <h2>Tus datos</h2>
   <div class="glass card">
@@ -1506,6 +1522,7 @@ function renderSheet(){
   const p=pct(b),secs=bookSec(b.id),genres=[...new Set(books().map(x=>x.genre).filter(Boolean))];
   $('#sheetIn').innerHTML=`
   <div class="bar-top"><button class="icobtn" data-close aria-label="Volver">${ic('back')}</button><span class="newt">${isNew?(wish?'Nuevo deseado':'Nuevo libro'):''}</span><div class="row" style="gap:8px">${isNew?'':`<button class="icobtn" data-del aria-label="Eliminar libro">${ic('trash')}</button>`}</div></div>
+  ${isNew&&netOn()?`<button class="btn pri netbtn" data-net>${ic('search')}Buscar en internet</button>`:''}
   <div class="dhero"><div class="cv"><button class="book ${b.cover?'':'nocover'}" data-cover aria-label="${b.cover?'Cambiar portada':'Subir portada'}">${b.cover?coverHTML(b):previewHTML(b)}</button><span class="edit ${b.cover?'':'hide'}" aria-hidden="true">${ic('cam')}</span>${b.cover?`<button class="rm" data-rmcover aria-label="Quitar portada">${ic('trash')}</button>`:''}</div>
   <input class="tt" data-k="title" value="${esc(b.title)}" placeholder="Título del libro" aria-label="Título">
   <div class="acw"><input class="au" data-k="author" value="${esc(b.author)}" placeholder="Autor" aria-label="Autor" autocomplete="off" autocapitalize="words"><div class="acl" id="acl" role="listbox"></div></div></div>
@@ -1585,6 +1602,7 @@ $('#sheetIn').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==='p
 $('#sheetIn').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t||!draft)return;
   if(t.hasAttribute('data-close'))return closeSheet();
+  if(t.hasAttribute('data-net'))return openNet();
   if(t.hasAttribute('data-save')){if(dirty||isNew)saveSheet();return}
   if(t.hasAttribute('data-golink')){let u=(curB().link||'').trim();if(!u){toast('Agrega primero el link');return}if(!/^https?:\/\//i.test(u))u='https://'+u;window.open(u,'_blank','noopener');return}
   if(t.hasAttribute('data-genre')){genrePicker((curB().genre||'').trim(),g=>{patch('genre',g);const x=$('#sheetIn [data-genre]');if(x){x.classList.remove('empty');x.querySelector('.dtx').textContent=g}});return}
@@ -1599,6 +1617,80 @@ $('#sheetIn').addEventListener('click',async e=>{
   if(t.hasAttribute('data-del')){const b=S.books[openId];confirmBox('¿Eliminar este libro?',`Se borrará “${b.title}”. Las sesiones de lectura ya registradas se conservan en tus estadísticas.`,'Eliminar',()=>{delete S.books[b.id];saveLocal();del(pBook(b.id));dropAsset(b.coverId);if(draft&&draft.coverId&&draft.coverId!==b.coverId)dropAsset(draft.coverId);if(T.bookId===b.id){T.bookId=null;saveT()}dirty=false;hideSheet();toast('Libro eliminado')},{icon:'trash'})}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal').classList.contains('on'))closeModal();else if(openId)closeSheet()}});
+
+/* ---------- buscador en internet (Open Library + Google Books) ---------- */
+// El artifact de Claude bloquea las llamadas a otros sitios: ahí el buscador no se muestra.
+const netOn=()=>!(window.claude&&window.claude.use);
+const GBK='libris-gbooks-key'; // la clave vive solo en este dispositivo: no va en S, ni en el respaldo, ni en la nube
+const gbKey=()=>{try{return localStorage.getItem(GBK)||''}catch(e){return ''}};
+const NETC=new Map();
+async function netJSON(url,sig){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000),off=()=>c.abort();if(sig)sig.addEventListener('abort',off);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok){let j={};try{j=await r.json()}catch(e){}const er=new Error('http '+r.status);er.status=r.status;er.info=JSON.stringify(j.error||'');throw er}return await r.json()}
+  finally{clearTimeout(t);if(sig)sig.removeEventListener('abort',off)}}
+const GMAP=[[/comic|graphic novel|manga|novela grafica|historieta/,'Cómic y novela gráfica'],[/poetry|poesia|\bpoems/,'Poesía'],[/science fiction|ciencia ficcion/,'Ciencia ficción'],[/fantasy|fantasia|fantastic/,'Fantasía'],[/horror|terror/,'Terror'],[/thriller|suspense|suspenso/,'Thriller'],[/mystery|detective|misterio|policiaca/,'Misterio'],[/romance|love stories|romantic/,'Romance'],[/historical fiction|novela historica|fiction, historical/,'Histórica'],[/biograph|autobiograph|memoir|biografia/,'Biografía'],[/self-help|autoayuda|self-actualization|personal growth/,'Autoayuda'],[/business|economics|negocios|management/,'Negocios'],[/philosophy|filosofia/,'Filosofía'],[/young adult|juvenile|juvenil/,'Juvenil'],[/children|infantil/,'Infantil'],[/travel|viajes/,'Viajes'],[/essays|ensayo/,'Ensayo'],[/popular science|divulgacion|(^|\|)(science|nature|mathematics)(\||$)/,'Divulgación científica'],[/classics|clasicos|classic literature/,'Clásicos'],[/fiction|ficcion|novela|\bnovel/,'Novela']];
+function netGenre(l){const v=(l||[]).map(norm).join('|');if(!v)return '';const g=genreList();for(const [rx,n] of GMAP){if(!rx.test(v))continue;const f=g.find(x=>norm(x)===norm(n));if(f)return f}return ''}
+async function searchOL(q,sig){const f='key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject,editions,editions.key,editions.title,editions.cover_i,editions.language';
+  const j=await netJSON(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&lang=es&limit=15&fields=${f}`,sig);
+  return (j.docs||[]).map(d=>{const e=(d.editions&&d.editions.docs&&d.editions.docs[0])||{},c=+e.cover_i>0?+e.cover_i:+d.cover_i>0?+d.cover_i:0;
+    return {src:'Open Library',title:e.title||d.title||'',author:(d.author_name||[])[0]||'',year:d.first_publish_year||'',pages:+d.number_of_pages_median||0,subj:d.subject||[],
+      thumb:c?`https://covers.openlibrary.org/b/id/${c}-M.jpg`:'',covers:c?['L','M'].map(z=>`https://covers.openlibrary.org/b/id/${c}-${z}.jpg`):[]}}).filter(x=>x.title)}
+const gbURL=(q,k,n)=>`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&langRestrict=es&printType=books&maxResults=${n}&key=${encodeURIComponent(k)}`;
+async function searchGB(q,sig){const j=await netJSON(gbURL(q,gbKey(),15),sig);
+  return (j.items||[]).map(it=>{const v=it.volumeInfo||{},im=v.imageLinks||{},fix=u=>String(u||'').replace(/^http:/,'https:').replace(/&edge=curl/,''),ids=v.industryIdentifiers||[];
+    const isbn=((ids.find(x=>x.type==='ISBN_13')||ids.find(x=>x.type==='ISBN_10')||{}).identifier||'').replace(/[^0-9X]/gi,''),big=fix(im.thumbnail||im.smallThumbnail);
+    // Open Library da portadas más grandes y recortables; si no tiene ese ISBN se usa la de Google
+    return {src:'Google Books',title:v.title||'',author:(v.authors||[])[0]||'',year:String(v.publishedDate||'').slice(0,4),pages:+v.pageCount||0,subj:v.categories||[],
+      thumb:fix(im.smallThumbnail||im.thumbnail),covers:[isbn&&`https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`,big].filter(Boolean)}}).filter(x=>x.title)}
+function netMerge(a,b){const seen=new Map(),out=[];for(const x of [...a,...b]){const k=norm(x.title)+'|'+norm(x.author),p=seen.get(k);
+    if(!p){const c={...x};seen.set(k,c);out.push(c);continue}
+    if(!p.pages)p.pages=x.pages;if(!p.subj.length)p.subj=x.subj;if(!p.thumb)p.thumb=x.thumb;p.covers=[...p.covers,...x.covers.filter(u=>!p.covers.includes(u))]}
+  return out}
+async function netSearch(q,sig){const k=gbKey(),ck=(k?'2|':'1|')+norm(q);if(NETC.has(ck))return NETC.get(ck);
+  const [g,o]=await Promise.allSettled([k?searchGB(q,sig):Promise.resolve([]),searchOL(q,sig)]);
+  const r={list:netMerge(g.value||[],o.value||[]),bad:[g.status==='rejected'&&'Google Books',o.status==='rejected'&&'Open Library'].filter(Boolean),all:o.status==='rejected'&&(!k||g.status==='rejected')};
+  if(!r.bad.length)NETC.set(ck,r);return r}
+let netCtl=null,netT=0;
+function closeNet(){clearTimeout(netT);if(netCtl)netCtl.abort();netCtl=null;const o=$('#net');if(o){o.classList.remove('on');o.innerHTML=''}}
+function openNet(){let o=$('#net');if(!o){o=document.createElement('div');o.id='net';o.className='srch net';document.body.appendChild(o);
+    o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-sx]'))closeNet()});
+    o.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeNet()}})}
+  o.innerHTML=`<div class="sp glass" role="dialog" aria-label="Buscar libro en internet"><form class="sf">${ic('search')}<input id="nq" type="search" placeholder="Título, autor o ISBN" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Título, autor o ISBN"><button type="button" data-sx aria-label="Cerrar">${ic('x')}</button></form><div class="sr" id="nr" aria-live="polite"></div></div>`;
+  o.classList.add('on');const q=$('#nq'),box=$('#nr'),hint=t=>{box.innerHTML=`<div class="hint">${t}</div>`};let list=[],last='';
+  const go=async()=>{clearTimeout(netT);const v=q.value.trim();if(v.length<3||v===last)return;last=v;if(netCtl)netCtl.abort();const c=netCtl=new AbortController();hint('Buscando…');
+    const r=await netSearch(v,c.signal);if(c.signal.aborted||netCtl!==c)return;list=r.list;
+    if(r.all){last='';return hint(navigator.onLine===false?'No tienes conexión. Puedes llenar los datos a mano.':'El buscador no respondió. Intenta de nuevo en un momento.')}
+    const bad=r.bad.length?`<div class="src">${esc(r.bad.join(' y '))} no respondió${r.bad[0]==='Google Books'?'. Revisa tu clave en Perfil':''}.</div>`:'';if(r.bad.length)last='';
+    if(!list.length){hint('No encontré ese libro. Prueba con el título y el autor, o llénalo a mano.');box.innerHTML+=bad;return}
+    box.innerHTML=list.map((b,i)=>{const u=/^https:/.test(b.thumb)?b.thumb.replace(/[^\w:/?&=.%~,+-]/g,c=>'%'+c.charCodeAt(0).toString(16)):'';return `<button class="row" data-ni="${i}"><span class="cv">${esc(b.title.charAt(0).toUpperCase())}${u?`<img src="${esc(u)}" alt="" onerror="this.remove()">`:''}</span><span class="tx"><b>${esc(b.title)}</b><small>${esc(b.author||'Autor desconocido')}</small><span class="y">${esc([b.year,b.pages?b.pages+' págs.':'',b.src].filter(Boolean).join(' · '))}</span></span></button>`}).join('')+bad};
+  box.onclick=e=>{const r=e.target.closest('[data-ni]');if(r)netPick(list[+r.dataset.ni])};
+  o.querySelector('form').onsubmit=e=>{e.preventDefault();last='';go();q.blur()};
+  q.oninput=()=>{clearTimeout(netT);if(q.value.trim().length<3){if(netCtl)netCtl.abort();last='';return hint('Escribe el título, el autor o el ISBN')}netT=setTimeout(go,900)};
+  hint('Escribe el título, el autor o el ISBN');q.value=(draft&&draft.title||'').trim();if(q.value)go();q.focus();sfx('pop',6)}
+async function netCover(urls,ok){for(const u of urls){
+    try{const r=await fetch(u);if(!r.ok)continue;const bl=await r.blob();if(!ok())return null;if(/^image\//.test(bl.type)&&bl.size>1500)return await blobToCover(bl,520)}
+    catch(e){// el sitio no deja leer la imagen (CORS): se usa su link sin recortar
+      if(/\/\/covers\.openlibrary\.org\/b\/isbn/.test(u))continue;
+      const good=await new Promise(res=>{const im=new Image();im.onload=()=>res(im.naturalWidth>20);im.onerror=()=>res(false);im.src=u});if(good)return {url:u,id:''}}}
+  return undefined}
+async function netPick(x){if(!x||!draft)return;closeNet();const id=draft.id,ok=()=>draft&&draft.id===id&&isNew;
+  patch('title',x.title);if(x.author)patch('author',x.author);if(x.pages)patch('pages',x.pages);const g=netGenre(x.subj);if(g)patch('genre',g);
+  sfx('pop',8);renderSheet();$('#sheet').scrollTop=0;
+  if(!x.covers.length){toast('Datos listos. Este libro no trae portada');return}
+  toast('Cargando portada…');const r=await netCover(x.covers,ok);if(!ok()||r===null)return;
+  if(!r){toast('No pude cargar la portada. Puedes subirla tú');return}
+  const old=draft.coverId;if(old&&old!==origCover&&old!==r.id)dropAsset(old);patch('cover',r.url);patch('coverId',r.id);sfx('pop',8);renderSheet();toast('Revisa los datos y toca Guardar')}
+/* clave de Google Books (Perfil) */
+function renderGB(){const s=$('#gbSec');s.classList.toggle('hide',!netOn());const k=gbKey();
+  $('#gbSub').textContent=k?`Clave guardada (termina en ${k.slice(-4)}). Se buscará en Google Books y Open Library.`:'Opcional: agrega más libros en español a la búsqueda. Se guarda solo en este dispositivo y no va en tus respaldos.';
+  $('#gbKey').placeholder=k?'Pega otra clave para cambiarla':'Pega aquí tu clave';$('#gbDel').classList.toggle('hide',!k)}
+$('#gbForm').onsubmit=async e=>{e.preventDefault();const inp=$('#gbKey'),k=inp.value.trim();if(!k){toast('Pega primero tu clave');return}
+  const bt=$('#gbSave');bt.disabled=true;bt.textContent='Probando…';let msg='';
+  try{await netJSON(gbURL('Pedro Páramo',k,1))}catch(er){const i=er.info||'';
+    msg=/API_KEY_INVALID|API key not valid/i.test(i)?'Google dice que esa clave no es válida. Cópiala completa.':/SERVICE_DISABLED|accessNotConfigured|API_KEY_SERVICE_BLOCKED/i.test(i)?'Falta activar “Books API” para esa clave en Google.':/REFERRER|referer/i.test(i)?'La clave no permite este sitio. Revisa sus restricciones.':er.status===429?'Google dice que esa clave ya no tiene consultas disponibles.':'No pude probar la clave. Revisa tu conexión e intenta otra vez.'}
+  bt.disabled=false;bt.textContent='Guardar clave';if(msg){toast(msg);return}
+  try{localStorage.setItem(GBK,k)}catch(er){toast('No pude guardar la clave en este celular');return}
+  inp.value='';NETC.clear();renderGB();sfx('success',20);toast('Clave guardada. Ya puedes buscar en Google Books')};
+$('#gbDel').onclick=()=>{try{localStorage.removeItem(GBK)}catch(e){}NETC.clear();renderGB();sfx('close',10);toast('Clave quitada')};
 
 /* ---------- wishlist ---------- */
 function renderWish(){{const n=books().filter(b=>b.status==='deseado').length;$('#wishSub').textContent=n?`${n.toLocaleString('es-MX')} ${n===1?'libro que quieres':'libros que quieres'} leer algún día`:'Los libros que quieres leer algún día'}
@@ -2070,6 +2162,7 @@ function renderStats(){
 
 /* ---------- profile ---------- */
 function renderProfile(){
+  renderGB();
   {const na=authorList().length;$('#autCard').innerHTML=`<div class="grow"><h3>Autores</h3><div class="sub">${na.toLocaleString('es-MX')} ${na===1?'autor':'autores'}</div></div>${ic('next')}`}
   {const n=genreList().length;$('#genCard').innerHTML=`<div class="grow"><h3>Géneros</h3><div class="sub">${n.toLocaleString('es-MX')} ${n===1?'género':'géneros'}</div></div>${ic('next')}`}
   const p=S.profile,m=metrics();
@@ -2157,7 +2250,7 @@ $('#importData').onclick=()=>{modal(`<h2>Importar respaldo</h2><p class="sub">El
   $('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>run(r.result);r.onerror=()=>toast('No pude leer el archivo');r.readAsText(f)};};
 $('#wipe').onclick=()=>confirmBox('¿Borrar todos tus datos?','Se eliminarán libros, sesiones, logros y perfil. No se puede deshacer; exporta un respaldo antes si lo necesitas.','Borrar todo',()=>{
   Object.keys(S.books).forEach(id=>{dropAsset(S.books[id].coverId);del(pBook(id))});Object.keys(S.sessions).forEach(k=>del(pMonth(k)));
-  S=blank();persistProfile();T={bookId:null,running:false,start:0,acc:0,alerted:''};saveT();renderAll();toast('Datos borrados')});
+  try{localStorage.removeItem(GBK)}catch(e){}S=blank();persistProfile();T={bookId:null,running:false,start:0,acc:0,alerted:''};saveT();renderAll();toast('Datos borrados')});
 
 /* ---------- boot ---------- */
 route();
