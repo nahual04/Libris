@@ -22,7 +22,7 @@ self.addEventListener('fetch',e=>{
     return;
   }
   // buscador de libros: consultas (llevan la clave de Google) y miniaturas nunca se guardan en caché
-  if(/(^|\.)(openlibrary\.org|googleapis\.com|archive\.org)$/.test(u.hostname)||u.searchParams.get('zoom')==='5')return;
+  if(u.hostname==='openlibrary.org'||u.hostname==='www.googleapis.com'||(u.hostname==='covers.openlibrary.org'&&u.pathname.endsWith('-M.jpg'))||u.searchParams.get('zoom')==='5')return;
   // portadas por link y otros recursos externos: caché primero; sin red, falla sin romper la app
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>save(r,res))).catch(()=>Response.error()));
 });
