@@ -1,4 +1,4 @@
-const CACHE='libris-v63';
+const CACHE='libris-v64';
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/maskable-512.png','./icons/logo.svg',
 './fonts/fonts.css','./fonts/DMSerifDisplay-normal-latin.woff2','./fonts/DMSerifDisplay-normal-ext.woff2','./fonts/DMSerifDisplay-italic-latin.woff2','./fonts/DMSerifDisplay-italic-ext.woff2','./fonts/Nunito-normal-latin.woff2','./fonts/Nunito-normal-ext.woff2'];
 // Instala todo lo necesario para abrir la app sin conexión (sin usar la caché HTTP del navegador)
@@ -21,6 +21,8 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||net));
     return;
   }
+  // buscador de libros: consultas (llevan la clave de Google) y miniaturas nunca se guardan en caché
+  if(/(^|\.)(openlibrary\.org|googleapis\.com|archive\.org)$/.test(u.hostname)||u.searchParams.get('zoom')==='5')return;
   // portadas por link y otros recursos externos: caché primero; sin red, falla sin romper la app
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>save(r,res))).catch(()=>Response.error()));
 });
