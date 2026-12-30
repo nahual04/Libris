@@ -294,7 +294,7 @@ html.mlock .sheet{overflow:hidden!important}.modal{overscroll-behavior:contain;t
 .srow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.srow:last-child{border:0}
 .sth2{width:40px;height:56px;border-radius:6px;overflow:hidden;flex:none;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .sth2>img,.sth2>.gen{width:100%;height:100%;object-fit:cover}.sth2 .gen{padding:3px}.sth2 .gen b{font-size:6.5px}.sth2 .gen small{display:none}.sth2>svg{width:20px;height:20px}
-.srow.stot b{font-family:var(--serif);font-weight:400;font-size:19px}.srow.stot .sdur{font-size:18px;color:var(--acc)}.sdur{font-weight:900;color:var(--acc-l);font-size:15px;white-space:nowrap}
+.syf{margin:0 0 12px}.sytot{margin-bottom:18px;padding-top:4px;padding-bottom:4px}.srow.stot b{font-family:var(--serif);font-weight:400;font-size:19px}.srow.stot .sdur{font-size:18px;color:var(--acc)}.sdur{font-weight:900;color:var(--acc-l);font-size:15px;white-space:nowrap}
 .fc.tap{cursor:pointer}
 .timein{width:auto!important;min-width:0;height:44px;padding:0 12px!important;border-radius:14px;font-weight:800;font-size:16px;-webkit-appearance:none;appearance:none}
 .lrow{display:flex;gap:8px;align-items:center}.lrow input{flex:1;min-width:0}.lrow .btn{flex:none;height:46px}
@@ -1975,12 +1975,17 @@ function acShow(inp){const box=$('#acl');if(!box)return;const v=norm(inp.value);
   const l=v?authorList().filter(a=>norm(a).includes(v)&&norm(a)!==v).sort((a,b)=>(norm(b).startsWith(v)-norm(a).startsWith(v))).slice(0,5):[];
   box.innerHTML=l.map(a=>`<button type="button" role="option" data-ac="${esc(a)}">${ic('user')}${esc(a)}</button>`).join('');box.classList.toggle('on',l.length>0)}
 function acHide(){const b=$('#acl');if(b)b.classList.remove('on')}
-function renderSessions(){const all=allSessions().slice().sort((a,b)=>(b.d>a.d?1:b.d<a.d?-1:(b.t||0)-(a.t||0)));
+let sessY='all';
+function renderSessions(){const all0=allSessions().slice().sort((a,b)=>(b.d>a.d?1:b.d<a.d?-1:(b.t||0)-(a.t||0)));
+  const yrs=[...new Set(all0.map(x=>x.d.slice(0,4)))].sort().reverse();if(sessY!=='all'&&!yrs.includes(sessY))sessY='all';
+  const all=sessY==='all'?all0:all0.filter(x=>x.d.startsWith(sessY)),ytot=all.reduce((a,x)=>a+(+x.s||0),0);
+  const yf=all0.length?`<div class="achf syf" role="group" aria-label="Filtrar por año">${[['all','Todos',all0.length],...yrs.map(y=>[y,y,all0.filter(x=>x.d.startsWith(y)).length])].map(([k,l,n])=>`<button class="chip" data-sy="${k}" aria-pressed="${sessY===k}">${l}<small>${n}</small></button>`).join('')}</div><div class="glass slist sytot"><div class="srow stot"><div class="grow"><b>${sessY==='all'?'Total':'Total '+sessY}</b><small>${all.length.toLocaleString('es-MX')} ${all.length===1?'sesión':'sesiones'}</small></div><span class="sdur">${fmtMin(ytot)}</span></div></div>`:'';
   if(!all.length){$('#sessList').innerHTML=`<div class="glass empty"><h2 style="margin-top:0">Sin sesiones todavía</h2><p>Cuando leas con el cronómetro o registres una lectura, aparecerá aquí.</p></div>`;return}
   const by={};all.forEach(x=>(by[x.d]=by[x.d]||[]).push(x));let k=0;
-  $('#sessList').innerHTML=Object.keys(by).map(d=>{const L=by[d],tot=L.reduce((a,x)=>a+x.s,0),dd=parseD(d),lab=d===today()?'Hoy':d===addD(today(),-1)?'Ayer':dd.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'short'});
+  $('#sessList').innerHTML=yf+Object.keys(by).map(d=>{const L=by[d],tot=L.reduce((a,x)=>a+x.s,0),dd=parseD(d),lab=d===today()?'Hoy':d===addD(today(),-1)?'Ayer':dd.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'short',year:sessY==='all'&&dd.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
     return `<div class="sday" style="--i:${Math.min(k++,12)}"><div class="sdh"><b>${lab.charAt(0).toUpperCase()+lab.slice(1)}</b><span class="${tot>=goalS()?'met':''}">${fmtMin(tot)}${tot>=goalS()?ic('flame'):''}</span></div><div class="glass slist">${L.map(x=>{const b=S.books[x.b];
       return `<div class="srow" ${b?`data-open="${esc(b.id)}" role="button" tabindex="0"`:''}><div class="sth2">${b?coverHTML(b):ic('timer')}</div><div class="grow"><b>${esc(b?b.title:'Lectura libre')}</b><small>${[x.m?'Registro manual':x.t?new Date(x.t-x.s*1000).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'}):'',b&&b.author?esc(b.author):''].filter(Boolean).join(' · ')}</small></div><span class="sdur">${fmtMin(x.s)}</span></div>`}).join('')}</div></div>`}).join('')}
+document.addEventListener('click',e=>{const y=e.target.closest('[data-sy]');if(y){sessY=y.dataset.sy;sfx('tap',6);renderSessions()}});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!e.target.closest('a,button'))location.hash=g.dataset.go});
 let achF='all';
 function renderAchs(){
