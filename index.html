@@ -127,12 +127,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sr .cv{width:38px;height:57px;flex:none;border-radius:5px 7px 7px 5px;background:var(--acc) center/cover;color:#fff;display:grid;place-items:center;font:400 18px var(--serif);box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .sr .tx{flex:1;min-width:0}.sr b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sr small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr .hint{padding:16px 10px 10px;color:var(--mut);text-align:center;font-size:14px}
-.srch.net{background:rgba(30,8,8,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.srch.net .sp{background:var(--bg1)}
 .sr .row .y{color:var(--mut);font-size:12px;font-weight:700}.sr .src{padding:10px 10px 6px;color:var(--mut);text-align:center;font-size:12.5px}
 .sr .hint a,.set .sub a{color:var(--acc-l);font-weight:800}
-.srch.net .cv{position:relative;overflow:hidden}.srch.net .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.netbtn{width:100%;margin:4px 0 16px}
+.dhero:has(.netl.on){z-index:4}.ttw{position:relative}
+.netl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:8;padding:8px;border-radius:22px;background:var(--bg1);border:1.5px solid var(--line);box-shadow:0 18px 40px rgba(80,0,0,.24);max-height:min(46dvh,420px);display:none;text-align:left}
+.netl.on{display:block;animation:pop .35s var(--spring)}
+.netl .cv{position:relative;overflow:hidden;margin:0}.dhero .netl .cv{width:38px;margin:0}.netl .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .keyf{display:grid;gap:10px;margin-top:12px}.keyf .acts{margin:0;justify-content:flex-start}
 .acw{position:relative;width:100%}
 .acl{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);z-index:8;width:min(320px,100%);padding:6px;border-radius:18px;background:var(--acc);box-shadow:0 16px 36px rgba(120,0,0,.3);display:none}
@@ -1474,7 +1474,7 @@ function openBook(id,src){
   const a=cl.animate([{transform:'translate(0,0) scale(1)',boxShadow:'0 8px 16px rgba(0,0,0,.25)'},{transform:`translate(${r1.left-r0.left}px,${r1.top-r0.top}px) scale(${r1.width/r0.width})`,boxShadow:'0 30px 50px rgba(80,0,0,.35)'}],{duration:650,easing:'cubic-bezier(.34,1.25,.64,1)',fill:'forwards'});
   a.onfinish=a.oncancel=()=>{tgt.style.visibility='';src.style.visibility='';cl.remove()};
 }
-function hideSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';openId=null;isNew=false;draft=null;dirty=false;sfx('close');renderAll()}
+function hideSheet(){closeNet();$('#sheet').classList.remove('on');document.body.style.overflow='';openId=null;isNew=false;draft=null;dirty=false;sfx('close');renderAll()}
 function closeSheet(force){
   if(dirty&&!force){confirmBox('Aún no guardas los cambios','Si sales ahora, se perderá la información que agregaste.','Guardar',()=>saveSheet(),{icon:'warn',cancel:'Salir',onCancel:()=>closeSheet(true)});return}
   if(draft&&draft.coverId&&draft.coverId!==origCover)dropAsset(draft.coverId);
@@ -1522,9 +1522,8 @@ function renderSheet(){
   const p=pct(b),secs=bookSec(b.id),genres=[...new Set(books().map(x=>x.genre).filter(Boolean))];
   $('#sheetIn').innerHTML=`
   <div class="bar-top"><button class="icobtn" data-close aria-label="Volver">${ic('back')}</button><span class="newt">${isNew?(wish?'Nuevo deseado':'Nuevo libro'):''}</span><div class="row" style="gap:8px">${isNew?'':`<button class="icobtn" data-del aria-label="Eliminar libro">${ic('trash')}</button>`}</div></div>
-  ${isNew&&netOn()?`<button class="btn pri netbtn" data-net>${ic('search')}Buscar en internet</button>`:''}
   <div class="dhero"><div class="cv"><button class="book ${b.cover?'':'nocover'}" data-cover aria-label="${b.cover?'Cambiar portada':'Subir portada'}">${b.cover?coverHTML(b):previewHTML(b)}</button><span class="edit ${b.cover?'':'hide'}" aria-hidden="true">${ic('cam')}</span>${b.cover?`<button class="rm" data-rmcover aria-label="Quitar portada">${ic('trash')}</button>`:''}</div>
-  <input class="tt" data-k="title" value="${esc(b.title)}" placeholder="Título del libro" aria-label="Título">
+  <div class="ttw"><input class="tt" data-k="title" value="${esc(b.title)}" placeholder="Título del libro" aria-label="Título"${isNew&&netOn()?' autocomplete="off" enterkeyhint="search"':''}><div class="sr netl" id="netl" aria-live="polite"></div></div>
   <div class="acw"><input class="au" data-k="author" value="${esc(b.author)}" placeholder="Autor" aria-label="Autor" autocomplete="off" autocapitalize="words"><div class="acl" id="acl" role="listbox"></div></div></div>
   ${wish?(isNew?'':`<button class="btn pri" data-toshelf style="width:100%;margin:14px 0">${ic('shelf')}Enviar a mi repisa</button>`)
   :`<div class="status" role="group" aria-label="Estado">${Object.entries(STATUS).map(([k,[l,i]])=>`<button data-st="${k}" aria-pressed="${b.status===k}">${ic(i)}${l}</button>`).join('')}</div>`}
@@ -1602,7 +1601,7 @@ $('#sheetIn').addEventListener('change',e=>{const k=e.target.dataset.k;if(k==='p
 $('#sheetIn').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t||!draft)return;
   if(t.hasAttribute('data-close'))return closeSheet();
-  if(t.hasAttribute('data-net'))return openNet();
+  if(t.dataset.ni)return netPick(netL[+t.dataset.ni]);
   if(t.hasAttribute('data-save')){if(dirty||isNew)saveSheet();return}
   if(t.hasAttribute('data-golink')){let u=(curB().link||'').trim();if(!u){toast('Agrega primero el link');return}if(!/^https?:\/\//i.test(u))u='https://'+u;window.open(u,'_blank','noopener');return}
   if(t.hasAttribute('data-genre')){genrePicker((curB().genre||'').trim(),g=>{patch('genre',g);const x=$('#sheetIn [data-genre]');if(x){x.classList.remove('empty');x.querySelector('.dtx').textContent=g}});return}
@@ -1649,23 +1648,23 @@ async function netSearch(q,sig){const k=gbKey(),ck=(k?'2|':'1|')+norm(q);if(NETC
   const [g,o]=await Promise.allSettled([k?searchGB(q,sig):Promise.resolve([]),searchOL(q,sig)]);
   const r={list:netMerge(g.value||[],o.value||[]),bad:[g.status==='rejected'&&'Google Books',o.status==='rejected'&&'Open Library'].filter(Boolean),all:o.status==='rejected'&&(!k||g.status==='rejected')};
   if(!r.bad.length)NETC.set(ck,r);return r}
-let netCtl=null,netT=0;
-function closeNet(){clearTimeout(netT);if(netCtl)netCtl.abort();netCtl=null;const o=$('#net');if(o){o.classList.remove('on');o.innerHTML=''}}
-function openNet(){let o=$('#net');if(!o){o=document.createElement('div');o.id='net';o.className='srch net';document.body.appendChild(o);
-    o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-sx]'))closeNet()});
-    o.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeNet()}})}
-  o.innerHTML=`<div class="sp glass" role="dialog" aria-label="Buscar libro en internet"><form class="sf">${ic('search')}<input id="nq" type="search" placeholder="Título, autor o ISBN" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Título, autor o ISBN"><button type="button" data-sx aria-label="Cerrar">${ic('x')}</button></form><div class="sr" id="nr" aria-live="polite"></div></div>`;
-  o.classList.add('on');const q=$('#nq'),box=$('#nr'),hint=t=>{box.innerHTML=`<div class="hint">${t}</div>`};let list=[],last='';
-  const go=async()=>{clearTimeout(netT);const v=q.value.trim();if(v.length<3||v===last)return;last=v;if(netCtl)netCtl.abort();const c=netCtl=new AbortController();hint('Buscando…');
-    const r=await netSearch(v,c.signal);if(c.signal.aborted||netCtl!==c)return;list=r.list;
-    if(r.all){last='';return hint(navigator.onLine===false?'No tienes conexión. Puedes llenar los datos a mano.':'El buscador no respondió. Intenta de nuevo en un momento.')}
-    const bad=r.bad.length?`<div class="src">${esc(r.bad.join(' y '))} no respondió${r.bad[0]==='Google Books'?'. Revisa tu clave en Perfil':''}.</div>`:'';if(r.bad.length)last='';
-    if(!list.length){hint('No encontré ese libro. Prueba con el título y el autor, o llénalo a mano.');box.innerHTML+=bad;return}
-    box.innerHTML=list.map((b,i)=>{const u=/^https:/.test(b.thumb)?b.thumb.replace(/[^\w:/?&=.%~,+-]/g,c=>'%'+c.charCodeAt(0).toString(16)):'';return `<button class="row" data-ni="${i}"><span class="cv">${esc(b.title.charAt(0).toUpperCase())}${u?`<img src="${esc(u)}" alt="" onerror="this.remove()">`:''}</span><span class="tx"><b>${esc(b.title)}</b><small>${esc(b.author||'Autor desconocido')}</small><span class="y">${esc([b.year,b.pages?b.pages+' págs.':'',b.src].filter(Boolean).join(' · '))}</span></span></button>`}).join('')+bad};
-  box.onclick=e=>{const r=e.target.closest('[data-ni]');if(r)netPick(list[+r.dataset.ni])};
-  o.querySelector('form').onsubmit=e=>{e.preventDefault();last='';go();q.blur()};
-  q.oninput=()=>{clearTimeout(netT);if(q.value.trim().length<3){if(netCtl)netCtl.abort();last='';return hint('Escribe el título, el autor o el ISBN')}netT=setTimeout(go,900)};
-  hint('Escribe el título, el autor o el ISBN');q.value=(draft&&draft.title||'').trim();if(q.value)go();q.focus();sfx('pop',6)}
+let netCtl=null,netT=0,netL=[],netQ='';
+function closeNet(){clearTimeout(netT);if(netCtl)netCtl.abort();netCtl=null;netQ='';const o=$('#netl');if(o){o.classList.remove('on');o.innerHTML=''}}
+// Al agregar un libro, el título busca mientras se escribe; ignorar los resultados deja el texto tal cual
+function netType(now){clearTimeout(netT);if(!isNew||!netOn())return;const inp=$('#sheetIn [data-k=title]'),v=inp?inp.value.trim():'';if(v.length<3)return closeNet();if(now)netGo(v);else netT=setTimeout(()=>netGo(v),900)}
+async function netGo(v){const box=$('#netl');if(!box||(v===netQ&&box.classList.contains('on')))return;netQ=v;if(netCtl)netCtl.abort();const c=netCtl=new AbortController();
+  const show=h=>{const first=!box.classList.contains('on');box.innerHTML=h;box.classList.add('on');box.scrollTop=0;
+      if(first){const sh=$('#sheet'),y=box.parentNode.getBoundingClientRect().top;sh.scrollTo({top:sh.scrollTop+y-70,behavior:RM()?'auto':'smooth'})}}, // sube el título para que el teclado no tape la lista
+    hint=t=>show(`<div class="hint">${t}</div>`);
+  hint('Buscando…');const r=await netSearch(v,c.signal);if(c.signal.aborted||netCtl!==c||!box.isConnected)return;netL=r.list;
+  if(r.all){netQ='';return hint(navigator.onLine===false?'Sin conexión. Puedes llenar los datos a mano.':'El buscador no respondió. Puedes llenar los datos a mano.')}
+  const bad=r.bad.length?`<div class="src">${esc(r.bad.join(' y '))} no respondió${r.bad[0]==='Google Books'?'. Revisa tu clave en Perfil':''}.</div>`:'';
+  if(!netL.length)return show('<div class="hint">No encontré ese libro. Agrega el autor o llénalo a mano.</div>'+bad);
+  show(netL.map((b,i)=>{const u=/^https:/.test(b.thumb)?b.thumb:'';return `<button type="button" class="row" data-ni="${i}"><span class="cv">${esc(b.title.charAt(0).toUpperCase())}${u?`<img src="${esc(u)}" alt="" onerror="this.remove()">`:''}</span><span class="tx"><b>${esc(b.title)}</b><small>${esc(b.author||'Autor desconocido')}</small><span class="y">${esc([b.year,b.pages?b.pages+' págs.':'',b.src].filter(Boolean).join(' · '))}</span></span></button>`}).join('')+bad)}
+$('#sheetIn').addEventListener('input',e=>{if(e.target.dataset.k==='title')netType()});
+$('#sheetIn').addEventListener('keydown',e=>{if(e.target.dataset.k!=='title')return;if(e.key==='Enter'){e.preventDefault();if(isNew&&netOn()){netQ='';netType(true)}e.target.blur()}
+  else if(e.key==='Escape'&&$('#netl').classList.contains('on')){e.stopPropagation();closeNet()}});
+$('#sheet').addEventListener('pointerdown',e=>{if(!e.target.closest('.ttw'))closeNet()});
 async function netCover(urls,ok){for(const u of urls){
     try{const r=await fetch(u);if(!r.ok)continue;const bl=await r.blob();if(!ok())return null;if(/^image\//.test(bl.type)&&bl.size>1500)return await blobToCover(bl,520)}
     catch(e){// el sitio no deja leer la imagen (CORS): se usa su link sin recortar
